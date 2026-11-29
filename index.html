@@ -2371,7 +2371,9 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases</button></div>
 <label style="margin-top:12px;">Bring in old follow-up comments (once)</label>
 <p class="report-meta">Paste the Google Drive or Dropbox link of the old recovery file (Main_HP_Recovery). Comments from its F-U_Trail sheet are added to each case's trail. Running it again does not add the same comment twice.</p>
-<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
+<div class="imp-link-row"><input type="file" id="hp-old-file" accept=".xlsx,.xlsm" style="width:auto"><button class="btn btn-small btn-primary" id="hp-old-file-btn" onclick="hpImportOldFile()">Upload file and bring in comments</button></div>
+<div id="hp-old-msg" class="report-meta"></div>
+<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="or paste a Google Drive / Dropbox link" autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
 <p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
 </details>
 <input type="text" id="hp-q" class="report-search imp-search" placeholder="Search name, case no, ref no, mobile, area or salesman" oninput="hpSearchSoon()" autocomplete="off">
@@ -4241,6 +4243,35 @@ async function hpSaveLink() {
   b.disabled = true;
   try { const r = await apiCall('hpLinkSave', { link: link }); toast(r.ok ? 'Saved. ' + (r.cases || 0) + ' cases synced.' : (r.error || 'Could not save'), !r.ok); if (r.ok) document.getElementById('hp-link').value = ''; await loadHp(); }
   catch (e) { toast('Network error', true); }
+  b.disabled = false;
+}
+
+async function hpImportOldFile() {
+  const f = document.getElementById('hp-old-file').files[0];
+  const msg = document.getElementById('hp-old-msg');
+  if (!f) return toast('Pick the old recovery Excel file first', true);
+  const b = document.getElementById('hp-old-file-btn');
+  b.disabled = true;
+  msg.innerText = 'Reading the file…';
+  try {
+    const buf = await f.arrayBuffer();
+    let rows;
+    try { rows = await xlsxSheetRows(buf, 'F-U_Trail', 22); } catch (e) { rows = await xlsxSheetRows(buf, '*first', 22); }
+    const list = rows.filter(r => r && Number(r[0]) > 20000 && Number(r[0]) < 80000 && /^\d+(\.0+)?$/.test(String(r[2] || '').trim()) && String(r[21] || r[15] || '').trim())
+      .map(r => [r[0], r[1] || '', String(parseInt(String(r[2]).trim(), 10)), r[4] || '', r[15] || '', r[21] || '']);
+    if (!list.length) { msg.innerText = 'No comments found. The file needs Date in column A, Time in B, Case No in C and the comment in column V.'; b.disabled = false; return; }
+    let added = 0;
+    for (let i = 0; i < list.length; i += 1500) {
+      msg.innerText = 'Saving ' + Math.min(i + 1500, list.length) + ' of ' + list.length + '…';
+      const r = await apiCall('hpTrailRows', { rows: list.slice(i, i + 1500) });
+      if (!r.ok) { msg.innerText = r.error || 'Could not save'; b.disabled = false; return; }
+      added += r.added || 0;
+    }
+    msg.innerText = 'Done. ' + added + ' old comments added' + (added < list.length ? ' (' + (list.length - added) + ' were already there)' : '') + '.';
+    toast(added + ' old comments added.');
+    document.getElementById('hp-old-file').value = '';
+    await loadHp();
+  } catch (e) { msg.innerText = 'Could not read the file: ' + (e && e.message || e); }
   b.disabled = false;
 }
 
@@ -13616,6 +13647,7 @@ async function xlsxSheetRows(buf, wantName, maxCol) {
   let rid = '';
   const names = [];
   wb.replace(/<sheet\b[^>]*>/g, m => { const nm = xmlText((m.match(/\bname="([^"]*)"/) || [])[1] || ''); names.push(nm); if (nm.trim().toLowerCase() === wantName.toLowerCase()) rid = (m.match(/\br:id="([^"]*)"/) || [])[1] || ''; return m; });
+  if (!rid && wantName === '*first') { const m0 = wb.match(/<sheet\b[^>]*>/); rid = m0 ? ((m0[0].match(/\br:id="([^"]*)"/) || [])[1] || '') : ''; }
   if (!rid) throw new Error('This file has no "' + wantName + '" tab. Tabs found: ' + names.join(', '));
   let target = '';
   rels.replace(/<Relationship\b[^>]*>/g, m => { if ((m.match(/\bId="([^"]*)"/) || [])[1] === rid) target = (m.match(/\bTarget="([^"]*)"/) || [])[1] || ''; return m; });
