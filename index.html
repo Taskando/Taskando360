@@ -2362,16 +2362,16 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()">Sync now</button></div>
 <div id="hp-error" class="imp-error hidden"></div>
 <details id="hp-admin" class="imp-setup hidden"><summary>HP Master link, phases and messages</summary>
-<p class="report-meta">In Dropbox: right-click HP Master &rarr; Share &rarr; Copy link. Paste it here. It is kept private on the server.</p>
-<div class="imp-link-row"><input type="text" id="hp-link" placeholder="https://www.dropbox.com/scl/fi/..." autocomplete="off"><button class="btn btn-small btn-primary" id="hp-link-btn" onclick="hpSaveLink()">Save and sync</button></div>
+<p class="report-meta">Google Drive: open HP Master in Jawad's Drive &rarr; Share &rarr; Copy link (it can stay Restricted). Dropbox links work too. Paste it here. It is kept private on the server.</p>
+<div class="imp-link-row"><input type="text" id="hp-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small btn-primary" id="hp-link-btn" onclick="hpSaveLink()">Save and sync</button></div>
 <div id="hp-link-status" class="report-meta"></div>
 <label style="margin-top:12px;">Phases</label>
 <p class="report-meta">Days late of the most recent unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
 <div id="hp-phases-ed"></div>
 <div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases</button></div>
 <label style="margin-top:12px;">Bring in old follow-up comments (once)</label>
-<p class="report-meta">Share the old recovery file (Main_HP_Recovery) on Dropbox and paste the link. Comments from its F-U_Trail sheet are added to each case's trail. Running it again does not add the same comment twice.</p>
-<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="https://www.dropbox.com/scl/fi/..." autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
+<p class="report-meta">Paste the Google Drive or Dropbox link of the old recovery file (Main_HP_Recovery). Comments from its F-U_Trail sheet are added to each case's trail. Running it again does not add the same comment twice.</p>
+<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
 <p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
 </details>
 <input type="text" id="hp-q" class="report-search imp-search" placeholder="Search name, case no, ref no, mobile, area or salesman" oninput="hpSearchSoon()" autocomplete="off">
@@ -3137,7 +3137,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R50";
+const APP_VERSION = "R51";
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -4079,7 +4079,7 @@ function hpSort(list) {
 function renderHp() {
   const d = hpData;
   if (!d) return;
-  document.getElementById('hp-sync-info').innerText = d.syncedMs ? '· from Dropbox, updated ' + d.syncedAt : '· not synced yet';
+  document.getElementById('hp-sync-info').innerText = d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not synced yet';
   document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.canSync);
   const err = document.getElementById('hp-error');
   err.classList.toggle('hidden', !d.error);
@@ -4101,7 +4101,7 @@ function renderHp() {
   hpPersonInit = true;
   ['phase', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
   const body = document.getElementById('hp-body');
-  if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Paste the HP Master Dropbox link above.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; return; }
+  if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Paste the HP Master Google Drive link above.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; return; }
   const all = hpFiltered();
   const base = d.cases.filter(c => !c.closed && (hpShowExempt || !c.exempt));
   const chips = hpPhases().map(p => {
