@@ -3137,7 +3137,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R52";
+const APP_VERSION = "R53";
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -4246,7 +4246,7 @@ async function hpSaveLink() {
 
 async function hpImportOld() {
   const link = valOf('hp-old-link');
-  if (!link) return toast('Paste the Dropbox link first', true);
+  if (!link) return toast('Paste the Google Drive or Dropbox link first', true);
   const b = document.getElementById('hp-old-btn');
   b.disabled = true;
   toast('Reading the old file. This can take a minute.');
