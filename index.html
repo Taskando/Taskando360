@@ -962,6 +962,7 @@ a.daily-item.daily-link:hover b { text-decoration: underline; }
 .dsh-kpi-sub { font-size: 0.78rem; color: #7a877e; }
 .dsh-kpi-spark { margin: 4px -16px -10px; height: 38px; }
 .dsh-spark { width: 100%; height: 38px; display: block; }
+.dsh-under { margin: 14px 0 4px; }
 .dsh-card { background: #fff; border-radius: 20px; padding: 18px 18px 14px; border: 1px solid #e3eadc; box-shadow: 0 6px 18px -12px rgba(20,60,40,0.3); margin-bottom: 16px; min-width: 0; }
 .dsh-card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .dsh-card-h h3 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.12rem; margin: 0; color: #18261d; }
@@ -1761,6 +1762,16 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .dsh-rola-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dsh-rola-i { display: inline-flex; gap: 6px; align-items: center; background: #fff5f5; border: 1px solid #f7c1c1; border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 0.85rem; }
 .dsh-rola-i small { color: var(--text-dim); }
+.rem-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--border-color); margin: 6px 0 10px; }
+.rem-tab { border: 0; background: transparent; font-size: 1rem; font-weight: 700; padding: 10px 14px 8px; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; color: var(--text-dim); border-radius: 10px 10px 0 0; }
+.rem-tab:hover { background: #f2f6f3; } .rem-tab.active { color: var(--primary-color, #14584f); border-bottom-color: var(--primary-color, #14584f); background: #eef6f2; }
+.rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
+.rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
+.myday-head { display: flex; flex-direction: column; gap: 2px; background: linear-gradient(120deg, #fff7e0, #ffeccc); border: 1px solid #fedf89; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.asg-cmts { margin-top: 8px; border-top: 1px dashed var(--border-color); padding-top: 6px; }
+.asg-cmt { font-size: 0.86rem; margin: 3px 0; } .asg-cmt b { margin-right: 4px; }
+.asg-cmt-in { display: flex; gap: 6px; margin-top: 4px; } .asg-cmt-in input { flex: 1; margin: 0; }
+.status-wait { background: #fffaeb; color: #b54708; }
 .rem-icons { display: inline-flex; gap: 2px; align-items: center; margin-left: 4px; flex: 0 0 auto; order: 3; }
 .rem-ic { background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: 0.95rem; padding: 2px 4px; line-height: 1; color: #475467; position: relative; }
 .rem-ic:hover { border-color: #d0d5dd; background: #f8faf9; } .rem-ic.on { background: #eef1f4; }
@@ -2196,7 +2207,7 @@ Each chain is its own order of tasks. A case enters a chain when that chain's fi
 </div>
 <div id="report-grand" class="hidden">
 <div class="report-bar">
-<input type="text" id="grand-q" class="report-search" placeholder="Ref No, Case No or consignment name" style="max-width:300px" onkeydown="if(event.key==='Enter')grandLoad()">
+<input type="text" id="grand-q" class="report-search" list="grand-keys" placeholder="Ref No, Case No or consignment name" style="max-width:300px" autocomplete="off" onkeydown="if(event.key==='Enter')grandLoad()" onfocus="grandKeysLoad()" oninput="if (this.value && grandKeysSet[this.value.toLowerCase()]) grandLoad()"><datalist id="grand-keys"></datalist>
 <button class="btn btn-small btn-primary" onclick="grandLoad()">Show</button>
 <label class="field-req-pick"><input type="checkbox" id="grand-partial" checked onchange="grandRender()"> Show partial saves</label>
 <button class="btn btn-small" onclick="grandOpenAll(true)">Open all</button><button class="btn btn-small" onclick="grandOpenAll(false)">Close all</button>
@@ -2422,7 +2433,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 <div id="hp-chips" class="imp-chips"></div>
 <div id="hp-chips2" class="imp-chips"></div>
-<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><span class="report-meta" id="hp-count"></span></div>
+<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><span class="report-meta" id="hp-count"></span></div>
 <div class="hp-keys report-meta"><kbd>Tab</kbd> next case · <kbd>Shift</kbd>+<kbd>Tab</kbd> back · <kbd>&uarr;</kbd><kbd>&darr;</kbd> pick a comment · <kbd>Enter</kbd> save it · <kbd>Ctrl</kbd>+<kbd>C</kbd> copy the WhatsApp message</div>
 <div id="hp-body"></div>
 </div>
@@ -2470,7 +2481,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <button class="btn btn-primary btn-small" onclick="remEdit('')">+ New reminder</button>
 </div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
-<div class="report-bar"><span class="phase-tabs"><button class="phase-btn" id="rem-who-mine" onclick="remWhoSet('mine')">My reminders</button><button class="phase-btn" id="rem-who-assigned" onclick="remWhoSet('assigned')">Assigned</button></span></div>
+<div class="rem-top"><button class="rem-tab" id="rem-who-myday" onclick="remWhoSet('myday')">&#9728;&#65039; My Day</button><button class="rem-tab" id="rem-who-mine" onclick="remWhoSet('mine')">&#9200; Reminders</button><button class="rem-tab" id="rem-who-assigned" onclick="remWhoSet('assigned')">&#128204; Assignments</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button></div>
 <div class="report-bar">
 <button class="btn btn-small" id="rem-view-list" onclick="remView='list'; renderReminders()">List</button>
 <button class="btn btn-small" id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button>
@@ -3204,7 +3215,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R55";
+const APP_VERSION = "R56";
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -3878,6 +3889,7 @@ function renderDash(animate, stale) {
       <div class="dsh-hero-gauge">${dashGauge(onPct, 'closed on time')}</div>
     </div>
   </section>`;
+  const heroEnd = html.length;
   if (sbs) {
     const SA = dashColSections(shown[0], rangeTxt), SB = dashColSections(shown[1], rangeTxt);
     const keys = ['head', 'kpis', 'today', 'flow', 'late', 'ww', 'podium', 'how', 'slow'];
@@ -3900,7 +3912,8 @@ function renderDash(animate, stale) {
   const want = dashRangeDates(dashRange);
   const wrong = !dashScreenMode && (D.from !== (dashRange === 'custom' ? dashFrom : want[0]) || D.to !== (dashRange === 'custom' ? dashTo : want[1]));
   const old = !!stale || wrong;
-  root.innerHTML = (dashScreenMode ? '' : dashTodayBanner() + dashRolaHtml()) + (old ? `<div class="dsh-loadbar">&#8635; ${wrong ? 'Loading ' + escapeHtml((ranges.filter(x => x[0] === dashRange)[0] || ['', 'new dates'])[1]) + '… the numbers below are still the old ones.' : 'Showing the last saved numbers, getting the newest…'}</div>` : '') + html;
+  const topX = dashScreenMode ? '' : dashTodayBanner() + dashRolaHtml();
+  root.innerHTML = (old ? `<div class="dsh-loadbar">&#8635; ${wrong ? 'Loading ' + escapeHtml((ranges.filter(x => x[0] === dashRange)[0] || ['', 'new dates'])[1]) + '… the numbers below are still the old ones.' : 'Showing the last saved numbers, getting the newest…'}</div>` : '') + html.slice(0, heroEnd) + (topX ? `<div class="dsh-under">${topX}</div>` : '') + html.slice(heroEnd);
   root.classList.toggle('dsh-old', old);
   dashUpdText();
   root.classList.toggle('dsh-anim', !!animate);
@@ -3929,10 +3942,10 @@ function dashRolaHtml() {
     dashRolaAt = Date.now();
     apiCall('rolaList', {}).then(r => { if (r && r.ok) { dashRola = r; renderDash(false); if (r.stale) apiCall('rolaList', { fresh: true }).then(r2 => { if (r2 && r2.ok) { dashRola = r2; renderDash(false); } }).catch(() => {}); } }).catch(() => {});
   }
-  const lines = (dashRola && dashRola.lines) || [];
+  const lines = ((dashRola && dashRola.lines) || []).filter(x => x.fromLoad !== false);
   if (!lines.length) return '';
   const top = lines.slice(0, 8);
-  return `<section class="dsh-card dsh-rola"><div class="dsh-card-h"><h3>&#9201; Critical Rola days</h3><span>${lines.length} over the limit</span></div><div class="dsh-rola-list">${top.map(x => `<div class="dsh-rola-i" title="${escapeHtml(x.rdays ? rdTip(x.rdays) : '')}" onclick="lateOpenTrail('${escapeHtml(String(x.key).replace(/'/g, "\\'"))}')"><b>${escapeHtml(x.key)}</b><small>${escapeHtml(x.name || '')}</small><span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span><span class="late-badge">+${x.over} days</span></div>`).join('')}${lines.length > 8 ? `<button class="btn btn-small" onclick="openRolaReport()">See all ${lines.length}</button>` : ''}</div></section>`;
+  return `<section class="dsh-card dsh-rola"><div class="dsh-card-h"><h3>&#9201; Critical Rola days</h3><span>${lines.length} over the limit · from loading onward</span></div><div class="dsh-rola-list">${top.map(x => `<div class="dsh-rola-i" title="${escapeHtml(x.rdays ? rdTip(x.rdays) : '')}" onclick="lateOpenTrail('${escapeHtml(String(x.key).replace(/'/g, "\\'"))}')"><b>${escapeHtml(x.key)}</b><small>${escapeHtml(x.name || '')}</small><span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span><span class="late-badge">+${x.over} days</span></div>`).join('')}${lines.length > 8 ? `<button class="btn btn-small" onclick="openRolaReport()">See all ${lines.length}</button>` : ''}</div></section>`;
 }
 
 function openRolaReport() {
@@ -4214,6 +4227,7 @@ function renderHp() {
   }
   const auto = !!valOf('hp-q') || groups.length <= 3;
   hpOrder = [];
+  hpGroupIds = groups.filter(g => !g.flat).map(g => g.id);
   body.innerHTML = groups.map(g => {
     if (g.flat) { g.list.forEach(c => hpOrder.push(c.cs)); return g.list.map(hpCaseHtml).join(''); }
     const big = g.list.length > 40 && hpView === 'phase';
@@ -4231,6 +4245,8 @@ function renderHp() {
     return `<div class="imp-sup hp-grp${open ? ' open' : ''}"><div class="imp-sup-head" onclick="hpPhOpen['${hpJs(g.id)}'] = ${open ? 'false' : 'true'}; renderHp()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(title)}</span>${g.days !== undefined ? `<span class="hp-dnum">${g.days > 0 ? '+' : ''}${g.days}</span>` : ''}<span class="report-meta">${escapeHtml(sub)}</span><span class="nav-spacer"></span><b>${g.list.length}</b><span class="report-meta">${hpMoney(due)}</span></div>${open ? `<div class="imp-sup-body">${g.list.map(hpCaseHtml).join('')}</div>` : ''}</div>`;
   }).join('') || '<div class="report-meta">Nothing matches.</div>';
   if (hpCur && hpOrder.indexOf(hpCur) === -1) hpCur = '';
+  const cb = document.getElementById('hp-collapse');
+  if (cb) { const anyOpen = !!document.querySelector('#hp-body .hp-grp.open'); cb.innerHTML = anyOpen ? '&#8863; Collapse all' : '&#8862; Expand all'; cb.classList.toggle('hidden', hpView === 'list'); }
 }
 
 function hpDaysTxt(c) {
@@ -4351,6 +4367,15 @@ function hpCaseHtml(c) {
       ${older.length ? (showOld ? `<div class="hp-trail-h older"><b>Before the last payment</b><button class="btn btn-small" onclick="hpOlder['${cj}'] = false; renderHp()">Hide</button></div>${older.map(hpNoteHtml).join('')}` : `<button class="btn btn-small hp-older" onclick="hpOlder['${cj}'] = true; renderHp()">Show ${older.length} older comment${older.length === 1 ? '' : 's'}</button>`) : ''}
     </div>
   </div></div>`;
+}
+
+let hpGroupIds = [];
+
+function hpCollapseAll() {
+  const anyOpen = !!document.querySelector('#hp-body .hp-grp.open');
+  hpGroupIds.forEach(id => { hpPhOpen[id] = !anyOpen; });
+  hpCur = '';
+  renderHp();
 }
 
 function hpToggle(cs, keepFocus) {
@@ -6232,6 +6257,33 @@ function remBucket(x) {
 
 let remWho = (() => { try { return localStorage.getItem('tk_remWho') || 'mine'; } catch (e) { return 'mine'; } })();
 
+function myDaySun(id) {
+  const on = remData && (remData.myDay || []).indexOf(id) !== -1;
+  return `<button class="rem-ic sun${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day (today only)'}" onclick="event.stopPropagation(); myDayToggle('${escapeHtml(id)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</button>`;
+}
+
+async function myDayToggle(id) {
+  if (!remData) return;
+  const cur = remData.myDay || [];
+  const on = cur.indexOf(id) === -1;
+  remData.myDay = on ? cur.concat([id]) : cur.filter(x => x !== id);
+  renderReminders();
+  if (document.getElementById('form-myassigned') && !document.getElementById('form-myassigned').classList.contains('hidden')) loadMyAssigned();
+  try {
+    const r = await apiCall('myDay', { id: id, on: on });
+    if (!r.ok) { toast(r.error || 'Could not save', true); return; }
+    remData.myDay = r.myDay;
+    toast(on ? 'Added to My Day.' : 'Taken out of My Day.');
+    renderReminders();
+  } catch (e) { toast('Network error', true); }
+}
+
+function asgRemHtml(a) {
+  const hid = asgHiddenMap[a.id] > Date.now();
+  const nC = (a.comments || []).length;
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="Assigned task">&#9873;</span><span class="rem-icons">${myDaySun('a:' + a.id)}${a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', true)">&#128065;</button>`) : ''}<button class="rem-ic" title="Steps, notes and comments" onclick="event.stopPropagation(); openMyAssigned()">&#9745;</button></span><div class="rem-main" onclick="openMyAssigned()"><div class="rem-title">${escapeHtml(a.title)} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · from ${escapeHtml(a.by || 'Jawad')}${nC ? ' · &#128172; ' + nC : ''}</div></div></div>`;
+}
+
 function remWhoSet(w) {
   remWho = w;
   try { localStorage.setItem('tk_remWho', w); } catch (e) {}
@@ -6331,6 +6383,7 @@ function remItemHtml(x) {
     <button class="rem-check" title="${x.status === 'Open' ? 'Mark done' : 'Open again'}" onclick="remAct('${id}', '${x.status === 'Open' ? 'done' : 'undo'}')">${x.status === 'Open' ? '' : '&#10003;'}</button>
     <button class="rem-del${remDelArm === x.id ? ' arm' : ''}" title="Delete for good" onclick="remDelete('${id}')">${remDelArm === x.id ? 'Delete?' : '&#128465;'}</button>
     <span class="rem-icons">
+      ${x.status === 'Open' ? myDaySun('r:' + x.id) : ''}
       <button class="rem-ic" title="Edit" onclick="remEdit('${id}')">&#9998;</button>
       <button class="rem-ic" title="Add a comment" onclick="remOpenFocus('${id}', 'rc-${id}')">&#128172;</button>
       <label class="rem-ic rem-cal-ic" title="Change the date">&#128197;<input type="date" value="${escapeHtml(x.dueDay || '')}" onchange="remAct('${id}', 'move', { date: this.value })"></label>
@@ -6395,10 +6448,25 @@ function renderReminders() {
   const order = ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'No date', 'Done'];
   const groups = {};
   list.forEach(x => { const b = remBucket(x); (groups[b] = groups[b] || []).push(x); });
-  const assHtml = ass.length ? `<div class="rem-section"><div class="rem-sec-head">Assigned to me <span class="sidebar-count">${ass.length}</span></div>${ass.map(a => `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="Assigned task">&#9873;</span><span class="rem-icons">${a.dueMs ? (asgHiddenMap[a.id] > Date.now() ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', true)">&#128065;</button>`) : ''}<button class="rem-ic" title="Steps and notes" onclick="event.stopPropagation(); openMyAssigned()">&#9745;</button></span><div class="rem-main" onclick="openMyAssigned()"><div class="rem-title">${escapeHtml(a.title)} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}</div><div class="rem-meta">${asgHiddenMap[a.id] > Date.now() ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · from ${escapeHtml(a.by || 'Jawad')}</div></div></div>`).join('')}</div>` : '';
+  const assHtml = ass.length ? `<div class="rem-section"><div class="rem-sec-head">Assigned to me <span class="sidebar-count">${ass.length}</span></div>${ass.map(asgRemHtml).join('')}</div>` : '';
   const cal = remView === 'cal' && remWho === 'mine' ? `<div class="rem-cal">${remCalendarHtml(list)}</div>` : '';
-  ['mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); if (k === 'assigned') b.innerHTML = 'Assigned' + ((remData.assigned || []).length ? ' <span class="sidebar-count">' + remData.assigned.length + '</span>' : ''); } });
-  const hidBar = nHid ? `<div class="report-bar"><button class="btn btn-small" onclick="remShowHidden = !remShowHidden; renderReminders()">${remShowHidden ? 'Hide the hidden ones' : '&#128584; Show hidden (' + nHid + ')'}</button></div>` : '';
+  const md = remData.myDay || [];
+  const mdRem = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1);
+  const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1);
+  const tabTxt = { myday: '&#9728;&#65039; My Day', mine: '&#9200; Reminders', assigned: '&#128204; Assignments' };
+  const tabN = { myday: mdRem.length + mdAsg.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length };
+  ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
+  const eye = document.getElementById('rem-eye');
+  if (eye) { eye.classList.toggle('hidden', !nHid || remWho === 'myday'); eye.classList.toggle('on', remShowHidden); eye.innerHTML = (remShowHidden ? '&#128065;' : '&#128584;') + ' <b>' + nHid + '</b>'; eye.title = remShowHidden ? 'Showing hidden ones. Click to hide them.' : nHid + ' hidden. Click to show them.'; }
+  const hidBar = '';
+  if (remWho === 'myday') {
+    box.innerHTML = `<div class="myday-head"><b>&#9728;&#65039; ${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }))}</b><span class="report-meta">Tap the &#9728;&#65039; on any reminder or assignment to add it here. The list empties itself at midnight.</span></div>` +
+      (mdRem.length || mdAsg.length ? (mdRem.length ? `<div class="rem-section"><div class="rem-sec-head">Reminders <span class="sidebar-count">${mdRem.length}</span></div>${mdRem.map(remItemHtml).join('')}</div>` : '') + (mdAsg.length ? `<div class="rem-section"><div class="rem-sec-head">Assignments <span class="sidebar-count">${mdAsg.length}</span></div>${mdAsg.map(asgRemHtml).join('')}</div>` : '')
+        : '<div class="empty-tile" style="padding:30px 20px;">Nothing picked for today yet. Open Reminders or Assignments and tap &#9728;&#65039;.</div>');
+    document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
+    document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
+    return;
+  }
   if (remWho === 'assigned') {
     box.innerHTML = hidBar + assHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned to you right now.</div>';
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
@@ -10658,7 +10726,7 @@ function showReportTab(tab, keepPicker) {
     document.getElementById('report-' + k).classList.toggle('hidden', tab !== k);
   });
   document.querySelector('#form-reports .date-bar').classList.toggle('hidden', tab === 'trail' || tab === 'times' || tab === 'late' || tab === 'stmt' || tab === 'rdays' || tab === 'exits' || tab === 'grand');
-  if (tab === 'grand') { document.getElementById('report-meta').innerText = ''; setTimeout(() => { const el = document.getElementById('grand-q'); if (el) el.focus(); }, 30); return; }
+  if (tab === 'grand') { document.getElementById('report-meta').innerText = ''; grandKeysLoad(); setTimeout(() => { const el = document.getElementById('grand-q'); if (el) el.focus(); }, 30); return; }
   if (tab === 'rdays') { document.getElementById('report-meta').innerText = ''; loadRdm(); return; }
   if (tab === 'stmt') { document.getElementById('report-meta').innerText = ''; loadStmt(); return; }
   if (tab === 'late') { document.getElementById('report-meta').innerText = ''; loadLate(); return; }
@@ -12229,11 +12297,49 @@ function stmtEditTxt(x) {
   return ' · <b>' + escapeHtml(who) + t + '</b> (was ' + x.autoPoints + ')' + (note ? ' · ' + escapeHtml(note) : '');
 }
 
+function asgCmtsHtml(x) {
+  const id = escapeHtml(x.id);
+  const list = x.comments || [];
+  return `<div class="asg-cmts" id="acm-${id}">${list.map(c => `<div class="asg-cmt"><b>${escapeHtml(c.by)}</b><span class="report-meta">${escapeHtml(fmtWhen(c.ms))}</span> ${escapeHtml(c.text)}</div>`).join('')}<div class="asg-cmt-in"><input type="text" id="acx-${id}" placeholder="Comment or update (the other side gets a notification)" onkeydown="if(event.key==='Enter')asgComment('${id}')"><button class="btn btn-small" onclick="asgComment('${id}')">&#128172; Send</button></div></div>`;
+}
+
+async function asgComment(id) {
+  const el = document.getElementById('acx-' + id);
+  const t = el ? el.value.trim() : '';
+  if (!t) return toast('Write the comment', true);
+  el.disabled = true;
+  try {
+    const r = await apiCall('asgComment', { id: id, text: t });
+    el.disabled = false;
+    if (!r.ok) return toast(r.error || 'Could not send', true);
+    el.value = '';
+    [assignData && assignData.items, remData && remData.assigned].forEach(L => (L || []).forEach(x => { if (x.id === id) x.comments = r.comments; }));
+    const box = document.getElementById('acm-' + id);
+    if (box) box.outerHTML = asgCmtsHtml({ id: id, comments: r.comments });
+    toast('Sent. They get a notification.');
+  } catch (e) { el.disabled = false; toast('Network error', true); }
+}
+
+async function assignClose(id, reopen) {
+  let reason = '';
+  if (reopen) { reason = valOf('arz-' + id); }
+  try {
+    const r = await apiCall('assignClose', { id: id, reopen: !!reopen, reason: reason });
+    if (!r.ok) return toast(r.error || 'Could not save', true);
+    toast(reopen ? 'Opened again. They get a notification.' : 'Closed ✓');
+    loadAssign();
+  } catch (e) { toast('Network error', true); }
+}
+
 function assignStatusPill(x) {
+  if (x.status === 'Done' && x.waitClose) return '<span class="status-pill status-wait" title="Marked done. Check it and close it.">Done · check &amp; close</span>';
+  if (x.status === 'Done' && x.closedBy) return '<span class="status-pill status-done" title="' + escapeHtml('Closed by ' + x.closedBy + ' · ' + (x.closedAt || '')) + '">&#10004; Closed</span>';
   if (x.status === 'Cancelled') return '<span class="status-pill status-cancel" title="' + escapeHtml((x.cancelledBy ? 'by ' + x.cancelledBy + ' ' : '') + (x.cancelledAt || '')) + '">Cancelled</span>';
   if (x.status === 'Done') return x.late ? '<span class="status-pill status-late">Done late</span>' : '<span class="status-pill status-done">Done</span>';
   return x.late ? '<span class="status-pill status-late">Late</span>' : '<span class="status-pill status-open">Open</span>';
 }
+
+let assignCmtOpen = {};
 
 function renderAssignList() {
   const q = String(valOf('as-search') || '').trim().toLowerCase();
@@ -12253,8 +12359,8 @@ function renderAssignList() {
     items.map(x => `<tr class="${x.status === 'Cancelled' ? 'row-cancel' : x.status === 'Done' && !x.seen ? 'row-new' : (x.status === 'Open' && x.late ? 'overdue' : '')}">
       <td class="left">${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}<b>${escapeHtml(x.title)}</b> ${priorityBadge(x.priority)}${x.by ? `<br><small class="report-meta">by ${escapeHtml(x.by)}</small>` : ''}${assignProjectPick(x)}</td><td class="left">${escapeHtml((x.people || []).join(', '))}</td>
       <td>${escapeHtml(x.due)}</td><td>${assignStatusPill(x)}</td><td>${escapeHtml(x.doneBy || '')}</td><td>${escapeHtml(x.doneAt || '')}</td>
-      <td class="left">${escapeHtml(x.note || '')}</td>
-      <td class="nowrap">${user && user.level === 0 && x.status === 'Open' ? `<button class="btn btn-small" id="cx-item-${escapeHtml(x.id)}" onclick="cancelAssign('${escapeHtml(x.id)}')">Cancel</button> ` : ''}${x.status === 'Cancelled' ? '' : assignMineById(x.assignId) ? `${assignDefById(x.assignId) ? `<button class="btn btn-small" onclick="editAssign('${escapeHtml(x.assignId)}')">Edit</button> ` : ''}<button class="btn btn-small icon-cross" id="del-item-${escapeHtml(x.id)}" onclick="deleteAssign('', '${escapeHtml(x.id)}')">Delete</button>` : ''}</td>
+      <td class="left">${escapeHtml(x.note || '')}${(x.comments || []).length || assignCmtOpen[x.id] ? '' : ''}<br><button class="btn btn-small" onclick="assignCmtOpen['${escapeHtml(x.id)}'] = !assignCmtOpen['${escapeHtml(x.id)}']; renderAssignList()">&#128172; ${(x.comments || []).length || ''}</button>${assignCmtOpen[x.id] ? asgCmtsHtml(x) : ''}</td>
+      <td class="nowrap">${x.status === 'Done' && x.waitClose && (user.level === 0 || assignMineById(x.assignId)) ? `<button class="btn btn-small btn-primary" onclick="assignClose('${escapeHtml(x.id)}', false)">&#10004; Close</button> <input type="text" id="arz-${escapeHtml(x.id)}" placeholder="Why open again" style="width:120px;margin:2px 0"> <button class="btn btn-small" onclick="assignClose('${escapeHtml(x.id)}', true)">Open again</button> ` : ''}${user && user.level === 0 && x.status === 'Open' ? `<button class="btn btn-small" id="cx-item-${escapeHtml(x.id)}" onclick="cancelAssign('${escapeHtml(x.id)}')">Cancel</button> ` : ''}${x.status === 'Cancelled' ? '' : assignMineById(x.assignId) ? `${assignDefById(x.assignId) ? `<button class="btn btn-small" onclick="editAssign('${escapeHtml(x.assignId)}')">Edit</button> ` : ''}<button class="btn btn-small icon-cross" id="del-item-${escapeHtml(x.id)}" onclick="deleteAssign('', '${escapeHtml(x.id)}')">Delete</button>` : ''}</td>
     </tr>`).join('') || '<tr><td colspan="8" class="report-meta">Nothing here.</td></tr>'}</tbody>`;
   const defs = assignData.assignments.filter(a => a.schedule && a.schedule.on);
   document.getElementById('assign-defs').innerHTML = `<thead><tr><th>Task</th><th>For</th><th>Repeat</th><th>Status</th><th></th></tr></thead><tbody>${
@@ -12380,6 +12486,12 @@ async function deleteAssign(id, itemId) {
   } catch (e) { if (btn) btn.disabled = false; toast("Network error", true); }
 }
 
+let leaveShowPast = false;
+
+function leavePast(x) {
+  return x.status === 'Approved' && x.to && x.to < ymdLocal(new Date());
+}
+
 async function loadMyLeave() {
   const table = document.getElementById('my-leave');
   if (!table) return;
@@ -12388,8 +12500,10 @@ async function loadMyLeave() {
   try {
     const r = await apiCall('leaveList');
     if (!r.ok) return;
-    const items = r.items.filter(x => x.person === profile.name || x.substitute === profile.name).slice(0, 20);
-    table.innerHTML = items.length ? `<thead><tr><th>Who</th><th>Days</th><th>Substitute</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>${items.map(x => `<tr><td>${escapeHtml(x.person)}</td><td class="nowrap">${escapeHtml(formatDateDMY(x.from))}${x.to !== x.from ? ' – ' + escapeHtml(formatDateDMY(x.to)) : ''} <small class="report-meta">(${x.days} day${x.days === 1 ? '' : 's'})</small></td><td>${escapeHtml(x.substitute || '-')}</td><td class="left">${escapeHtml(x.reason)}</td><td>${leaveStatus(x)}</td><td>${x.person === user.name && (x.status === 'Waiting' || x.status === 'Approved') ? `<button class="btn btn-small icon-cross" onclick="cancelLeave('${escapeHtml(x.id)}')">Cancel</button>` : ''}</td></tr>`).join('')}</tbody>` : '<tr><td class="report-meta">No leave yet.</td></tr>';
+    const allL = r.items.filter(x => x.person === profile.name || x.substitute === profile.name);
+    const items = allL.filter(x => leaveShowPast || !leavePast(x)).slice(0, 20);
+    const nPast = allL.filter(leavePast).length;
+    table.innerHTML = (nPast ? `<caption style="caption-side:bottom;text-align:left"><button class="btn btn-small" onclick="leaveShowPast = !leaveShowPast; loadMyLeave()">${leaveShowPast ? 'Hide past leave' : 'Show past leave (' + nPast + ')'}</button></caption>` : '') + (items.length ? `<thead><tr><th>Who</th><th>Days</th><th>Substitute</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>${items.map(x => `<tr><td>${escapeHtml(x.person)}</td><td class="nowrap">${escapeHtml(formatDateDMY(x.from))}${x.to !== x.from ? ' – ' + escapeHtml(formatDateDMY(x.to)) : ''} <small class="report-meta">(${x.days} day${x.days === 1 ? '' : 's'})</small></td><td>${escapeHtml(x.substitute || '-')}</td><td class="left">${escapeHtml(x.reason)}</td><td>${leaveStatus(x)}</td><td>${x.person === user.name && (x.status === 'Waiting' || x.status === 'Approved') ? `<button class="btn btn-small icon-cross" onclick="cancelLeave('${escapeHtml(x.id)}')">Cancel</button>` : ''}</td></tr>`).join('')}</tbody>` : '<tr><td class="report-meta">No leave yet.</td></tr>');
     const cov = coveredBy(profile.name), away = AWAY[profile.name];
     document.getElementById('cover-note').innerHTML = (cov.length ? `<div class="cover-note">&#128101; Today you cover for <b>${cov.map(escapeHtml).join(', ')}</b>. Their tasks are in your list and you get the points.</div>` : '') + (away !== undefined ? `<div class="cover-note">&#127796; You are on leave today${away ? '; ' + escapeHtml(away) + ' covers your work' : ''}.</div>` : '');
   } catch (e) {}
@@ -12431,7 +12545,9 @@ async function loadLeaveAdmin() {
     const r = await apiCall('leaveList');
     if (!r.ok) { table.innerHTML = `<tr><td>${escapeHtml(r.error || '')}</td></tr>`; return; }
     const staff = r.staff || [];
-    table.innerHTML = `<thead><tr><th>Asked</th><th>Who</th><th>Days</th><th>Substitute</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>${r.items.map(x => `<tr>
+    const nPast = r.items.filter(leavePast).length;
+    const shownL = r.items.filter(x => leaveShowPast || !leavePast(x));
+    table.innerHTML = (nPast ? `<caption style="caption-side:bottom;text-align:left"><button class="btn btn-small" onclick="leaveShowPast = !leaveShowPast; loadLeaveAdmin()">${leaveShowPast ? 'Hide past leave' : 'Show past leave (' + nPast + ')'}</button></caption>` : '') + `<thead><tr><th>Asked</th><th>Who</th><th>Days</th><th>Substitute</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>${shownL.map(x => `<tr>
       <td class="nowrap">${escapeHtml(x.createdAt)}</td><td><b>${escapeHtml(x.person)}</b></td>
       <td class="nowrap">${escapeHtml(formatDateDMY(x.from))}${x.to !== x.from ? ' – ' + escapeHtml(formatDateDMY(x.to)) : ''} <small class="report-meta">(${x.days})</small></td>
       <td>${x.status === 'Waiting' ? `<select id="lvs-${escapeHtml(x.id)}" style="width:auto;margin:0"><option value="">Nobody</option>${staff.filter(n => n !== x.person).map(n => `<option${n === x.substitute ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select>` : escapeHtml(x.substitute || '-')}</td>
@@ -12462,6 +12578,7 @@ async function loadMyAssigned() {
     const canDo = user.name === profile.name || user.level === 0;
     const items = result.items || [];
     asgHiddenMap = result.asgHidden || {};
+    if (user.name === profile.name && result.myDay) { if (!remData) remData = { items: [], assigned: [] }; remData.myDay = result.myDay; }
     const openAll = items.filter(x => x.status === 'Open');
     const nHidA = openAll.filter(x => asgHiddenMap[x.id] > Date.now()).length;
     const open = remShowHidden ? openAll : openAll.filter(x => !(asgHiddenMap[x.id] > Date.now()));
@@ -12469,11 +12586,12 @@ async function loadMyAssigned() {
     const cancelled = items.filter(x => x.status === 'Cancelled');
     list.innerHTML = cancelled.map(x => `<div class="assign-card cancelled"><h3>${escapeHtml(x.title)} <span class="status-pill status-cancel">Cancelled</span></h3><div class="report-meta">Cancelled${x.cancelledBy ? ' by <b>' + escapeHtml(x.cancelledBy) + '</b>' : ''}${x.cancelledAt ? ' · ' + escapeHtml(x.cancelledAt) : ''}. Nothing to do. It goes away by itself.</div></div>`).join('') + open.map(x => `
       <div class="assign-card${x.late ? ' late' : ''}">
-        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${priorityBadge(x.priority)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
+        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? myDaySun('a:' + x.id) : ''}${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${priorityBadge(x.priority)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
         <div class="as-more hidden" id="am-${escapeHtml(x.id)}">${x.created ? '<span><b>Live since:</b> ' + escapeHtml(x.created) + '</span>' : ''}<span><b>Due:</b> ${escapeHtml(x.due)}</span>${x.late ? '<span class="band-late"><b>Late by ' + escapeHtml(x.lateBy || '') + '</b></span>' : x.left ? '<span><b>Working time left:</b> ' + escapeHtml(x.left) + '</span>' : ''}${x.by ? '<span><b>Given by:</b> ' + escapeHtml(x.by) + '</span>' : ''}${x.notes ? '<span style="flex-basis:100%"><b>Details:</b> ' + escapeHtml(x.notes) + '</span>' : ''}</div>
         <div class="report-meta">${x.by ? 'Assigned by <b>' + escapeHtml(x.by) + '</b> to <b>' + escapeHtml((x.people || []).join(', ')) + '</b> · ' : ''}${x.repeat ? '&#8635; ' + escapeHtml(scheduleSummary(x.repeat)) + ' · ' : ''}Due ${escapeHtml(x.due)}${x.next ? ' · Next: ' + escapeHtml(x.next) : ''}${x.shared ? ' · shared with ' + escapeHtml(x.people.filter(p => p !== profile.name).join(', ')) + ' (one Done closes it for all)' : ''}</div>
         ${x.notes ? `<div class="assign-notes">${escapeHtml(x.notes)}</div>` : '<div style="height:8px;"></div>'}
         ${subsHtml('asg:' + x.id, x.subs, canDo || user.level === 0)}
+        ${asgCmtsHtml(x)}
         ${canDo ? `<div class="report-bar">
           <input type="text" class="assign-note" id="an-${escapeHtml(x.id)}" placeholder="Note for ${escapeHtml(x.by || 'Jawad')} (optional)">
           <button class="btn btn-primary btn-small" onclick="markAssignedDone('${escapeHtml(x.id)}')">Done</button>
@@ -12485,11 +12603,13 @@ async function loadMyAssigned() {
           <input type="text" id="agr-${escapeHtml(x.id)}" placeholder="Why do you need more time?">
           <button class="btn btn-small btn-primary" onclick="sendAssignGrace('${escapeHtml(x.id)}')">Send to Jawad</button>
         </div>` : ''}
-      </div>`).join('') + (nHidA ? `<div class="report-bar"><button class="btn btn-small" onclick="remShowHidden = !remShowHidden; loadMyAssigned()">${remShowHidden ? 'Hide the hidden ones' : '&#128584; Show hidden (' + nHidA + ')'}</button></div>` : '') || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
+      </div>`).join('') || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
+    if (nHidA) list.insertAdjacentHTML('afterbegin', `<div class="rem-top" style="border:0;margin:0 0 6px"><span class="nav-spacer"></span><button class="rem-eye${remShowHidden ? ' on' : ''}" title="${remShowHidden ? 'Showing hidden ones. Click to hide them.' : nHidA + ' hidden. Click to show them.'}" onclick="remShowHidden = !remShowHidden; loadMyAssigned()">${remShowHidden ? '&#128065;' : '&#128584;'} <b>${nHidA}</b></button></div>`);
     document.getElementById('myassigned-done').innerHTML = done.map(x => `
       <div class="assign-card done">
-        <h3>${escapeHtml(x.title)} ${x.late ? '<span class="status-pill status-late">Done late</span>' : '<span class="status-pill status-done">Done</span>'}</h3>
+        <h3>${escapeHtml(x.title)} ${x.late ? '<span class="status-pill status-late">Done late</span>' : '<span class="status-pill status-done">Done</span>'} ${x.closedBy ? '<span class="status-pill status-done">&#10004; Closed by ' + escapeHtml(x.closedBy) + '</span>' : '<span class="status-pill status-wait">Waiting for ' + escapeHtml(x.by || 'Jawad') + ' to close</span>'}</h3>
         <div class="report-meta">${escapeHtml(x.doneAt)} by ${escapeHtml(x.doneBy)}${x.note ? ' · ' + escapeHtml(x.note) : ''}</div>
+        ${asgCmtsHtml(x)}
       </div>`).join('') || '<div class="report-meta">Nothing yet.</div>';
   } catch (e) { list.innerHTML = '<div class="report-meta">Network error</div>'; }
 }
@@ -14724,7 +14844,19 @@ async function rrUndo(btn, key) {
   } catch (e) { btn.disabled = false; toast('Network error', true); }
 }
 
-let grandData = null;
+let grandData = null, grandKeysAt = 0, grandKeysSet = {};
+
+async function grandKeysLoad() {
+  if (Date.now() - grandKeysAt < 300000) return;
+  grandKeysAt = Date.now();
+  try {
+    const r = await apiCall('grandKeys');
+    if (!r.ok) return;
+    grandKeysSet = {};
+    r.keys.forEach(k => { grandKeysSet[String(k.v).toLowerCase()] = true; });
+    document.getElementById('grand-keys').innerHTML = r.keys.map(k => `<option value="${escapeHtml(k.v)}">${escapeHtml(k.kind + (k.name ? ' · ' + k.name : ''))}</option>`).join('');
+  } catch (e) { grandKeysAt = 0; }
+}
 
 async function grandLoad() {
   const q = String(valOf('grand-q') || '').trim();
