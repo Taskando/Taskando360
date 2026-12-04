@@ -1719,6 +1719,11 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .hp-badge.ex { color: #475467; background: #f2f4f7; border-color: #d0d5dd; }
 .hp-val { font-weight: 800; font-size: 0.98rem; white-space: nowrap; text-align: right; min-width: 110px; }
 .hp-val.late { color: #b42318; } .hp-val.paid { color: #05603a; }
+.hp-val.chq { color: #175cd3; } .hp-val small { display: block; font-size: 0.7rem; font-weight: 700; } .hp-x.chq { background: #175cd3; }
+.ta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+.ta-row input[type=datetime-local] { width: auto; margin: 0; }
+.temp-admin-bar { background: #fffaeb; color: #93370d; border-bottom: 1px solid #fedf89; text-align: center; font-size: 0.85rem; padding: 4px 8px; }
+.ln-sec { margin: 10px 0; } .ln-sec h4 { margin: 0 0 4px; font-size: 0.95rem; } .ln-sec ul { margin: 0; padding-left: 18px; } .ln-sec li { margin: 2px 0; }
 .hp-x { background: #b42318; color: #fff; border-radius: 6px; padding: 0 5px; font-size: 0.78rem; margin-left: 2px; }
 .hp-dnum { font-weight: 800; font-size: 0.85rem; color: #475467; min-width: 28px; }
 .hp-keys { margin: 2px 0 8px; } .hp-keys kbd { font-family: inherit; font-size: 0.72rem; border: 1px solid #d0d5dd; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
@@ -2395,10 +2400,8 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="form-hp" class="hidden">
 <div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()">Sync now</button></div>
 <div id="hp-error" class="imp-error hidden"></div>
-<details id="hp-admin" class="imp-setup hidden"><summary>HP Master link, phases and messages</summary>
-<p class="report-meta">Google Drive: open HP Master in Jawad's Drive &rarr; Share &rarr; Copy link (it can stay Restricted). Dropbox links work too. Paste it here. It is kept private on the server.</p>
-<div class="imp-link-row"><input type="text" id="hp-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small btn-primary" id="hp-link-btn" onclick="hpSaveLink()">Save and sync</button></div>
-<div id="hp-link-status" class="report-meta"></div>
+<details id="hp-admin" class="imp-setup hidden"><summary>Phases, messages and ready comments</summary>
+<p class="report-meta">The HP Master file link is in <b>Admin &rarr; Data links</b>.</p>
 <label style="margin-top:12px;">Phases</label>
 <p class="report-meta">Days late of the most recent unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
 <div id="hp-phases-ed"></div>
@@ -2406,11 +2409,6 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <p class="report-meta">One per line. Sumaira picks them with the arrow keys or from the list. Her own most-used comments show at the top by themselves.</p>
 <textarea id="hp-cm-ed" rows="6" style="width:100%"></textarea>
 <div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases and comments</button></div>
-<label style="margin-top:12px;">Bring in old follow-up comments (once)</label>
-<p class="report-meta">Paste the Google Drive or Dropbox link of the old recovery file (Main_HP_Recovery). Comments from its F-U_Trail sheet are added to each case's trail. Running it again does not add the same comment twice.</p>
-<div class="imp-link-row"><input type="file" id="hp-old-file" accept=".xlsx,.xlsm" style="width:auto"><button class="btn btn-small btn-primary" id="hp-old-file-btn" onclick="hpImportOldFile()">Upload file and bring in comments</button></div>
-<div id="hp-old-msg" class="report-meta"></div>
-<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="or paste a Google Drive / Dropbox link" autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
 <p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
 </details>
 <input type="text" id="hp-q" class="report-search imp-search" placeholder="Search anything: name, ref, case, mobile, area, salesman, partner, comments" oninput="hpSearchSoon()" autocomplete="off">
@@ -2431,10 +2429,8 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="form-imports" class="hidden">
 <div class="imp-head"><div><b>Import Data</b> <small class="report-meta" id="imp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="imp-sync-btn" onclick="importSyncNow()">Sync now</button></div>
 <div id="imp-error" class="imp-error hidden"></div>
-<details id="imp-admin" class="imp-setup hidden"><summary>Dropbox file link and who can see</summary>
-<p class="report-meta">In Dropbox: right-click the Excel file &rarr; Share &rarr; Copy link. Paste it here. It is kept private on the server and is never shown again.</p>
-<div class="imp-link-row"><input type="text" id="imp-link" placeholder="https://www.dropbox.com/scl/fi/..." autocomplete="off"><button class="btn btn-small btn-primary" id="imp-link-btn" onclick="importSaveLink()">Save and sync</button></div>
-<div id="imp-link-status" class="report-meta"></div>
+<details id="imp-admin" class="imp-setup hidden"><summary>Settings</summary>
+<p class="report-meta">The C MSTR file link is in <b>Admin &rarr; Data links</b>.</p>
 <div class="hidden"><label style="margin-top:10px;">Who can see Import Data</label>
 <p class="report-meta">Jawad, Uzair and everyone who owns an Imports task always see it. Tick anyone else who should see it.</p>
 <div id="imp-viewers" class="imp-viewers"></div>
@@ -2530,6 +2526,32 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <p class="report-meta">The dashboard takes Salesman and Branch from the <b>Save Contacts</b> task. For old cases that do not have them there, load the HP Master Excel file once: the app reads its <b>Data</b> tab (Case No, Ref No, Branch, Salesman) and keeps a copy. The cheque report is not changed. You can load the file again any time; the new copy replaces the old one.</p>
 <div class="report-bar"><input type="file" id="hp-file" accept=".xlsx" style="width:auto"><button class="btn btn-primary" onclick="hpLoad()">Load from this file</button></div>
 <div id="hp-msg" class="report-meta"></div>
+</div>
+
+<div id="form-links" class="hidden">
+<p class="report-meta">Google Drive (in Jawad's Drive: Share &rarr; Copy link, it can stay Restricted) or Dropbox links both work. Links are kept private on the server and are never shown again.</p>
+<div class="schedule-box">
+<b>Import Data &middot; C MSTR file</b> <small class="report-meta" id="lk-imp-info"></small>
+<div class="imp-link-row"><input type="text" id="imp-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small btn-primary" id="imp-link-btn" onclick="importSaveLink()">Save and sync</button><button class="btn btn-small" onclick="linksSync('imp')">Sync now</button></div>
+<div id="imp-link-status" class="report-meta"></div>
+</div>
+<div class="schedule-box" style="margin-top:12px;">
+<b>HP Recovery &middot; HP Master file</b> <small class="report-meta" id="lk-hp-info"></small>
+<div class="imp-link-row"><input type="text" id="hp-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small btn-primary" id="hp-link-btn" onclick="hpSaveLink()">Save and sync</button><button class="btn btn-small" onclick="linksSync('hp')">Sync now</button></div>
+<div id="hp-link-status" class="report-meta"></div>
+</div>
+<div class="schedule-box" style="margin-top:12px;">
+<label style="margin-top:12px;">Bring in old follow-up comments (once)</label>
+<p class="report-meta">Paste the Google Drive or Dropbox link of the old recovery file (Main_HP_Recovery). Comments from its F-U_Trail sheet are added to each case's trail. Running it again does not add the same comment twice.</p>
+<div class="imp-link-row"><input type="file" id="hp-old-file" accept=".xlsx,.xlsm" style="width:auto"><button class="btn btn-small btn-primary" id="hp-old-file-btn" onclick="hpImportOldFile()">Upload file and bring in comments</button></div>
+<div id="hp-old-msg" class="report-meta"></div>
+<div class="imp-link-row"><input type="text" id="hp-old-link" placeholder="or paste a Google Drive / Dropbox link" autocomplete="off"><button class="btn btn-small" id="hp-old-btn" onclick="hpImportOld()">Bring in comments</button></div>
+</div>
+</div>
+
+<div id="form-tempadmin" class="hidden">
+<p class="report-meta">Give someone admin rights until a date and time. They sign in with their own Google account, so nobody needs Jawad's password. Rights end by themselves at that time, or press End now. They cannot change data links or give admin rights to others.</p>
+<div id="ta-box" class="report-meta">Loading...</div>
 </div>
 
 <div id="form-removeref" class="hidden">
@@ -2878,6 +2900,10 @@ const ADMIN_TASKS = [
   { name: "Old Salesman / Branch", phase: "Admin", panel: "hpold", description: "Load salesman and branch of old cases from the HP Master Excel file",
     temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
   { name: "Remove a case", phase: "Admin", panel: "removeref", description: "Remove a test case or consignment (like 9999) from everywhere",
+    temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
+  { name: "Data links", phase: "Admin", panel: "links", description: "Links of the C MSTR (Import Data) and HP Master files",
+    temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
+  { name: "Temporary admin", phase: "Admin", panel: "tempadmin", description: "Give someone admin rights until a set time",
     temp: false, fields: [], owners: [], slots: [], active: true, admin: true }
 ];
 
@@ -3178,7 +3204,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R54";
+const APP_VERSION = "R55";
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -4153,7 +4179,7 @@ function renderHp() {
   if (!hpChipInit) { hpChipOff = {}; hpPhases().forEach(p => { if (Number(p.from) > 30) hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpChipInit = true; }
   ['days', 'phase', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
   const body = document.getElementById('hp-body');
-  if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Paste the HP Master Google Drive link above.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; document.getElementById('hp-chips2').innerHTML = ''; return; }
+  if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the HP Master link in Admin → Data links.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; document.getElementById('hp-chips2').innerHTML = ''; return; }
   const all = hpFiltered();
   const base = d.cases.filter(c => !c.closed && (hpShowExempt || !c.exempt));
   const chips = hpPhases().map(p => {
@@ -4243,6 +4269,7 @@ function hpBadges(c) {
 
 function hpDueVal(c) {
   if (c.closed) return '<span class="hp-val paid">Paid</span>';
+  if (c.overdueN && (c.chqCase || c.chqN)) return `<span class="hp-val chq" title="${escapeHtml('Cheque customer: withdraw the cheque · ' + hpMoney(c.overdueAmt) + ' due now · balance ' + hpMoney(c.balance))}">${hpMoney(c.overdueN > 1 && c.curAmt ? c.curAmt : c.overdueAmt)}${c.overdueN > 1 ? ` <b class="hp-x chq">&times;${c.overdueN}</b>` : ''}<small>withdraw cheque</small></span>`;
   if (c.overdueN) return `<span class="hp-val late" title="${escapeHtml(hpMoney(c.overdueAmt) + ' due now · ' + c.overdueN + ' instalment' + (c.overdueN === 1 ? '' : 's') + ' · balance ' + hpMoney(c.balance))}">${hpMoney(c.overdueN > 1 && c.curAmt ? c.curAmt : c.overdueAmt)}${c.overdueN > 1 ? ` <b class="hp-x">&times;${c.overdueN}</b>` : ''}</span>`;
   if (c.curAmt) return `<span class="hp-val" title="${escapeHtml('Next instalment · balance ' + hpMoney(c.balance))}">${hpMoney(c.curAmt)}</span>`;
   return `<span class="hp-val" title="Balance">${hpMoney(c.balance)}</span>`;
@@ -4319,7 +4346,7 @@ function hpCaseHtml(c) {
       <button class="btn btn-small btn-primary" onclick="hpNote('${cj}')">Save</button>
     </div>
     <div class="hp-trail">
-      <div class="hp-trail-h"><b>${c.lastPaidMs ? 'Since last payment (' + escapeHtml(hpDay(c.lastPaid)) + ')' : 'Comments'}</b><span class="report-meta">${recent.filter(n => n.kind !== 'recv').length} follow-ups</span></div>
+      <div class="hp-trail-h"><b>${c.lastPaidMs ? 'Since last payment (' + escapeHtml(hpDay(c.lastPaid)) + ')' : 'Comments'}</b><span class="report-meta">${recent.filter(n => n.kind !== 'recv').length} follow-ups${showOld ? ' · ' + notes.filter(n => n.kind !== 'recv').length + ' in all' : ''}</span></div>
       ${recent.map(hpNoteHtml).join('') || '<div class="report-meta">No comments since the last payment.</div>'}
       ${older.length ? (showOld ? `<div class="hp-trail-h older"><b>Before the last payment</b><button class="btn btn-small" onclick="hpOlder['${cj}'] = false; renderHp()">Hide</button></div>${older.map(hpNoteHtml).join('')}` : `<button class="btn btn-small hp-older" onclick="hpOlder['${cj}'] = true; renderHp()">Show ${older.length} older comment${older.length === 1 ? '' : 's'}</button>`) : ''}
     </div>
@@ -4441,10 +4468,10 @@ async function hpSyncNow() {
 
 async function hpSaveLink() {
   const link = valOf('hp-link');
-  if (!link) return toast('Paste the Dropbox link first', true);
+  if (!link) return toast('Paste the link first', true);
   const b = document.getElementById('hp-link-btn');
   b.disabled = true;
-  try { const r = await apiCall('hpLinkSave', { link: link }); toast(r.ok ? 'Saved. ' + (r.cases || 0) + ' cases synced.' : (r.error || 'Could not save'), !r.ok); if (r.ok) document.getElementById('hp-link').value = ''; await loadHp(); }
+  try { const r = await apiCall('hpLinkSave', { link: link }); const st = document.getElementById('hp-link-status'); if (st) st.innerText = r.ok ? 'Saved. ' + (r.cases || 0) + ' cases read.' : (r.error || 'Could not save'); toast(r.ok ? 'Saved. ' + (r.cases || 0) + ' cases synced.' : (r.error || 'Could not save'), !r.ok); if (r.ok) { document.getElementById('hp-link').value = ''; hpData = null; try { localStorage.removeItem('tk_hp_cache'); } catch (e) {} linksInfo(); } }
   catch (e) { toast('Network error', true); }
   b.disabled = false;
 }
@@ -4912,7 +4939,7 @@ function renderImports() {
   if (sl) sl.classList.toggle('active', impSortLate);
   const d = impData;
   const info = document.getElementById('imp-sync-info');
-  info.innerText = d.syncedMs ? '· from Dropbox, updated ' + d.syncedAt + ' (' + impAgo(d.syncedMs) + ')' + (d.checkedMs && d.checkedMs > d.syncedMs ? ' · checked ' + impAgo(d.checkedMs) : '') : '· not synced yet';
+  info.innerText = d.syncedMs ? '· updated ' + d.syncedAt + ' (' + impAgo(d.syncedMs) + ')' + (d.checkedMs && d.checkedMs > d.syncedMs ? ' · checked ' + impAgo(d.checkedMs) : '') : '· not synced yet';
   document.getElementById('imp-sync-btn').classList.toggle('hidden', !d.canSync);
   const err = document.getElementById('imp-error');
   err.classList.toggle('hidden', !d.error);
@@ -4929,7 +4956,7 @@ function renderImports() {
   }
   ['sup', 'group', 'rows', 'diff', 'late', 'cost'].forEach(v => document.getElementById('imp-v-' + v).classList.toggle('active', impView === v));
   const body = document.getElementById('imp-body');
-  if (!d.rows.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Paste the Dropbox link above.' : 'No data yet. Jawad needs to add the Dropbox link.'}</div>`; document.getElementById('imp-chips').innerHTML = ''; return; }
+  if (!d.rows.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the C MSTR link in Admin → Data links.' : 'No data yet. Jawad needs to add the file link.'}</div>`; document.getElementById('imp-chips').innerHTML = ''; return; }
   const C0 = impCols();
   const bms = Array.from(new Set(d.rows.map(r => String(r[C0.bm] || '').trim()).filter(v => v && v !== '0'))).sort();
   impFill('imp-bm', 'All managers', bms, impBmInit ? undefined : (bms.indexOf('FR') !== -1 ? 'FR' : ''));
@@ -5750,7 +5777,7 @@ async function importSaveLink() {
     const r = await apiCall('importLinkSave', { link: link });
     if (r.saved) inp.value = '';
     st.innerText = r.ok ? 'Saved. ' + (r.rows || 0) + ' rows read.' : (r.error || 'Could not save');
-    if (r.ok) { toast('Dropbox link saved'); await loadImports(); }
+    if (r.ok) { toast('Link saved'); impData = null; linksInfo(); }
   } catch (e) { st.innerText = 'Network error'; }
   b.disabled = false;
 }
@@ -6927,7 +6954,10 @@ async function completeLogin() {
       return;
     }
     if (result.session) saveSession(result.session);
-    user = { name: result.name, email: result.email, level: result.level, dailyViewer: !!result.dailyViewer };
+    user = { name: result.name, email: result.email, level: result.level, dailyViewer: !!result.dailyViewer, tempAdminUntil: result.tempAdminUntil || '' };
+    tempAdminBar();
+    if (result.testCopy && !document.getElementById('test-copy-bar')) { const tb = document.createElement('div'); tb.id = 'test-copy-bar'; tb.className = 'temp-admin-bar'; tb.style.background = '#fef3f2'; tb.style.color = '#b42318'; tb.innerText = 'TEST COPY · changes here do not touch the real Taskando'; document.body.insertBefore(tb, document.body.firstChild); }
+    if (!loginNoteDone) { loginNoteDone = true; setTimeout(showLoginNote, 3000); }
     ACCESS = result.access || {};
     try { localStorage.setItem('tk_last_access', JSON.stringify(result.level === 0 ? { all: true } : ACCESS)); } catch (e) {}
     try { localStorage.setItem('tk_last_name', result.name); sessionStorage.setItem('tk_in', '1'); } catch (e) {}
@@ -9780,7 +9810,7 @@ function hideAllForms() {
   document.querySelectorAll('.fs-on').forEach(x => x.classList.remove('fs-on'));
   document.body.classList.remove('fs-mode');
   closeColFilter();
-  ['form-dynamic', 'form-templates', 'form-chain', 'form-tasks', 'form-reports', 'form-cheques', 'form-work', 'form-open', 'form-points', 'form-assign', 'form-myassigned', 'form-projects', 'form-approvals', 'form-push', 'form-reminders', 'form-devices', 'form-phases', 'form-rola', 'form-hpold', 'form-removeref', 'form-access', 'form-board', 'partial-section', 'recent-section']
+  ['form-dynamic', 'form-templates', 'form-chain', 'form-tasks', 'form-reports', 'form-cheques', 'form-work', 'form-open', 'form-points', 'form-assign', 'form-myassigned', 'form-projects', 'form-approvals', 'form-push', 'form-reminders', 'form-devices', 'form-phases', 'form-rola', 'form-hpold', 'form-removeref', 'form-links', 'form-tempadmin', 'form-access', 'form-board', 'partial-section', 'recent-section']
     .forEach(id => { const el = document.getElementById(id); if (el && !(id === 'form-reminders' && remDrawerOpen) && !(el.closest && el.closest('#fab-win'))) el.classList.add('hidden'); });
   document.querySelectorAll('#scr-entry [id^="form-"]').forEach(el => { if (!(el.closest && el.closest('#fab-win'))) el.classList.add('hidden'); });
 }
@@ -9896,6 +9926,8 @@ function renderFormInterface() {
   if (t.panel === "rola") { document.getElementById('form-rola').classList.remove('hidden'); loadRola(); return; }
   if (t.panel === "hpold") { document.getElementById('form-hpold').classList.remove('hidden'); hpInfo(); return; }
   if (t.panel === "removeref") { document.getElementById('form-removeref').classList.remove('hidden'); rrFind(true); return; }
+  if (t.panel === "links") { document.getElementById('form-links').classList.remove('hidden'); linksInfo(); return; }
+  if (t.panel === "tempadmin") { document.getElementById('form-tempadmin').classList.remove('hidden'); taLoad(); return; }
   if (t.panel === "access") {
     document.getElementById('form-access').classList.remove('hidden');
     loadAccess();
@@ -14726,6 +14758,103 @@ function grandRender() {
 
 function grandOpenAll(on) {
   document.querySelectorAll('#grand-box details.grand-task').forEach(d => { d.open = on; });
+}
+
+
+let loginNoteDone = false;
+
+function tempAdminBar() {
+  let el = document.getElementById('temp-admin-bar');
+  if (!user || !user.tempAdminUntil) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'temp-admin-bar'; el.className = 'temp-admin-bar'; document.body.insertBefore(el, document.body.firstChild); }
+  el.innerText = 'You have admin rights until ' + user.tempAdminUntil + ' (given by Jawad).';
+}
+
+function showLoginNote() {
+  if (!user) return;
+  const today = ymdLocal(new Date());
+  const kSeen = 'tk_seen|' + user.name, kDay = 'tk_note_day|' + user.name;
+  let last = 0, day = '';
+  try { last = Number(localStorage.getItem(kSeen)) || 0; day = localStorage.getItem(kDay) || ''; } catch (e) {}
+  const mine = p => !p.assignedTo || p.assignedTo === user.name;
+  const isMineTask = p => user.level > 0 ? mine(p) : p.assignedTo === user.name;
+  const fresh = last ? pendingItems.filter(p => (p.arrivedMs || 0) > last && isMineTask(p)) : [];
+  const forMe = pendingItems.filter(p => p.assignedTo === user.name);
+  const must = pendingItems.filter(p => p.mandatory && isMineTask(p));
+  const imp = pendingItems.filter(p => p.important && isMineTask(p));
+  const asg = (assignedMine || []).slice();
+  const rem = remData && remData.items ? remData.items.filter(x => x.status === 'Open' && x.dueMs && x.dueDay && x.dueDay <= today && !(x.hideTill && x.hideTill > Date.now())) : [];
+  const save = () => { try { localStorage.setItem(kSeen, String(Date.now())); localStorage.setItem(kDay, today); } catch (e) {} };
+  if (!fresh.length && !forMe.length && !must.length && !imp.length && !asg.length && !rem.length) { save(); return; }
+  if (day === today && !fresh.length) { save(); return; }
+  const key = p => escapeHtml(p.taskName) + ' · ' + escapeHtml(keyLabel(p));
+  const sec = (icon, title, list, fn) => list.length ? `<div class="ln-sec"><h4>${icon} ${title} <span class="report-meta">${list.length}</span></h4><ul>${list.slice(0, 6).map(x => '<li>' + fn(x) + '</li>').join('')}${list.length > 6 ? '<li class="report-meta">and ' + (list.length - 6) + ' more</li>' : ''}</ul></div>` : '';
+  let ov = document.getElementById('login-note');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'login-note'; ov.className = 'daily-overlay'; document.body.appendChild(ov); }
+  ov.classList.remove('hidden');
+  ov.innerHTML = `<div class="daily-panel" style="max-width:520px;"><h2>Hello ${escapeHtml(user.name)} &#128075;</h2><p class="report-meta">${last ? 'Since you were last here' : 'Here is what needs you today'}</p>
+    ${sec('&#9733;', 'Do these first (skipped steps)', must, key)}
+    ${sec('&#128666;', 'Tasks and consignments given to you', forMe, key)}
+    ${sec('&#127381;', 'New tasks', fresh.filter(p => forMe.indexOf(p) === -1), key)}
+    ${sec('&#10071;', 'Marked important', imp.filter(p => must.indexOf(p) === -1), key)}
+    ${sec('&#128204;', 'Assigned to you', asg, x => escapeHtml(x.title || '') + (x.dueMs ? ' <span class="report-meta">· due ' + escapeHtml(new Date(x.dueMs).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) + '</span>' : ''))}
+    ${sec('&#9200;', 'Reminders for today', rem, x => escapeHtml(x.title || ''))}
+    <div class="report-bar" style="margin-top:12px;"><button class="btn btn-primary" id="login-note-ok">Got it</button></div></div>`;
+  const close = () => { ov.classList.add('hidden'); save(); };
+  document.getElementById('login-note-ok').onclick = close;
+  ov.onclick = e => { if (e.target === ov) close(); };
+}
+
+async function linksInfo() {
+  try {
+    const r = await apiCall('linksInfo');
+    if (!r.ok) return;
+    const t = x => x.saved ? '· from ' + (x.source || 'file') + (x.syncedAt ? ', updated ' + x.syncedAt : '') + (x.error ? ' · ⚠ ' + x.error : '') : '· no link saved yet';
+    document.getElementById('lk-imp-info').innerText = t(r.imp);
+    document.getElementById('lk-hp-info').innerText = t(r.hp) + (r.hp.oldLoaded ? '' : '');
+  } catch (e) {}
+}
+
+async function linksSync(which) {
+  toast('Syncing…');
+  try {
+    const r = await apiCall(which === 'hp' ? 'hpSync' : 'importSync', {});
+    toast(r.ok ? (r.same ? 'Already up to date' : 'Updated') : (r.error || 'Could not sync'), !r.ok);
+    if (which === 'hp') { hpData = null; try { localStorage.removeItem('tk_hp_cache'); } catch (e) {} } else impData = null;
+    linksInfo();
+  } catch (e) { toast('Network error', true); }
+}
+
+let taData = null;
+
+async function taLoad() {
+  const box = document.getElementById('ta-box');
+  try {
+    const r = await apiCall('tempAdminList');
+    if (!r.ok) { box.innerText = r.error || 'Could not load'; return; }
+    taData = r;
+    taRender();
+  } catch (e) { box.innerText = 'Network error'; }
+}
+
+function taRender() {
+  const box = document.getElementById('ta-box');
+  const def = new Date(Date.now() + 86400000);
+  const dv = ymdLocal(def) + 'T' + String(def.getHours()).padStart(2, '0') + ':00';
+  box.innerHTML = (taData.users || []).map((u, i) => `<div class="ta-row"><b style="min-width:120px">${escapeHtml(u.name)}</b>${u.until ? `<span class="status-pill status-done">Admin until ${escapeHtml(u.untilAt)}</span><span class="report-meta">given by ${escapeHtml(u.by)} · ${escapeHtml(u.at)}</span><button class="btn btn-small icon-cross" onclick="taSave(${i}, true)">End now</button>` : `<span class="report-meta">Admin until</span><input type="datetime-local" id="ta-t-${i}" value="${dv}"><button class="btn btn-small btn-primary" onclick="taSave(${i}, false)">Give admin rights</button>`}</div>`).join('') || '<div class="report-meta">No other active users.</div>';
+}
+
+async function taSave(i, end) {
+  const u = taData.users[i];
+  const v = end ? '' : valOf('ta-t-' + i);
+  if (!end && !v) return toast('Pick the date and time', true);
+  try {
+    const r = await apiCall('tempAdminSave', { email: u.email, end: end, until: end ? 0 : new Date(v).getTime() });
+    if (!r.ok) return toast(r.error || 'Could not save', true);
+    taData = r;
+    taRender();
+    toast(end ? 'Admin rights ended. It takes effect on their next refresh.' : u.name + ' has admin rights now. They need to refresh once.');
+  } catch (e) { toast('Network error', true); }
 }
 </script>
 </body>
