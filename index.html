@@ -1563,6 +1563,12 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .fab-pill.on .fab-ico { background: var(--pine, #24533a); }
 .fab-badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #f2a541; color: #1f2937; font-size: 0.68rem; line-height: 18px; text-align: center; }
 .dash-mode .fab-stack { display: none !important; }
+body:not(.fab-open):not(.rem-open):not(.fabwin-open) #fab-stack, body:not(.fab-open):not(.rem-open):not(.fabwin-open) #fab-rem { display: none !important; }
+body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none; }
+#fab-plus { transition: transform 0.18s; } body.fab-open #fab-plus { transform: rotate(45deg); }
+.plus-menu.fab-row { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: calc(100vw - 110px); gap: 6px; background: transparent; border: 0; box-shadow: none; padding: 0; }
+.plus-menu.fab-row button { background: #fff; border: 2px solid var(--pine, #24533a); border-radius: 999px; padding: 9px 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.18); white-space: nowrap; }
+.plus-menu.fab-row button.hidden { display: none; }
 @media (max-width: 600px) { .fab-lbl, .fab-rem-lbl { display: none; } }
 .fab-rem.on { background: var(--pine, #24533a); color: #fff; }
 .collab-badge { position: fixed; left: 14px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 8px; background: #24533a; border: 1px solid #24533a; border-radius: 999px; padding: 5px 12px 5px 14px; box-shadow: var(--shadow-md); font-size: 0.72rem; color: rgba(255,255,255,0.88); font-weight: 600; pointer-events: none; }
@@ -1755,6 +1761,9 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .dsh-tb-track { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .dsh-tb-run { display: inline-flex; gap: 12px; white-space: nowrap; animation: dshTbRun linear infinite; }
 .dsh-today-banner:hover .dsh-tb-run { animation-play-state: paused; }
+.dsh-tk-day { background: linear-gradient(90deg, #b7791f, #d69e2e); animation: none; } .dsh-tk-rola { background: linear-gradient(90deg, #7a271a, #b42318); animation: none; } .dsh-tk-rem { animation: none; }
+.dsh-tk-day .dsh-tb-h span { color: #b7791f; } .dsh-tk-rola .dsh-tb-h span { color: #b42318; }
+.dsh-tk-rola .dsh-tb-i.late { background: rgba(255,255,255,0.18); }
 .dsh-tb-i { background: rgba(255,255,255,0.14); border-radius: 8px; padding: 3px 10px; font-size: 0.88rem; } .dsh-tb-i.late { background: #e24b4a; }
 @keyframes dshTbRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes dshTbPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(36,83,58,0.0); } 50% { box-shadow: 0 0 0 4px rgba(36,83,58,0.18); } }
@@ -1765,6 +1774,26 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .rem-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--border-color); margin: 6px 0 10px; }
 .rem-tab { border: 0; background: transparent; font-size: 1rem; font-weight: 700; padding: 10px 14px 8px; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; color: var(--text-dim); border-radius: 10px 10px 0 0; }
 .rem-tab:hover { background: #f2f6f3; } .rem-tab.active { color: var(--primary-color, #14584f); border-bottom-color: var(--primary-color, #14584f); background: #eef6f2; }
+.rem-gear { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; line-height: 1; } .rem-gear.on { background: #eef6f2; border-color: #9ccbb8; }
+.rem-tab { font-size: 1.3rem; padding: 8px 16px 6px; } .rem-tab .sidebar-count { font-size: 0.7rem; vertical-align: top; }
+.asg-stage { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #eef2f6; color: #344054; margin-left: 4px; white-space: nowrap; }
+.asg-stage.st-progress { background: #e0ecff; color: #1d4ed8; } .asg-stage.st-postpone { background: #f2f4f7; color: #667085; } .asg-stage.st-reassign { background: #fde8e8; color: #b42318; } .asg-stage.st-test { background: #fff4dc; color: #8a5a00; } .asg-stage.st-done { background: #e6f6ec; color: #1f7a45; }
+.asg-pts { font-size: 0.75rem; font-weight: 800; color: #8a5a00; background: #fff8e6; border-radius: 999px; padding: 1px 8px; margin-left: 4px; white-space: nowrap; }
+.asg-stages { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .asg-stages button { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; } .asg-stages button.on { background: var(--pine, #24533a); color: #fff; border-color: var(--pine, #24533a); } .asg-stages button.dn { border-color: #1f7a45; color: #1f7a45; } .asg-stages button.rs { border-color: #b42318; color: #b42318; }
+.rem-asg-more { flex-basis: 100%; margin-top: 4px; order: 4; }
+.chat { display: flex; flex-direction: column; gap: 4px; background: #efeae2; border-radius: 12px; padding: 8px; margin: 6px 0; }
+.chat-b { max-width: 82%; padding: 5px 9px 3px; border-radius: 10px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 0.88rem; align-self: flex-start; word-wrap: break-word; }
+.chat-b.me { align-self: flex-end; background: #d9fdd3; }
+.chat-b small { display: block; text-align: right; font-size: 0.68rem; color: #667085; margin-top: 1px; }
+.chat-b .chat-who { display: block; font-size: 0.72rem; font-weight: 800; color: #1d4ed8; }
+.chat-sys { align-self: center; font-size: 0.72rem; background: #fff7d6; color: #6b4500; border-radius: 8px; padding: 2px 8px; }
+.chat-older { align-self: center; border: 0; background: rgba(255,255,255,0.8); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; cursor: pointer; }
+.chat-in { display: flex; gap: 6px; margin-top: 4px; } .chat-in input { flex: 1; border-radius: 999px; margin: 0; } .chat-send { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #128c7e; color: #fff; font-size: 1rem; cursor: pointer; flex: none; }
+.hp-slips-box { border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
+.hp-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: 0.88rem; }
+.hp-slip.over { border-color: #f04438; background: #fff1f0; } .hp-slip.over .hp-slip-d { color: #b42318; font-weight: 800; }
+.hp-slip-k { cursor: pointer; } .hp-slip-k b { font-size: 1rem; } .hp-slip-st { font-weight: 700; } .hp-slip .btn { margin-left: auto; }
+.chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
 .myday-head { display: flex; flex-direction: column; gap: 2px; background: linear-gradient(120deg, #fff7e0, #ffeccc); border: 1px solid #fedf89; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
@@ -2419,6 +2448,9 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <label style="margin-top:12px;">Ready comments for the comment list</label>
 <p class="report-meta">One per line. Sumaira picks them with the arrow keys or from the list. Her own most-used comments show at the top by themselves.</p>
 <textarea id="hp-cm-ed" rows="6" style="width:100%"></textarea>
+<label style="margin-top:12px;">Received slips</label>
+<p class="report-meta">When a payment is ticked received, the slip goes to <b>Enter to IDS</b>. The IDS person ticks it after entering, then it waits in <b>Update File</b> until the HP Master shows it paid (then it goes away by itself). After the grace days each waiting slip takes minus points every day from the person on that step and turns red at the top.</p>
+<div id="hp-slip-ed"></div>
 <div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases and comments</button></div>
 <p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
 </details>
@@ -2431,6 +2463,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <select id="hp-sort" onchange="renderHp()" title="Sort"><option value="bal">Biggest balance</option><option value="late">Most late first</option><option value="due">Next due first</option><option value="name">Name A-Z</option></select>
 <button class="btn btn-small" onclick="hpClear()">Clear</button>
 </div>
+<div id="hp-slips"></div>
 <div id="hp-chips" class="imp-chips"></div>
 <div id="hp-chips2" class="imp-chips"></div>
 <div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><span class="report-meta" id="hp-count"></span></div>
@@ -2479,10 +2512,12 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="form-reminders" class="hidden">
 <div class="report-bar">
 <button class="btn btn-primary btn-small" onclick="remEdit('')">+ New reminder</button>
+<button class="btn btn-small hidden" id="rem-asg-btn" onclick="remAsgNew()">+ New assignment</button>
 </div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
-<div class="rem-top"><button class="rem-tab" id="rem-who-myday" onclick="remWhoSet('myday')">&#9728;&#65039; My Day</button><button class="rem-tab" id="rem-who-mine" onclick="remWhoSet('mine')">&#9200; Reminders</button><button class="rem-tab" id="rem-who-assigned" onclick="remWhoSet('assigned')">&#128204; Assignments</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button></div>
-<div class="report-bar">
+<div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
+<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">&#128203;</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
+<div class="report-bar" id="rem-filters">
 <button class="btn btn-small" id="rem-view-list" onclick="remView='list'; renderReminders()">List</button>
 <button class="btn btn-small" id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button>
 <select id="rem-show" class="report-search" style="width:auto" onchange="renderReminders()"><option value="todo">To do</option><option value="done">Done</option><option value="open">All</option></select>
@@ -3215,7 +3250,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R56";
+const APP_VERSION = "R58";
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -3278,7 +3313,7 @@ function repLiveUpdate() {
   const f = document.getElementById('form-reports');
   if (!f || f.classList.contains('hidden')) return;
   if (reportTab === 'rdays') return loadRdm();
-  if (reportTab === 'stmt') return loadStmt();
+  if (reportTab === 'stmt') return loadStmt(true);
   if (reportTab === 'late') return loadLate();
   if (reportTab === 'times') return loadTaskTimes();
   if (reportTab === 'simple') { reportData = null; return showReportTab('simple'); }
@@ -3912,7 +3947,8 @@ function renderDash(animate, stale) {
   const want = dashRangeDates(dashRange);
   const wrong = !dashScreenMode && (D.from !== (dashRange === 'custom' ? dashFrom : want[0]) || D.to !== (dashRange === 'custom' ? dashTo : want[1]));
   const old = !!stale || wrong;
-  const topX = dashScreenMode ? '' : dashTodayBanner() + dashRolaHtml();
+  const rolaCard = dashScreenMode ? '' : dashRolaHtml();
+  const topX = dashScreenMode ? '' : dashTodayBanner() + rolaCard;
   root.innerHTML = (old ? `<div class="dsh-loadbar">&#8635; ${wrong ? 'Loading ' + escapeHtml((ranges.filter(x => x[0] === dashRange)[0] || ['', 'new dates'])[1]) + '… the numbers below are still the old ones.' : 'Showing the last saved numbers, getting the newest…'}</div>` : '') + html.slice(0, heroEnd) + (topX ? `<div class="dsh-under">${topX}</div>` : '') + html.slice(heroEnd);
   root.classList.toggle('dsh-old', old);
   dashUpdText();
@@ -3924,16 +3960,31 @@ function renderDash(animate, stale) {
 let dashLoading = false;
 let dashRola = null, dashRolaAt = 0;
 
-function dashTodayBanner() {
-  if (!remData) return '';
-  const today = ymdLocal(new Date());
-  const r = (remData.items || []).filter(x => x.status === 'Open' && x.dueMs && x.dueDay && x.dueDay <= today && !(x.hideTill && x.hideTill > Date.now()));
-  const a = (remData.assigned || []).filter(x => x.dueMs && ymdLocal(new Date(x.dueMs)) <= today);
-  const items = r.map(x => ({ t: x.title, late: x.dueDay < today, k: 'rem' })).concat(a.map(x => ({ t: x.title, late: x.late, k: 'as' })));
+function dashTicker(cls, icon, label, items, click) {
   if (!items.length) return '';
-  const chip = x => `<span class="dsh-tb-i${x.late ? ' late' : ''}">${x.k === 'as' ? '&#9873; ' : '&#128276; '}${escapeHtml(x.t)}</span>`;
-  const run = items.map(chip).join('');
-  return `<div class="dsh-today-banner" onclick="openReminders()" title="Open my reminders"><b class="dsh-tb-h">Today <span>${items.length}</span></b><div class="dsh-tb-track"><div class="dsh-tb-run" style="animation-duration:${Math.max(12, items.length * 5)}s">${run}${run}</div></div></div>`;
+  const run = items.map(x => `<span class="dsh-tb-i${x.late ? ' late' : ''}">${x.h}</span>`).join('');
+  return `<div class="dsh-today-banner ${cls}" onclick="${click}" title="${escapeHtml(label)}"><b class="dsh-tb-h">${icon} ${escapeHtml(label)} <span>${items.length}</span></b><div class="dsh-tb-track"><div class="dsh-tb-run" style="animation-duration:${Math.max(14, items.length * 5)}s">${run}${run}</div></div></div>`;
+}
+
+function dashTodayBanner() {
+  let out = '';
+  const today = ymdLocal(new Date());
+  if (remData) {
+    const md = remData.myDay || [];
+    const mdItems = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1).map(x => ({ h: '&#9200; ' + escapeHtml(x.title), late: x.late }))
+      .concat((remData.assigned || []).concat(remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1).filter((a, i, A) => A.findIndex(y => y.id === a.id) === i).map(a => ({ h: '&#128203; ' + escapeHtml(a.title), late: a.late })))
+      .concat(myDayChainItems().map(p => ({ h: '&#128279; ' + escapeHtml(p.taskName + ' · ' + keyLabel(p)), late: p.late })));
+    out += dashTicker('dsh-tk-day', '&#9728;&#65039;', 'My Day', mdItems, "remWho='myday'; remPanelToggle(true)");
+  }
+  const rl = ((dashRola && dashRola.lines) || []).filter(x => x.loadToCost !== undefined ? x.loadToCost : x.fromLoad !== false);
+  out += dashTicker('dsh-tk-rola', '&#9201;', 'Rola days · loading to costing', rl.map(x => ({ h: '<b>' + escapeHtml(x.key) + '</b> ' + escapeHtml(x.phase) + ' +' + x.over + 'd', late: x.over > 0 })), 'openRolaReport()');
+  if (remData) {
+    const r = (remData.items || []).filter(x => x.status === 'Open' && x.dueMs && x.dueDay && x.dueDay <= today && !(x.hideTill && x.hideTill > Date.now()));
+    const a = (remData.assigned || []).filter(x => x.dueMs && ymdLocal(new Date(x.dueMs)) <= today);
+    const items = r.map(x => ({ h: '&#128276; ' + escapeHtml(x.title), late: x.dueDay < today })).concat(a.map(x => ({ h: '&#9873; ' + escapeHtml(x.title), late: x.late })));
+    out += dashTicker('dsh-tk-rem', '&#9200;', 'Reminders today', items, "remWho='mine'; remPanelToggle(true)");
+  }
+  return out;
 }
 
 function dashRolaHtml() {
@@ -3942,10 +3993,10 @@ function dashRolaHtml() {
     dashRolaAt = Date.now();
     apiCall('rolaList', {}).then(r => { if (r && r.ok) { dashRola = r; renderDash(false); if (r.stale) apiCall('rolaList', { fresh: true }).then(r2 => { if (r2 && r2.ok) { dashRola = r2; renderDash(false); } }).catch(() => {}); } }).catch(() => {});
   }
-  const lines = ((dashRola && dashRola.lines) || []).filter(x => x.fromLoad !== false);
+  const lines = ((dashRola && dashRola.lines) || []).filter(x => x.loadToCost !== undefined ? x.loadToCost : x.fromLoad !== false);
   if (!lines.length) return '';
   const top = lines.slice(0, 8);
-  return `<section class="dsh-card dsh-rola"><div class="dsh-card-h"><h3>&#9201; Critical Rola days</h3><span>${lines.length} over the limit · from loading onward</span></div><div class="dsh-rola-list">${top.map(x => `<div class="dsh-rola-i" title="${escapeHtml(x.rdays ? rdTip(x.rdays) : '')}" onclick="lateOpenTrail('${escapeHtml(String(x.key).replace(/'/g, "\\'"))}')"><b>${escapeHtml(x.key)}</b><small>${escapeHtml(x.name || '')}</small><span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span><span class="late-badge">+${x.over} days</span></div>`).join('')}${lines.length > 8 ? `<button class="btn btn-small" onclick="openRolaReport()">See all ${lines.length}</button>` : ''}</div></section>`;
+  return `<section class="dsh-card dsh-rola"><div class="dsh-card-h"><h3>&#9201; Critical Rola days</h3><span>${lines.length} over the limit · loading to costing</span></div><div class="dsh-rola-list">${top.map(x => `<div class="dsh-rola-i" title="${escapeHtml(x.rdays ? rdTip(x.rdays) : '')}" onclick="lateOpenTrail('${escapeHtml(String(x.key).replace(/'/g, "\\'"))}')"><b>${escapeHtml(x.key)}</b><small>${escapeHtml(x.name || '')}</small><span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span><span class="late-badge">+${x.over} days</span></div>`).join('')}${lines.length > 8 ? `<button class="btn btn-small" onclick="openRolaReport()">See all ${lines.length}</button>` : ''}</div></section>`;
 }
 
 function openRolaReport() {
@@ -4090,17 +4141,93 @@ function canSeeHp(staffName) {
 
 function openHp() { window.location.hash = '#/staff/' + encodeURIComponent(profile.name) + '/' + encodeURIComponent(HP_NAME); }
 
+function hpIdb() {
+  if (hpIdb.p) return hpIdb.p;
+  hpIdb.p = new Promise(res => {
+    try {
+      const rq = indexedDB.open('taskando', 1);
+      rq.onupgradeneeded = () => { try { rq.result.createObjectStore('kv'); } catch (e) {} };
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+  return hpIdb.p;
+}
+
+async function hpIdbGet(k) {
+  const db = await hpIdb();
+  if (!db) return null;
+  return new Promise(res => { try { const rq = db.transaction('kv', 'readonly').objectStore('kv').get(k); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); } catch (e) { res(null); } });
+}
+
+async function hpIdbPut(k, v) {
+  const db = await hpIdb();
+  if (!db) return;
+  try { const st = db.transaction('kv', 'readwrite').objectStore('kv'); if (v === null) st.delete(k); else st.put(v, k); } catch (e) {}
+}
+
+let hpBootP = null, hpSaveT = null, hpFetching = null;
+
+function hpBoot() {
+  if (hpData) return Promise.resolve(hpData);
+  if (hpBootP) return hpBootP;
+  hpBootP = (async () => {
+    let c = await hpIdbGet('hp');
+    if (!c) { try { c = JSON.parse(localStorage.getItem('tk_hp_cache') || 'null'); } catch (e) { c = null; } }
+    try { localStorage.removeItem('tk_hp_cache'); } catch (e) {}
+    if (c && c.me === (user && user.name) && !hpData) hpData = c;
+    hpBootP = null;
+    return hpData;
+  })();
+  return hpBootP;
+}
+
+function hpSave() {
+  clearTimeout(hpSaveT);
+  hpSaveT = setTimeout(() => { if (hpData) hpIdbPut('hp', JSON.parse(JSON.stringify(hpData, (k, v) => k === '_hay' || k === '_hayN' ? undefined : v))); }, 300);
+}
+
+function hpForget() { hpData = null; hpIdbPut('hp', null); try { localStorage.removeItem('tk_hp_cache'); } catch (e) {} }
+
+function hpOnScreen() { const f = document.getElementById('form-hp'); return !!(f && !f.classList.contains('hidden')); }
+
+function hpRenderKeep() {
+  const ae = document.activeElement, id = ae && ae.id, val = ae && 'value' in ae ? ae.value : null, ss = ae && ae.selectionStart, y = window.scrollY;
+  renderHp();
+  window.scrollTo(0, y);
+  if (id) { const el = document.getElementById(id); if (el) { if (val !== null && el.value !== val) el.value = val; try { el.focus({ preventScroll: true }); if (ss !== null && ss !== undefined) el.setSelectionRange(ss, ss); } catch (e) {} } }
+}
+
+async function hpFetch() {
+  if (hpFetching) return hpFetching;
+  hpFetching = (async () => {
+    try {
+      const r = await apiCall('hpData', { ver: hpData && hpData.ver ? hpData.ver : '' });
+      if (!r || !r.ok) return { err: (r && r.error) || 'Could not load' };
+      if (r.same && hpData) { hpData.syncedMs = r.syncedMs; hpData.syncedAt = r.syncedAt; hpData.error = r.error; return { same: true }; }
+      if (r.same) return { err: 'Could not load' };
+      hpData = r;
+      hpSave();
+      return { changed: true };
+    } catch (e) { return { err: 'Network error' }; }
+    finally { hpFetching = null; }
+  })();
+  return hpFetching;
+}
+
+async function hpPrefetch() {
+  if (!user || !(user.level === 0 || can('hp')) || !hpPid()) return;
+  await hpBoot();
+  await hpFetch();
+}
+
 async function loadHp() {
   const seq = ++hpLoadSeq;
-  if (!hpData) document.getElementById('hp-body').innerHTML = '<div class="report-meta">Loading...</div>';
-  try {
-    const r = await apiCall('hpData');
-    if (seq !== hpLoadSeq) return;
-    if (!r.ok) { document.getElementById('hp-body').innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
-    hpData = r;
-    try { localStorage.setItem('tk_hp_cache', JSON.stringify(r)); } catch (e) {}
-    renderHp();
-  } catch (e) { if (!hpData) document.getElementById('hp-body').innerHTML = '<div class="report-meta">Network error</div>'; }
+  const had = !!hpData;
+  const x = await hpFetch();
+  if (seq !== hpLoadSeq || !hpOnScreen()) return;
+  if (x.err) { if (!hpData) document.getElementById('hp-body').innerHTML = `<div class="report-meta">${escapeHtml(x.err)}</div>`; return; }
+  if (x.changed || !had) hpRenderKeep();
 }
 
 function hpPhases() { return (hpData && hpData.setup && hpData.setup.phases) || []; }
@@ -4109,7 +4236,7 @@ function hpMoney(n) { return 'Rs ' + Math.round(Number(n) || 0).toLocaleString('
 function hpDay(ymd) { if (!ymd) return ''; const p = ymd.split('-'); return Number(p[2]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(p[1]) - 1] + ' ' + p[0].slice(2); }
 function hpJs(s) { return escapeHtml(String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
 
-function hpSearchSoon() { clearTimeout(hpSearchT); hpSearchT = setTimeout(renderHp, 200); }
+function hpSearchSoon() { clearTimeout(hpSearchT); hpSearchT = setTimeout(renderHp, 60); }
 
 function hpSetView(v) { hpView = v; try { localStorage.setItem('tk_hpView2', v); } catch (e) {} renderHp(); }
 
@@ -4134,7 +4261,7 @@ function hpFiltered() {
   const d = hpData;
   const q = String(valOf('hp-q') || '').trim().toLowerCase();
   const br = valOf('hp-branch'), sa = valOf('hp-sales'), ci = valOf('hp-city'), pe = valOf('hp-person');
-  if (q) return d.cases.filter(c => hpHay(c).indexOf(q) !== -1);
+  if (q) return d.cases.filter(c => hpMatch(c, q));
   return d.cases.filter(c => {
     if (c.closed && !hpShowClosed) return false;
     if (c.exempt && !c.closed && !hpShowExempt) return false;
@@ -4145,14 +4272,32 @@ function hpFiltered() {
     if (hpChipOff[c.phase]) return false;
     if (!q && !hpShowUp && c.days !== null && c.days < -1 && !c.closed) return false;
     if (Object.keys(hpDueF).some(k => hpDueF[k]) && !hpDueF[Math.min(c.overdueN, 4)]) return false;
-    if (q && hpHay(c).indexOf(q) === -1) return false;
     return true;
   });
 }
 
 function hpHay(c) {
-  if (c._hay === undefined) c._hay = [c.cs, c.ref, c.name, c.mobile, c.area, c.city, c.sales, c.branch, c.partner, c.satisfied ? 'satisfied' : '', c.chqCase || c.chqN ? 'cheque chq' : '', c.plan].concat((c.notes || []).map(n => n.text + ' ' + n.by)).join(' ').toLowerCase();
+  if (c._hay === undefined) {
+    const ph = hpPhaseById(c.phase);
+    c._hay = [c.cs, c.ref, c.name, c.mobile, c.area, c.city, c.addr, c.sales, c.branch, c.partner, c.satisfied ? 'satisfied' : '', c.chqCase || c.chqN ? 'cheque chq withdraw' : '', c.plan, c.date, c.curDue, hpDay(c.curDue), c.lastPaid, ph ? ph.name : c.phase, c.person, c.closed ? 'closed' : '', c.exempt ? 'exempt' : '', c.total, c.balance, c.curAmt, c.overdueAmt]
+      .concat((c.inst || []).map(it => [it.amt, it.due, hpDay(it.due)].join(' ')))
+      .concat((c.notes || []).map(n => n.text + ' ' + n.by + ' ' + (n.at || ''))).join(' ').toLowerCase();
+    c._hayN = (String(c.mobile || '') + ' ' + String(c.ref || '') + ' ' + String(c.cs || '')).replace(/[^0-9]/g, ' ').replace(/ +/g, ' ') + ' ' + String(c.mobile || '').replace(/[^0-9]/g, '');
+  }
   return c._hay;
+}
+
+function hpMatch(c, q) {
+  const h = hpHay(c);
+  if (h.indexOf(q) !== -1) return true;
+  const words = q.split(/\s+/).filter(Boolean);
+  if (words.length > 1 && words.every(w => h.indexOf(w) !== -1)) return true;
+  const dq = q.replace(/[^0-9]/g, '');
+  if (dq.length >= 3 && dq.length === q.replace(/[\s\-+().\/]/g, '').length) {
+    const dq2 = dq.replace(/^(92|0)/, '');
+    if (c._hayN.indexOf(dq) !== -1 || (dq2.length >= 3 && c._hayN.indexOf(dq2) !== -1)) return true;
+  }
+  return false;
 }
 
 function hpSort(list) {
@@ -4179,6 +4324,7 @@ function renderHp() {
     document.getElementById('hp-link-status').innerText = d.linkSet ? 'A link is saved. Paste a new one only if the file moved.' : 'No link saved yet.';
     if (!d.linkSet && !hpAdmOpened) { adm.open = true; hpAdmOpened = true; }
     if (!hpSetupDraft) hpSetupDraft = JSON.parse(JSON.stringify(d.setup.phases));
+    if (!hpSlipDraft) hpSlipDraft = JSON.parse(JSON.stringify(d.setup.slip || { grace: 3, minus: 1, ids: [], file: [] }));
     renderHpSetup();
   }
   if (d.isAdmin) { const ce = document.getElementById('hp-cm-ed'); if (ce && hpCmDraft === null) { hpCmDraft = (d.setup.comments || []).join('\n'); ce.value = hpCmDraft; } }
@@ -4193,6 +4339,7 @@ function renderHp() {
   ['days', 'phase', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
   const body = document.getElementById('hp-body');
   if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the HP Master link in Admin → Data links.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; document.getElementById('hp-chips2').innerHTML = ''; return; }
+  renderHpSlips();
   const all = hpFiltered();
   const base = d.cases.filter(c => !c.closed && (hpShowExempt || !c.exempt));
   const chips = hpPhases().map(p => {
@@ -4316,7 +4463,7 @@ function hpInitials(n) { return String(n || '?').replace(/\(.*\)/, '').trim().sp
 function hpNoteHtml(n) {
   const icon = { called: '&#128222;', msgsent: '&#128233;', msg: '&#128203;', recv: '&#9989;', extend: '&#9203;', old: '&#128450;', comment: '&#128172;' }[n.kind] || '&#128172;';
   const when = n.atMs ? hpWhen(n.atMs) : n.at;
-  return `<div class="hp-cm k-${escapeHtml(n.kind)}"><div class="hp-av" title="${escapeHtml(n.by)}">${escapeHtml(hpInitials(n.by))}</div><div class="hp-cm-b"><div class="hp-cm-h"><b>${escapeHtml(n.by || '')}</b><span>${icon}</span><span class="report-meta" title="${escapeHtml(n.at)}">${escapeHtml(when)}</span>${n.inst ? `<span class="hp-cm-inst">inst ${escapeHtml(n.inst)}</span>` : ''}</div><div class="hp-cm-t">${escapeHtml(n.text)}</div></div></div>`;
+  return `<div class="hp-cm k-${escapeHtml(n.kind)}"><div class="hp-av" title="${escapeHtml(n.by)}">${escapeHtml(hpInitials(n.by))}</div><div class="hp-cm-b"><div class="hp-cm-h"><b>${escapeHtml(n.by || '')}</b><span>${icon}</span><span class="report-meta" title="${escapeHtml(n.at)}">${escapeHtml(when)}${n.pending ? ' · saving…' : ''}</span>${n.inst ? `<span class="hp-cm-inst">inst ${escapeHtml(n.inst)}</span>` : ''}</div><div class="hp-cm-t">${escapeHtml(n.text)}</div></div></div>`;
 }
 
 function hpCaseHtml(c) {
@@ -4434,17 +4581,44 @@ function hpExtendOpen(cs, n) {
 }
 
 async function hpAct(cs, what, inst, extra) {
-  try {
-    const r = await apiCall('hpAct', Object.assign({ cs: cs, what: what, inst: inst || '' }, extra || {}));
-    if (!r.ok) { toast(r.error || 'Could not save', true); renderHp(); return; }
-    const i = hpData.cases.findIndex(x => x.cs === cs);
-    if (i !== -1 && r.item) hpData.cases[i] = r.item;
+  const quick = what === 'note' || what === 'msg';
+  const c0 = hpData.cases.filter(x => x.cs === cs)[0];
+  let tmp = null;
+  if (quick && c0) {
+    const kind = what === 'msg' ? 'msg' : (extra && extra.kind) || 'comment';
+    const text = what === 'msg' ? 'Message copied: ' + String((extra && extra.label) || '') : String((extra && extra.text) || '');
+    const now = Date.now(), d = new Date(now);
+    tmp = { id: 'tmp' + now, kind: kind, text: text, by: user.name, atMs: now, at: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), inst: String(inst || ''), pending: true };
+    c0.notes = (c0.notes || []).concat([tmp]);
+    c0.noteN = (c0.noteN || 0) + 1;
+    c0.lastNote = tmp.at;
+    if (kind !== 'recv') c0.fuN = (c0.fuN || 0) + 1;
+    delete c0._hay;
     hpSugI = -1;
-    toast(what === 'recv' ? 'Marked received.' : what === 'unrecv' ? 'Marked not received.' : what === 'extend' ? 'Days added.' : 'Saved. Press Tab for the next case.');
+    if (what === 'note') { const el = document.getElementById('hpn-' + cs); if (el) el.value = ''; }
     renderHp();
     if (what === 'note' && hpCur === cs) { const el = document.getElementById('hpn-' + cs); if (el) el.focus({ preventScroll: true }); }
-    try { localStorage.setItem('tk_hp_cache', JSON.stringify(hpData, (k, v) => k === '_hay' ? undefined : v)); } catch (e) {}
-  } catch (e) { toast('Network error', true); }
+    toast(what === 'msg' ? 'Saved.' : 'Saved. Press Tab for the next case.');
+  }
+  const undo = () => {
+    if (!tmp) return;
+    const c = hpData.cases.filter(x => x.cs === cs)[0];
+    if (c) { c.notes = (c.notes || []).filter(n => n !== tmp); c.noteN = Math.max(0, (c.noteN || 1) - 1); delete c._hay; }
+    hpRenderKeep();
+    if (what === 'note' && extra && !extra.kind) { const el = document.getElementById('hpn-' + cs); if (el && !el.value) el.value = extra.text || ''; }
+  };
+  try {
+    const r = await apiCall('hpAct', Object.assign({ cs: cs, what: what, inst: inst || '' }, extra || {}));
+    if (!r.ok) { toast(r.error || 'Could not save', true); if (tmp) undo(); else renderHp(); return; }
+    const i = hpData.cases.findIndex(x => x.cs === cs);
+    if (i !== -1 && r.item) hpData.cases[i] = r.item;
+    if (r.ver) hpData.ver = r.ver;
+    hpSave();
+    if (tmp) { hpRenderKeep(); return; }
+    hpSugI = -1;
+    toast(what === 'recv' ? 'Marked received.' : what === 'unrecv' ? 'Marked not received.' : what === 'extend' ? 'Days added.' : 'Saved.');
+    renderHp();
+  } catch (e) { toast('Network error. Not saved.', true); if (tmp) undo(); }
 }
 
 function hpNote(cs) {
@@ -4496,7 +4670,7 @@ async function hpSaveLink() {
   if (!link) return toast('Paste the link first', true);
   const b = document.getElementById('hp-link-btn');
   b.disabled = true;
-  try { const r = await apiCall('hpLinkSave', { link: link }); const st = document.getElementById('hp-link-status'); if (st) st.innerText = r.ok ? 'Saved. ' + (r.cases || 0) + ' cases read.' : (r.error || 'Could not save'); toast(r.ok ? 'Saved. ' + (r.cases || 0) + ' cases synced.' : (r.error || 'Could not save'), !r.ok); if (r.ok) { document.getElementById('hp-link').value = ''; hpData = null; try { localStorage.removeItem('tk_hp_cache'); } catch (e) {} linksInfo(); } }
+  try { const r = await apiCall('hpLinkSave', { link: link }); const st = document.getElementById('hp-link-status'); if (st) st.innerText = r.ok ? 'Saved. ' + (r.cases || 0) + ' cases read.' : (r.error || 'Could not save'); toast(r.ok ? 'Saved. ' + (r.cases || 0) + ' cases synced.' : (r.error || 'Could not save'), !r.ok); if (r.ok) { document.getElementById('hp-link').value = ''; hpForget(); linksInfo(); } }
   catch (e) { toast('Network error', true); }
   b.disabled = false;
 }
@@ -4542,6 +4716,7 @@ async function hpImportOld() {
 }
 
 function renderHpSetup() {
+  renderHpSlipSetup();
   const el = document.getElementById('hp-phases-ed');
   if (!el || !hpSetupDraft) return;
   const staff = (hpData && hpData.staff) || [];
@@ -4561,15 +4736,71 @@ function renderHpSetup() {
   </div>`).join('');
 }
 
+let hpSlipDraft = null, hpSlipF = '';
+
+function hpSlipList() {
+  const d = hpData, S = (d.setup && d.setup.slip) || { grace: 3 };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const out = [];
+  d.cases.forEach(c => (c.slips || []).forEach(sl => {
+    const s0 = new Date(sl.since); s0.setHours(0, 0, 0, 0);
+    const days = Math.round((today - s0) / 86400000);
+    out.push(Object.assign({ c: c, days: days, over: days > S.grace }, sl));
+  }));
+  return out.sort((a, b) => (b.over - a.over) || (b.days - a.days));
+}
+
+function hpCanIds() { const d = hpData; return !!(d && (d.isAdmin || (((d.setup || {}).slip || {}).ids || []).indexOf(d.me) !== -1)); }
+
+function renderHpSlips() {
+  const box = document.getElementById('hp-slips');
+  if (!box || !hpData) return;
+  const L = hpSlipList();
+  if (!L.length) { box.innerHTML = ''; return; }
+  const S = hpData.setup.slip || { grace: 3 };
+  const nI = L.filter(x => x.stage === 'ids').length, nF = L.filter(x => x.stage === 'file').length, nR = L.filter(x => x.over).length;
+  const show = L.filter(x => hpSlipF ? x.stage === hpSlipF : x.over);
+  const ci = hpCanIds();
+  const row = x => `<div class="hp-slip${x.over ? ' over' : ''}"><span class="hp-slip-k" onclick="hpSlipGo('${hpJs(x.c.cs)}')" title="Open this case"><b>${escapeHtml(x.c.ref || x.c.cs)}</b> ${escapeHtml(x.c.name || '')}</span><span>Inst ${x.n} · ${hpMoney(x.amt)}</span><span class="report-meta">recd ${escapeHtml(hpDay(x.recd))} by ${escapeHtml(x.by)}${x.idsBy ? ' · IDS ' + escapeHtml(x.idsBy) : ''}</span><span class="hp-slip-st">${x.stage === 'ids' ? '&#128190; Enter to IDS' : '&#128193; Update File'}</span><span class="hp-slip-d">${x.days} day${x.days === 1 ? '' : 's'}${x.over ? ' · minus' : ''}</span>${ci ? (x.stage === 'ids' ? `<button class="btn btn-small btn-primary" onclick="hpAct('${hpJs(x.c.cs)}', 'ids', ${x.n})">&#10003; Entered in IDS</button>` : `<button class="btn btn-small" title="Not entered after all" onclick="hpAct('${hpJs(x.c.cs)}', 'unids', ${x.n})">&#8617;</button>`) : ''}</div>`;
+  box.innerHTML = `<div class="hp-slips-box"><div class="imp-chips" style="margin:0"><b style="margin-right:6px">&#129534; Received slips</b><button class="imp-chip${hpSlipF === 'ids' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'ids' ? '' : 'ids'; renderHpSlips()">&#128190; Enter to IDS <b>${nI}</b></button><button class="imp-chip${hpSlipF === 'file' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'file' ? '' : 'file'; renderHpSlips()">&#128193; Update File <b>${nF}</b></button>${nR ? `<span class="late-badge">${nR} past ${S.grace} days</span>` : ''}</div>${show.length ? show.map(row).join('') : ''}</div>`;
+}
+
+function hpSlipGo(cs) {
+  const q = document.getElementById('hp-q');
+  if (q) q.value = cs;
+  hpOpen[cs] = true;
+  renderHp();
+  setTimeout(() => { const el = document.querySelector('.hp-line.open') || document.querySelector('.hp-line'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 50);
+}
+
+function renderHpSlipSetup() {
+  const el = document.getElementById('hp-slip-ed');
+  if (!el || !hpSlipDraft) return;
+  const staff = (hpData && hpData.staff) || [];
+  const D = hpSlipDraft;
+  const pick = k => `<div class="asg-stages">${staff.map(n => `<button class="${(D[k] || []).indexOf(n) !== -1 ? 'on' : ''}" onclick="hpSlipPerson('${k}', '${hpJs(n)}')">${escapeHtml(n)}</button>`).join('')}</div>`;
+  el.innerHTML = `<div class="report-bar" style="margin:4px 0"><label class="inline-label">Grace days <input type="number" min="0" max="60" value="${D.grace}" style="width:70px" onchange="hpSlipDraft.grace = Number(this.value)"></label><label class="inline-label">Minus points per day <input type="number" min="0" max="100" value="${D.minus}" style="width:70px" onchange="hpSlipDraft.minus = Number(this.value)"></label></div>
+    <div class="report-meta">Enters slips in IDS (ticks them, takes the minus on Enter to IDS):</div>${pick('ids')}
+    <div class="report-meta">Updates the HP Master file (takes the minus on Update File):</div>${pick('file')}`;
+}
+
+function hpSlipPerson(k, n) {
+  const L = hpSlipDraft[k] = hpSlipDraft[k] || [];
+  const i = L.indexOf(n);
+  if (i === -1) L.push(n); else L.splice(i, 1);
+  renderHpSlipSetup();
+}
+
 function hpPhaseAdd() { hpSetupDraft.push({ id: 'p' + Date.now().toString(36), name: 'New phase', from: 0, to: 0, person: '', task: '', color: '#98a2b3', messages: [] }); renderHpSetup(); }
 function hpPhaseMove(i, d) { const j = i + d; if (j < 0 || j >= hpSetupDraft.length) return; const t = hpSetupDraft[i]; hpSetupDraft[i] = hpSetupDraft[j]; hpSetupDraft[j] = t; renderHpSetup(); }
 
 async function hpSaveSetup() {
   try {
-    const r = await apiCall('hpSetupSave', { phases: hpSetupDraft, comments: String(valOf('hp-cm-ed') || '').split('\n').map(x => x.trim()).filter(Boolean) });
+    const r = await apiCall('hpSetupSave', { phases: hpSetupDraft, slip: hpSlipDraft || undefined, comments: String(valOf('hp-cm-ed') || '').split('\n').map(x => x.trim()).filter(Boolean) });
     if (!r.ok) return toast(r.error || 'Could not save', true);
     toast('Phases and comments saved.');
     hpSetupDraft = null;
+    hpSlipDraft = null;
     hpCmDraft = null;
     await loadHp();
   } catch (e) { toast('Network error', true); }
@@ -5133,7 +5364,7 @@ function impLineHtml(g, B) {
       ${g.bm.map(b => `<span class="box-tag">${escapeHtml(b)}</span>`).join(' ')}
       ${st && st.state !== 'Open' ? `<span class="imp-pill imp-st-cancel">${escapeHtml(st.state)}</span>` : ''}
       ${post ? `<span class="imp-pill imp-post-pill" title="${escapeHtml('Postponed by ' + (post.by || '') + ' · ' + (post.at || ''))}">&#9208; till ${escapeHtml(formatDateDMY(post.till))}</span>` : ''}
-      <span class="imp-icons"><button class="imp-ico" title="${post ? 'Postponed till ' + escapeHtml(formatDateDMY(post.till)) + '. Click to change' : 'Postpone till a date: it goes dim at the bottom'}" onclick="event.stopPropagation(); impPostOpen(impFlat[${i}])">${post ? '&#9208;' : '<span style=\'opacity:0.45\'>&#9208;</span>'}</button>${impData.canPin ? `<button class="imp-ico" title="${importPinned(g) ? 'Unpin' : 'Pin on top'}" onclick="event.stopPropagation(); impPinToggle(impFlat[${i}])">${importPinned(g) ? '&#128204;' : '<span style=\'opacity:0.45\'>&#128204;</span>'}</button>` : ''}${rdHtml(gRdays(g))}${impData.level === 0 && impRefs(g).length ? `<button class="imp-ico" title="Edit the name used in tasks" onclick="event.stopPropagation(); keyEditPop(impRefs(impFlat[${i}]).map(n => ({ ref: n, cs: '' })), this, true)">&#9998;</button>` : ''}${g.notes.length ? `<button class="imp-ico" title="Messages" onclick="event.stopPropagation(); impSelect(${i}, true)">&#128172; ${g.notes.length}</button>` : ''}</span>
+      <span class="imp-icons"><button class="imp-ico" title="Remind me about this consignment" onclick="event.stopPropagation(); taskRemStart('${hpJs(g.title || g.name)}', 'From Import Data', '${hpJs(g.name)}', this)">&#128276;</button><button class="imp-ico" title="${post ? 'Postponed till ' + escapeHtml(formatDateDMY(post.till)) + '. Click to change' : 'Postpone till a date: it goes dim at the bottom'}" onclick="event.stopPropagation(); impPostOpen(impFlat[${i}])">${post ? '&#9208;' : '<span style=\'opacity:0.45\'>&#9208;</span>'}</button>${impData.canPin ? `<button class="imp-ico" title="${importPinned(g) ? 'Unpin' : 'Pin on top'}" onclick="event.stopPropagation(); impPinToggle(impFlat[${i}])">${importPinned(g) ? '&#128204;' : '<span style=\'opacity:0.45\'>&#128204;</span>'}</button>` : ''}${rdHtml(gRdays(g))}${impData.level === 0 && impRefs(g).length ? `<button class="imp-ico" title="Edit the name used in tasks" onclick="event.stopPropagation(); keyEditPop(impRefs(impFlat[${i}]).map(n => ({ ref: n, cs: '' })), this, true)">&#9998;</button>` : ''}${g.notes.length ? `<button class="imp-ico" title="Messages" onclick="event.stopPropagation(); impSelect(${i}, true)">&#128172; ${g.notes.length}</button>` : ''}</span>
       ${impPostEdit === g.name ? `<div class="imp-post-bar" onclick="event.stopPropagation()">Postpone till <input type="date" id="imp-post-day" min="${ymdLocal(new Date())}" value="${post ? escapeHtml(post.till) : ''}" onkeydown="if(event.key==='Enter')impPostSave(impFlat[${i}])"><button class="btn btn-small btn-primary" onclick="impPostSave(impFlat[${i}])">Save</button>${post ? `<button class="btn btn-small" onclick="impPostSave(impFlat[${i}], true)">Not postponed</button>` : ''}<button class="btn btn-small" onclick="impPostEdit = ''; renderImports()">Close</button><span class="report-meta">Points and timers keep running as normal.</span></div>` : ''}
       ${nOpen && !sel ? `<div class="imp-open-row">${g.prog.open.map(o => impTileHtml(o, g, 'open', `event.stopPropagation(); impSelect(${i}, true)`)).join('')}</div>` : ''}
       <div class="imp-sub">${impCount('box', g.list.length, 'Rows in C MSTR')}${impCount('task', nOpen, 'Open tasks')}${hl.length ? escapeHtml(hl.join(' | ')) : ''}</div>
@@ -5210,30 +5441,52 @@ function impLateHtml() {
 const STMT_BAND = { before: 'Before time', on: 'On time', after: 'Late (after)', late: 'Late (after that)' };
 let stmtSeq = 0;
 
-async function loadStmt() {
+let stmtLast = null;
+
+async function loadStmt(quiet) {
   const sel = document.getElementById('stmt-person');
   const f = document.getElementById('stmt-from'), t = document.getElementById('stmt-to');
   if (!f.value) { const d = new Date(); f.value = ymdLocal(new Date(d.getFullYear(), d.getMonth(), 1)); t.value = ymdLocal(d); }
   const person = sel.value;
   const seq = ++stmtSeq;
   const box = document.getElementById('stmt-body');
-  if (person) box.innerHTML = '<div class="report-meta">Loading…</div>';
+  if (person && !quiet) box.innerHTML = '<div class="report-meta">Loading…</div>';
   try {
-    const r = await apiCall('pointsStatement', { person: person, from: f.value, to: t.value });
+    const r = await apiCall('pointsStatement', { person: person, from: f.value, to: t.value, fresh: quiet ? true : undefined });
     if (seq !== stmtSeq) return;
-    if (!r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
+    if (!r.ok) { if (!quiet) box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
     if (sel.options.length <= 1) sel.innerHTML = '<option value="">Pick a person</option>' + (r.people || []).map(n => `<option value="${escapeHtml(n)}"${n === person ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('');
     if (!person) return;
-    document.getElementById('stmt-meta').innerText = r.lines.length + ' entries' + (r.zero ? ' · ' + r.zero + ' got no points (reason shown on each line)' : '');
-    box.innerHTML = `<div class="stmt-sum"><div><small>Points added</small><b class="pos">+${r.plus}</b></div><div><small>Points taken away</small><b class="neg">${r.minus}</b></div><div><small>Balance</small><b class="${r.balance < 0 ? 'neg' : 'pos'}">${r.balance > 0 ? '+' : ''}${r.balance}</b></div></div>
-      ${r.lines.length ? `<div class="table-wrap"><table class="report-table stmt-table"><thead><tr><th>Date</th><th>Project</th><th>Task</th><th>Case</th><th>Result</th><th class="num">Points</th><th class="num">Balance</th></tr></thead><tbody>${r.lines.slice().reverse().map(x => `<tr class="${x.bonus ? 'bonus-row' : x.points < 0 ? 'neg-row' : ''}"><td class="nowrap">${escapeHtml(shortWhen(x.when))}</td><td>${escapeHtml(x.project)}</td><td>${x.phase ? `<span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span> ` : ''}${escapeHtml(x.task)}${x.assigned ? ' <small class="report-meta">(assigned)</small>' : ''}</td><td>${escapeHtml(x.key)}</td><td>${x.bonus ? '&#127942; <b>Bonus</b> ' + escapeHtml(String(x.bonusPct)) + '% of ' + escapeHtml(String(x.bonusOf)) + ' points, all on time' : x.band ? escapeHtml(STMT_BAND[x.band] || x.band) : '<b class="neg">No points: ' + escapeHtml(x.why || 'not worked out') + '</b>'}${x.lateBy ? ' · ' + escapeHtml(x.lateBy) : ''}${x.manual ? ' · manual' : ''}${x.grace ? ' · extra time ' + escapeHtml(x.grace) : ''}${x.edited ? stmtEditTxt(x) : ''}${x.bonus ? '' : `<div class="report-meta">took ${escapeHtml(x.took || '-')}${x.allowed ? ' of ' + escapeHtml(x.allowed) : ''}</div>`}</td><td class="num" id="stp-${escapeHtml(x.id || '')}"><b class="${x.points < 0 ? 'neg' : 'pos'}">${x.points > 0 ? '+' : ''}${x.points}</b>${user && user.level === 0 && x.id && !x.bonus ? ` <button class="imp-x" title="Change points for this one" onclick="stmtEdit('${escapeHtml(x.id)}', ${Number(x.points) || 0}, ${x.edited ? 'true' : 'false'})">&#9998;</button>` : ''}</td><td class="num">${x.balance}</td></tr>`).join('')}</tbody></table></div>` : '<div class="report-meta">No points in these dates.</div>'}`;
-  } catch (e) { box.innerHTML = '<div class="report-meta">Network error</div>'; }
+    stmtLast = r;
+    if (quiet && box.querySelector('.pts-edit')) return;
+    renderStmt();
+  } catch (e) { if (!quiet) box.innerHTML = '<div class="report-meta">Network error</div>'; }
+}
+
+function stmtResult(x) {
+  if (x.bonus) return '&#127942; <b>Bonus</b> ' + escapeHtml(String(x.bonusPct)) + '% of ' + escapeHtml(String(x.bonusOf)) + ' points, all on time';
+  if (x.slip) return '&#129534; <b class="neg">Slip still waiting</b> · day ' + escapeHtml(String(x.slipDay)) + ' after ' + escapeHtml(String(x.slipGrace)) + ' grace days';
+  return x.band ? escapeHtml(STMT_BAND[x.band] || x.band) : '<b class="neg">No points: ' + escapeHtml(x.why || 'not worked out') + '</b>';
+}
+
+function renderStmt() {
+  const r = stmtLast;
+  const box = document.getElementById('stmt-body');
+  if (!r || !box) return;
+  let bal = 0, plus = 0, minus = 0;
+  r.lines.forEach(l => { bal += Number(l.points) || 0; l.balance = bal; if (l.points >= 0) plus += Number(l.points) || 0; else minus += Number(l.points) || 0; });
+  r.plus = plus; r.minus = minus; r.balance = bal;
+  const y = window.scrollY;
+  document.getElementById('stmt-meta').innerText = r.lines.length + ' entries' + (r.zero ? ' · ' + r.zero + ' got no points (reason shown on each line)' : '');
+  box.innerHTML = `<div class="stmt-sum"><div><small>Points added</small><b class="pos">+${r.plus}</b></div><div><small>Points taken away</small><b class="neg">${r.minus}</b></div><div><small>Balance</small><b class="${r.balance < 0 ? 'neg' : 'pos'}">${r.balance > 0 ? '+' : ''}${r.balance}</b></div></div>
+      ${r.lines.length ? `<div class="table-wrap"><table class="report-table stmt-table"><thead><tr><th>Date</th><th>Project</th><th>Task</th><th>Case</th><th>Result</th><th class="num">Points</th><th class="num">Balance</th></tr></thead><tbody>${r.lines.slice().reverse().map(x => `<tr class="${x.bonus ? 'bonus-row' : x.points < 0 ? 'neg-row' : ''}"><td class="nowrap">${escapeHtml(shortWhen(x.when))}</td><td>${escapeHtml(x.project)}</td><td>${x.phase ? `<span class="tev-ph" style="--ph:${phaseColor(x.phase)}">${escapeHtml(x.phase)}</span> ` : ''}${escapeHtml(x.task)}${x.assigned ? ' <small class="report-meta">(assigned)</small>' : ''}</td><td>${escapeHtml(x.key)}</td><td>${stmtResult(x)}${x.lateBy && !x.slip ? ' · ' + escapeHtml(x.lateBy) : ''}${x.manual ? ' · manual' : ''}${x.grace ? ' · extra time ' + escapeHtml(x.grace) : ''}${x.edited ? stmtEditTxt(x) : ''}${x.bonus || x.slip ? '' : `<div class="report-meta">took ${escapeHtml(x.took || '-')}${x.allowed ? ' of ' + escapeHtml(x.allowed) : ''}</div>`}</td><td class="num" id="stp-${escapeHtml(x.id || '')}"><b class="${x.points < 0 ? 'neg' : 'pos'}">${x.points > 0 ? '+' : ''}${x.points}</b>${user && user.level === 0 && x.id && !x.bonus ? ` <button class="imp-x" title="Change points for this one" onclick="stmtEdit('${escapeHtml(x.id)}', ${Number(x.points) || 0}, ${x.edited ? 'true' : 'false'})">&#9998;</button>` : ''}</td><td class="num">${x.balance}</td></tr>`).join('')}</tbody></table></div>` : '<div class="report-meta">No points in these dates.</div>'}`;
+  window.scrollTo(0, y);
 }
 
 function stmtEdit(id, pts, edited) {
   const td = document.getElementById('stp-' + id);
   if (!td || td.querySelector('.pts-edit')) return;
-  td.insertAdjacentHTML('beforeend', `<div class="pts-edit"><input type="number" id="ste-${escapeHtml(id)}" value="${pts}" style="width:70px;margin:2px 0"><input type="text" id="stn-${escapeHtml(id)}" placeholder="Why (optional)" style="width:120px;margin:2px 0"><button class="btn btn-small btn-primary" onclick="stmtEditSave('${escapeHtml(id)}', false)">Save</button>${edited ? ` <button class="btn btn-small" onclick="stmtEditSave('${escapeHtml(id)}', true)">Back to auto</button>` : ''}</div>`);
+  td.insertAdjacentHTML('beforeend', `<div class="pts-edit"><input type="number" id="ste-${escapeHtml(id)}" value="${pts}" style="width:70px;margin:2px 0" onkeydown="if(event.key==='Enter')stmtEditSave('${escapeHtml(id)}', false)"><input type="text" id="stn-${escapeHtml(id)}" placeholder="Why (optional)" style="width:120px;margin:2px 0" onkeydown="if(event.key==='Enter')stmtEditSave('${escapeHtml(id)}', false)"><button class="btn btn-small btn-primary" onclick="stmtEditSave('${escapeHtml(id)}', false)">Save</button>${edited ? ` <button class="btn btn-small" onclick="stmtEditSave('${escapeHtml(id)}', true)">Back to auto</button>` : ''}</div>`);
   const el = document.getElementById('ste-' + id);
   if (el) el.focus();
 }
@@ -5241,14 +5494,21 @@ function stmtEdit(id, pts, edited) {
 async function stmtEditSave(id, clear) {
   const v = clear ? '' : valOf('ste-' + id);
   if (!clear && v === '') return toast('Type the points', true);
+  const note = clear ? '' : valOf('stn-' + id);
+  const x = stmtLast && stmtLast.lines.filter(l => l.id === id)[0];
+  const keep = x ? { points: x.points, edited: x.edited, autoPoints: x.autoPoints, editBy: x.editBy } : null;
+  if (x) {
+    if (clear) { if (x.autoPoints !== null && x.autoPoints !== undefined) x.points = x.autoPoints; x.edited = ''; x.autoPoints = null; }
+    else { if (!x.edited) x.autoPoints = x.points; x.points = Number(v); x.edited = user.name + (note ? ': ' + note : ''); x.editBy = user.name; }
+    renderStmt();
+  }
   try {
-    const r = await apiCall('pointsOverride', { pendingId: id, points: v, note: clear ? '' : valOf('stn-' + id) });
-    if (!r.ok) return toast(r.error || 'Could not save', true);
+    const r = await apiCall('pointsOverride', { pendingId: id, points: v, note: note });
+    if (!r.ok) { if (x && keep) { Object.assign(x, keep); renderStmt(); } return toast(r.error || 'Could not save', true); }
     toast(clear ? 'Back to automatic points' : 'Points changed');
     timingData = null;
     try { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    loadStmt();
-  } catch (e) { toast('Network error', true); }
+  } catch (e) { if (x && keep) { Object.assign(x, keep); renderStmt(); } toast('Network error. Not saved.', true); }
 }
 
 let lateData = null;
@@ -5968,10 +6228,24 @@ async function fabApprCount() {
 
 function tplBar(kind) {
   const list = tplCache[kind];
-  return `<span class="tpl-bar"><select id="tpl-${kind}" style="width:auto;min-width:130px;margin:0" onfocus="tplLoad('${kind}')" onchange="tplApply('${kind}', this.value)">
-    <option value="">${list === null ? 'Templates…' : 'Templates (' + list.length + ')'}</option>
-    ${(list || []).map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('')}
-  </select><button class="btn btn-small" onclick="tplSaveCur('${kind}')">Save as template</button>${(list || []).length ? `<button class="btn btn-small" onclick="tplDeleteSel('${kind}')" title="Delete the picked template">&#128465;</button>` : ''}</span>`;
+  return `<span class="tpl-bar"><button type="button" class="btn btn-small tpl-disk" id="tpl-${kind}" title="Templates: save this form or fill it from a saved one" onclick="tplMenu('${kind}', this)">&#128190;${list && list.length ? ' <small>' + list.length + '</small>' : ''}</button></span>`;
+}
+
+async function tplMenu(kind, el) {
+  if (tplCache[kind] === null) { await tplLoad(kind); el = document.getElementById('tpl-' + kind) || el; }
+  const list = tplCache[kind] || [];
+  tplKindPending = kind;
+  miniPop(el, `<b>&#128190; Templates</b>
+    <div class="report-bar" style="margin:4px 0"><input type="text" id="tpl-name" placeholder="Name to save this form as" onkeydown="if (event.key === 'Enter') tplNameSave()"><button class="btn btn-small btn-primary" onclick="tplNameSave()">Save</button></div>
+    ${list.length ? `<div class="report-meta" style="margin-top:4px">Fill from a saved one:</div>${list.map(t => `<div class="report-bar" style="margin:2px 0;gap:4px"><button class="btn btn-small" style="flex:1;text-align:left" onclick="miniPopClose(); tplApply('${kind}', '${escapeHtml(t.id)}')">${escapeHtml(t.name)}</button><button class="btn btn-small" title="Delete this template" onclick="tplDeleteId('${kind}', '${escapeHtml(t.id)}')">&#128465;</button></div>`).join('')}` : '<div class="report-meta">No saved templates yet.</div>'}`);
+}
+
+async function tplDeleteId(kind, id) {
+  const r = await apiCall('tplDelete', { id: id });
+  if (!r.ok) return toast(r.error || 'Could not delete', true);
+  miniPopClose();
+  toast('Template deleted.');
+  tplLoad(kind, true);
 }
 
 async function tplLoad(kind, force) {
@@ -6026,6 +6300,7 @@ async function tplNameSave() {
   const name = String(valOf('tpl-name') || '').trim();
   if (!name) return toast('Give it a name.', true);
   const d = kind === 'reminder' ? remDraft : assignDraft;
+  if (!d || !String(d.title || '').trim()) return toast('Fill the form first, then save it as a template.', true);
   const data = Object.assign({}, d);
   delete data.id;
   if (kind === 'reminder') delete data.date;
@@ -6278,10 +6553,180 @@ async function myDayToggle(id) {
   } catch (e) { toast('Network error', true); }
 }
 
-function asgRemHtml(a) {
+const ASG_STAGE_TXT = { todo: 'To do', progress: 'In progress', postpone: 'Postponed', reassign: 'Re-assigned', test: 'Test' };
+let asgOpenMap = {}, asgOlder = {}, remGear = (() => { try { return localStorage.getItem('tk_rem_gear') === '1'; } catch (e) { return false; } })();
+
+function asgStagePill(a) {
+  if (a.status === 'Done') return a.waitClose ? '<span class="asg-stage st-done" title="Marked done. Waiting to be closed.">&#10003; Done</span>' : '<span class="asg-stage st-done">&#10004; Closed</span>';
+  const st = a.stage || 'todo';
+  return `<span class="asg-stage st-${escapeHtml(st)}" title="${escapeHtml((a.stageBy ? a.stageBy + ' · ' : '') + (a.stageAt || ''))}">${escapeHtml(ASG_STAGE_TXT[st] || st)}</span>`;
+}
+
+function asgPtsPill(a) {
+  const p = a.points;
+  if (!p || (!p.on && !p.late && !p.before)) return '';
+  const bits = [];
+  if (p.before) bits.push('early +' + p.before);
+  if (p.on) bits.push('on time +' + p.on);
+  if (p.late) bits.push('late ' + (p.late > 0 ? '-' : '') + p.late);
+  return `<span class="asg-pts" title="Points proposed for this task">&#11088; ${escapeHtml(bits.join(' · '))}</span>`;
+}
+
+function asgStageBar(a, byMe) {
+  const id = escapeHtml(a.id);
+  if (byMe) {
+    if (a.status !== 'Done' && a.stage !== 'test') return '';
+    return `<div class="asg-stages"><button class="dn" onclick="asgStage('${id}', 'close')">&#10004; Close</button><button class="rs" onclick="asgReassignAsk('${id}', this)">&#8617; Re-assign</button></div>`;
+  }
+  if (a.status !== 'Open') return '';
+  const cur = a.stage || 'todo';
+  return `<div class="asg-stages">${['todo', 'progress', 'postpone', 'test'].map(k => `<button class="${cur === k ? 'on' : ''}" onclick="asgStage('${id}', '${k}')">${ASG_STAGE_TXT[k]}</button>`).join('')}<button class="dn" onclick="asgDoneQuick('${id}')">&#10003; Done</button></div>`;
+}
+
+function asgRemHtml(a, byMe) {
   const hid = asgHiddenMap[a.id] > Date.now();
   const nC = (a.comments || []).length;
-  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="Assigned task">&#9873;</span><span class="rem-icons">${myDaySun('a:' + a.id)}${a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${escapeHtml(a.id)}', true)">&#128065;</button>`) : ''}<button class="rem-ic" title="Steps, notes and comments" onclick="event.stopPropagation(); openMyAssigned()">&#9745;</button></span><div class="rem-main" onclick="openMyAssigned()"><div class="rem-title">${escapeHtml(a.title)} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · from ${escapeHtml(a.by || 'Jawad')}${nC ? ' · &#128172; ' + nC : ''}</div></div></div>`;
+  const id = escapeHtml(a.id);
+  const open = !!asgOpenMap[a.id];
+  const who = byMe ? 'to ' + (a.people || []).join(', ') : 'from ' + (a.by || 'Jawad');
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${escapeHtml(a.title)} ${asgStagePill(a)} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div></div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">${escapeHtml(a.notes)}</div>` : ''}${asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
+}
+
+async function asgStage(id, stage, reason) {
+  try {
+    const r = await apiCall('assignStage', { id: id, stage: stage, reason: reason || '' });
+    if (!r.ok) return toast(r.error || 'Could not save', true);
+    toast(stage === 'close' ? 'Closed ✓' : stage === 'reassign' ? 'Sent back. They get a notification.' : 'Now: ' + (ASG_STAGE_TXT[stage] || stage));
+    asgPatch(id, r.item, stage === 'close');
+  } catch (e) { toast('Network error', true); }
+}
+
+function asgPatch(id, item, gone) {
+  [remData && remData.assigned, remData && remData.byMe, assignData && assignData.items].forEach(L => {
+    if (!L) return;
+    const i = L.findIndex(x => x.id === id);
+    if (i === -1) return;
+    if (gone && L !== (assignData && assignData.items)) L.splice(i, 1);
+    else if (item) L[i] = Object.assign({}, L[i], item);
+  });
+  if (remData) renderReminders();
+  if (assignData && document.getElementById('assign-table')) { try { renderAssignList(); } catch (e) {} }
+  const ma = document.getElementById('form-myassigned');
+  if (ma && !ma.classList.contains('hidden')) loadMyAssigned();
+}
+
+function asgReassignAsk(id, el) {
+  const box = document.getElementById('asr-' + id) || null;
+  const html = `<div class="report-bar" style="margin:4px 0"><input type="text" id="asrt-${escapeHtml(id)}" placeholder="What is still missing?" onkeydown="if(event.key==='Enter')asgReassignGo('${escapeHtml(id)}')"><button class="btn btn-small btn-primary" onclick="asgReassignGo('${escapeHtml(id)}')">&#8617; Send back</button></div>`;
+  if (box) { box.innerHTML = html; const i = document.getElementById('asrt-' + id); if (i) i.focus(); }
+  else miniPop(el, html);
+}
+
+function asgReassignGo(id) {
+  const t = valOf('asrt-' + id).trim();
+  if (!t) return toast('Write what is still missing', true);
+  miniPopClose();
+  asgStage(id, 'reassign', t);
+}
+
+async function asgDoneQuick(id) {
+  try {
+    const r = await apiCall('assignDone', { id: id, note: '' });
+    if (!r.ok) return toast(r.error || 'Could not mark done', true);
+    toast(r.late ? 'Marked done (late).' : 'Marked done. They will check and close it.');
+    if (remData) { remData.assigned = (remData.assigned || []).filter(x => x.id !== id); renderReminders(); }
+    loadPending();
+  } catch (e) { toast('Network error', true); }
+}
+
+function remGearToggle() {
+  remGear = !remGear;
+  try { localStorage.setItem('tk_rem_gear', remGear ? '1' : '0'); } catch (e) {}
+  renderReminders();
+}
+
+function remFullPage() {
+  if (remDrawerOpen) remPanelToggle(false);
+  openReminders();
+}
+
+let remAsgDraft = null;
+
+function remAsgNew() {
+  remAsgDraft = remAsgDraft || { title: '', people: [], date: todayYmd(), time: '6:00 PM', priority: 'Normal', notes: '', on: '', late: '' };
+  const box = document.getElementById('rem-asg-form');
+  if (!box) return;
+  if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+  renderRemAsgForm();
+  box.classList.remove('hidden');
+  const t = document.getElementById('ra-title'); if (t) t.focus();
+}
+
+function renderRemAsgForm() {
+  const d = remAsgDraft, box = document.getElementById('rem-asg-form');
+  if (!box || !d) return;
+  const people = Object.keys(STAFF).sort();
+  box.innerHTML = `<b>&#128228; New assignment</b>
+    <input type="text" id="ra-title" placeholder="What needs doing?" value="${escapeHtml(d.title)}" oninput="remAsgDraft.title = this.value">
+    <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
+    <div class="report-bar" style="margin:4px 0"><label class="inline-label">Due <input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><input type="text" value="${escapeHtml(d.time)}" style="width:90px" title="Time, e.g. 6:00 PM" onchange="remAsgDraft.time = this.value"><select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
+    <textarea rows="2" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>
+    ${user && user.level <= 1 ? `<div class="report-bar" style="margin:4px 0"><span class="report-meta">&#11088; Points (optional)</span><input type="number" placeholder="On time" style="width:90px" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"><input type="number" placeholder="Late" style="width:80px" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></div>` : ''}
+    <div class="report-bar" style="margin:4px 0"><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>`;
+}
+
+function remAsgPerson(n) {
+  const i = remAsgDraft.people.indexOf(n);
+  if (i === -1) remAsgDraft.people.push(n); else remAsgDraft.people.splice(i, 1);
+  renderRemAsgForm();
+}
+
+async function remAsgSave() {
+  const d = remAsgDraft;
+  if (!d.title.trim()) return toast('Write what needs doing.', true);
+  if (!d.people.length) return toast('Pick at least one person.', true);
+  const dueMs = endOfDayMs(d.date, d.time);
+  if (!dueMs) return toast('Pick a due date and a time like 6:00 PM.', true);
+  const on = Number(d.on) || 0, late = Number(d.late) || 0;
+  const cp = currentProject && currentProject !== ADMIN_PROJECT && PROJECTS.some(p => p.id === currentProject) ? currentProject : '';
+  const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
+  const payload = { id: '', title: d.title.trim(), notes: d.notes, people: d.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: d.priority || 'Normal',
+    project: cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null,
+    points: (on || late) && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: on, ad: 0, ah: 0, ap: 0, lp: late } : null };
+  const b = document.getElementById('ra-save'); if (b) b.disabled = true;
+  try {
+    const r = await apiCall('assignSave', payload);
+    if (!r.ok) { if (b) b.disabled = false; return toast(r.error || 'Could not save', true); }
+    toast('Assigned to ' + d.people.join(', ') + '.');
+    remAsgDraft = null;
+    document.getElementById('rem-asg-form').classList.add('hidden');
+    remWho = 'assigned';
+    loadReminders();
+  } catch (e) { if (b) b.disabled = false; toast('Network error', true); }
+}
+
+function myDayChainItems() {
+  const md = (remData && remData.myDay) || [];
+  return (typeof pendingItems !== 'undefined' ? pendingItems : []).filter(p => p.pendingId && md.indexOf('t:' + p.pendingId) !== -1);
+}
+
+function myDayChainHtml(p) {
+  const id = escapeHtml(p.pendingId);
+  const go = `openPendingItem('${hpJs(p.taskName)}', '${hpJs(p.refNo || '')}', '${hpJs(p.caseNo || '')}', '', '')`;
+  return `<div class="rem-item${p.late ? ' late' : ''}"><span class="rem-check as" title="Chain task">&#128279;</span><span class="rem-icons">${myDaySun('t:' + p.pendingId)}</span><div class="rem-main" onclick="${go}"><div class="rem-title">${escapeHtml(p.taskName)} · ${escapeHtml(keyLabel(p))}</div><div class="rem-meta">${escapeHtml([p.customerName, p.due ? 'Due ' + p.due : ''].filter(Boolean).join(' · '))}</div></div></div>`;
+}
+
+function chipSun(p) {
+  if (!p.pendingId || !user || !profile || profile.name !== user.name) return '';
+  const on = remData && (remData.myDay || []).indexOf('t:' + p.pendingId) !== -1;
+  return `<span class="chip-ic${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day'}" onclick="event.stopPropagation(); chipSunToggle('${escapeHtml(p.pendingId)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</span>`;
+}
+
+async function chipSunToggle(pid) {
+  if (!remData) { try { const r = await apiCall('remList'); if (r && r.ok) remData = r; } catch (e) {} }
+  if (!remData) return toast('Network error', true);
+  await myDayToggle('t:' + pid);
+  renderPendingStrip();
 }
 
 function remWhoSet(w) {
@@ -6448,27 +6893,36 @@ function renderReminders() {
   const order = ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'No date', 'Done'];
   const groups = {};
   list.forEach(x => { const b = remBucket(x); (groups[b] = groups[b] || []).push(x); });
-  const assHtml = ass.length ? `<div class="rem-section"><div class="rem-sec-head">Assigned to me <span class="sidebar-count">${ass.length}</span></div>${ass.map(asgRemHtml).join('')}</div>` : '';
+  const assHtml = ass.length ? `<div class="rem-section"><div class="rem-sec-head">Assigned to me <span class="sidebar-count">${ass.length}</span></div>${ass.map(a => asgRemHtml(a, false)).join('')}</div>` : '';
+  const rq2 = String(valOf('rem-q') || '').toLowerCase();
+  const byMe = (remData.byMe || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1);
+  const byMeHtml = byMe.length ? `<div class="rem-section"><div class="rem-sec-head">I assigned <span class="sidebar-count">${byMe.length}</span>${byMe.filter(a => a.waitClose || a.stage === 'test').length ? ' <span class="asg-stage st-test">' + byMe.filter(a => a.waitClose || a.stage === 'test').length + ' to check</span>' : ''}</div>${byMe.map(a => asgRemHtml(a, true)).join('')}</div>` : '';
+  const ab = document.getElementById('rem-asg-btn'); if (ab) ab.classList.toggle('hidden', !remData.canAssign);
+  const fl = document.getElementById('rem-filters'); if (fl) fl.classList.toggle('hidden', !remGear);
+  const gb = document.getElementById('rem-gear'); if (gb) gb.classList.toggle('on', remGear);
+  const fb = document.getElementById('rem-full'); if (fb) fb.classList.toggle('hidden', !remDrawerOpen);
   const cal = remView === 'cal' && remWho === 'mine' ? `<div class="rem-cal">${remCalendarHtml(list)}</div>` : '';
   const md = remData.myDay || [];
   const mdRem = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1);
   const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1);
-  const tabTxt = { myday: '&#9728;&#65039; My Day', mine: '&#9200; Reminders', assigned: '&#128204; Assignments' };
-  const tabN = { myday: mdRem.length + mdAsg.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length };
+  const mdBy = (remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
+  const mdChain = myDayChainItems();
+  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: '&#128203;' };
+  const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
   ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
   const eye = document.getElementById('rem-eye');
   if (eye) { eye.classList.toggle('hidden', !nHid || remWho === 'myday'); eye.classList.toggle('on', remShowHidden); eye.innerHTML = (remShowHidden ? '&#128065;' : '&#128584;') + ' <b>' + nHid + '</b>'; eye.title = remShowHidden ? 'Showing hidden ones. Click to hide them.' : nHid + ' hidden. Click to show them.'; }
   const hidBar = '';
   if (remWho === 'myday') {
     box.innerHTML = `<div class="myday-head"><b>&#9728;&#65039; ${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }))}</b><span class="report-meta">Tap the &#9728;&#65039; on any reminder or assignment to add it here. The list empties itself at midnight.</span></div>` +
-      (mdRem.length || mdAsg.length ? (mdRem.length ? `<div class="rem-section"><div class="rem-sec-head">Reminders <span class="sidebar-count">${mdRem.length}</span></div>${mdRem.map(remItemHtml).join('')}</div>` : '') + (mdAsg.length ? `<div class="rem-section"><div class="rem-sec-head">Assignments <span class="sidebar-count">${mdAsg.length}</span></div>${mdAsg.map(asgRemHtml).join('')}</div>` : '')
-        : '<div class="empty-tile" style="padding:30px 20px;">Nothing picked for today yet. Open Reminders or Assignments and tap &#9728;&#65039;.</div>');
+      (mdRem.length || mdAsg.length || mdBy.length || mdChain.length ? (mdChain.length ? `<div class="rem-section"><div class="rem-sec-head">Chain tasks <span class="sidebar-count">${mdChain.length}</span></div>${mdChain.map(myDayChainHtml).join('')}</div>` : '') + (mdRem.length ? `<div class="rem-section"><div class="rem-sec-head">Reminders <span class="sidebar-count">${mdRem.length}</span></div>${mdRem.map(remItemHtml).join('')}</div>` : '') + (mdAsg.length || mdBy.length ? `<div class="rem-section"><div class="rem-sec-head">Assignments <span class="sidebar-count">${mdAsg.length + mdBy.length}</span></div>${mdAsg.map(a => asgRemHtml(a, false)).join('')}${mdBy.map(a => asgRemHtml(a, true)).join('')}</div>` : '')
+        : '<div class="empty-tile" style="padding:30px 20px;">Nothing picked for today yet. Tap &#9728;&#65039; on a reminder, an assignment or a task tile.</div>');
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
     return;
   }
   if (remWho === 'assigned') {
-    box.innerHTML = hidBar + assHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned to you right now.</div>';
+    box.innerHTML = hidBar + assHtml + byMeHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
     return;
@@ -7035,6 +7489,7 @@ async function completeLogin() {
     showVersionBanner();
     readPendingCache();
     setTimeout(() => { repPrefetch(); }, 45000);
+    setTimeout(() => { hpPrefetch(); }, 1200);
 
     statusEl.innerText = "";
     document.getElementById('scr-login').classList.add('hidden');
@@ -7402,6 +7857,7 @@ function renderBuilderForm() {
 
     <div>
       <label>Add an existing field</label>
+      <input type="text" id="add-existing-q" placeholder="&#128269; Search fields, then pick or press Enter" oninput="fieldOptFilter(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); fieldOptPickFirst();}" autocomplete="off" style="margin-bottom:4px">
       <select id="add-existing-field" onchange="if(this.value){addExistingFieldToBuilderTask(decodeURIComponent(this.value)); this.value='';}">
         <option value="">Choose a field&hellip;</option>
         ${existingOptions}
@@ -7922,6 +8378,30 @@ function sanitizeColName(label) {
   return words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
 }
 
+function fieldOptFilter(q) {
+  const sel = document.getElementById('add-existing-field');
+  if (!sel) return;
+  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  Array.from(sel.options).forEach((o, i) => {
+    if (!i) return;
+    const hit = !words.length || words.every(w => o.text.toLowerCase().indexOf(w) !== -1);
+    o.hidden = !hit; o.disabled = !hit;
+    if (hit) n++;
+  });
+  Array.from(sel.querySelectorAll('optgroup')).forEach(g => { g.hidden = !Array.from(g.children).some(o => !o.hidden); });
+  sel.options[0].text = words.length ? (n ? n + ' match' + (n === 1 ? '' : 'es') + '. Pick one…' : 'No field matches') : 'Choose a field…';
+  if (words.length && n) sel.size = Math.min(8, n + 1); else sel.size = 1;
+}
+
+function fieldOptPickFirst() {
+  const sel = document.getElementById('add-existing-field');
+  if (!sel) return;
+  const o = Array.from(sel.options).filter((x, i) => i && !x.hidden)[0];
+  if (!o) return toast('No field matches', true);
+  addExistingFieldToBuilderTask(decodeURIComponent(o.value));
+}
+
 function addExistingFieldToBuilderTask(sourceJson) {
   if (builderIndex < 0) return;
   let data;
@@ -8365,7 +8845,7 @@ function renderPendingStrip() {
 
   list.innerHTML = items.map((p, i) => `
     <span class="case-chip${caseTagClass(p)}${p.important ? ' imp' : ''}${p.mandatory ? ' must' : ''}${p.hold ? ' hold' : ''}" onclick="fillKeysFromPendingId('${escapeHtml(p.pendingId || '')}', ${i})" data-tip="${escapeHtml(pendingTip(p))}">
-      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}${infoLine(p)}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>
+      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}${infoLine(p)}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
     </span>`).join('');
 }
 
@@ -9972,9 +10452,11 @@ function renderFormInterface() {
   if (t.panel === "hp") {
     document.getElementById('form-hp').classList.remove('hidden');
     document.getElementById('entry-layout').classList.add('dash-full');
-    if (!hpData) { try { const c = JSON.parse(localStorage.getItem('tk_hp_cache') || 'null'); if (c && c.me === (user && user.name)) hpData = c; } catch (e) {} }
-    if (hpData) renderHp();
-    loadHp();
+    if (hpData) { renderHp(); loadHp(); }
+    else {
+      document.getElementById('hp-body').innerHTML = '<div class="report-meta">Opening...</div>';
+      hpBoot().then(() => { if (!hpOnScreen()) return; if (hpData) renderHp(); loadHp(); });
+    }
     return;
   }
   if (t.panel === "imports") {
@@ -12297,11 +12779,30 @@ function stmtEditTxt(x) {
   return ' · <b>' + escapeHtml(who) + t + '</b> (was ' + x.autoPoints + ')' + (note ? ' · ' + escapeHtml(note) : '');
 }
 
+function chatBubble(c) {
+  const t = String(c.text || '');
+  if (/^→ /.test(t)) return `<div class="chat-sys" title="${escapeHtml(fmtWhen(c.ms))}">${escapeHtml(c.by)} ${escapeHtml(t)}</div>`;
+  const me = user && c.by === user.name;
+  return `<div class="chat-b${me ? ' me' : ''}">${me ? '' : `<span class="chat-who">${escapeHtml(c.by)}</span>`}${escapeHtml(t)}<small>${escapeHtml(fmtWhen(c.ms))}</small></div>`;
+}
+
 function asgCmtsHtml(x) {
   const id = escapeHtml(x.id);
   const list = x.comments || [];
-  return `<div class="asg-cmts" id="acm-${id}">${list.map(c => `<div class="asg-cmt"><b>${escapeHtml(c.by)}</b><span class="report-meta">${escapeHtml(fmtWhen(c.ms))}</span> ${escapeHtml(c.text)}</div>`).join('')}<div class="asg-cmt-in"><input type="text" id="acx-${id}" placeholder="Comment or update (the other side gets a notification)" onkeydown="if(event.key==='Enter')asgComment('${id}')"><button class="btn btn-small" onclick="asgComment('${id}')">&#128172; Send</button></div></div>`;
+  const all = !!asgOlder[x.id];
+  const shown = all ? list : list.slice(-2);
+  const hidden = list.length - shown.length;
+  return `<div class="asg-cmts" id="acm-${id}"><div class="chat">${hidden ? `<button class="chat-older" onclick="asgOlder['${id}'] = true; asgCmtsRefresh('${id}')">&#128172; ${hidden} older</button>` : ''}${all && list.length > 2 ? `<button class="chat-older" onclick="asgOlder['${id}'] = false; asgCmtsRefresh('${id}')">Hide older</button>` : ''}${shown.map(chatBubble).join('')}<div class="chat-in"><input type="text" id="acx-${id}" placeholder="Message" onkeydown="if(event.key==='Enter')asgComment('${id}')"><button class="chat-send" title="Send" onclick="asgComment('${id}')">&#10148;</button></div></div></div>`;
 }
+
+function asgCmtsRefresh(id) {
+  let x = null;
+  [assignData && assignData.items, remData && remData.assigned, remData && remData.byMe, asgMineCache].forEach(L => (L || []).forEach(y => { if (y.id === id && !x) x = y; }));
+  const box = document.getElementById('acm-' + id);
+  if (box && x) box.outerHTML = asgCmtsHtml(x);
+}
+
+let asgMineCache = [];
 
 async function asgComment(id) {
   const el = document.getElementById('acx-' + id);
@@ -12313,10 +12814,10 @@ async function asgComment(id) {
     el.disabled = false;
     if (!r.ok) return toast(r.error || 'Could not send', true);
     el.value = '';
-    [assignData && assignData.items, remData && remData.assigned].forEach(L => (L || []).forEach(x => { if (x.id === id) x.comments = r.comments; }));
+    [assignData && assignData.items, remData && remData.assigned, remData && remData.byMe, asgMineCache].forEach(L => (L || []).forEach(x => { if (x.id === id) x.comments = r.comments; }));
     const box = document.getElementById('acm-' + id);
     if (box) box.outerHTML = asgCmtsHtml({ id: id, comments: r.comments });
-    toast('Sent. They get a notification.');
+    const inp = document.getElementById('acx-' + id); if (inp) inp.focus();
   } catch (e) { el.disabled = false; toast('Network error', true); }
 }
 
@@ -12336,7 +12837,7 @@ function assignStatusPill(x) {
   if (x.status === 'Done' && x.closedBy) return '<span class="status-pill status-done" title="' + escapeHtml('Closed by ' + x.closedBy + ' · ' + (x.closedAt || '')) + '">&#10004; Closed</span>';
   if (x.status === 'Cancelled') return '<span class="status-pill status-cancel" title="' + escapeHtml((x.cancelledBy ? 'by ' + x.cancelledBy + ' ' : '') + (x.cancelledAt || '')) + '">Cancelled</span>';
   if (x.status === 'Done') return x.late ? '<span class="status-pill status-late">Done late</span>' : '<span class="status-pill status-done">Done</span>';
-  return x.late ? '<span class="status-pill status-late">Late</span>' : '<span class="status-pill status-open">Open</span>';
+  return (x.late ? '<span class="status-pill status-late">Late</span>' : '<span class="status-pill status-open">Open</span>') + (x.stage && x.stage !== 'todo' ? ' ' + asgStagePill(x) : '');
 }
 
 let assignCmtOpen = {};
@@ -12360,7 +12861,7 @@ function renderAssignList() {
       <td class="left">${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}<b>${escapeHtml(x.title)}</b> ${priorityBadge(x.priority)}${x.by ? `<br><small class="report-meta">by ${escapeHtml(x.by)}</small>` : ''}${assignProjectPick(x)}</td><td class="left">${escapeHtml((x.people || []).join(', '))}</td>
       <td>${escapeHtml(x.due)}</td><td>${assignStatusPill(x)}</td><td>${escapeHtml(x.doneBy || '')}</td><td>${escapeHtml(x.doneAt || '')}</td>
       <td class="left">${escapeHtml(x.note || '')}${(x.comments || []).length || assignCmtOpen[x.id] ? '' : ''}<br><button class="btn btn-small" onclick="assignCmtOpen['${escapeHtml(x.id)}'] = !assignCmtOpen['${escapeHtml(x.id)}']; renderAssignList()">&#128172; ${(x.comments || []).length || ''}</button>${assignCmtOpen[x.id] ? asgCmtsHtml(x) : ''}</td>
-      <td class="nowrap">${x.status === 'Done' && x.waitClose && (user.level === 0 || assignMineById(x.assignId)) ? `<button class="btn btn-small btn-primary" onclick="assignClose('${escapeHtml(x.id)}', false)">&#10004; Close</button> <input type="text" id="arz-${escapeHtml(x.id)}" placeholder="Why open again" style="width:120px;margin:2px 0"> <button class="btn btn-small" onclick="assignClose('${escapeHtml(x.id)}', true)">Open again</button> ` : ''}${user && user.level === 0 && x.status === 'Open' ? `<button class="btn btn-small" id="cx-item-${escapeHtml(x.id)}" onclick="cancelAssign('${escapeHtml(x.id)}')">Cancel</button> ` : ''}${x.status === 'Cancelled' ? '' : assignMineById(x.assignId) ? `${assignDefById(x.assignId) ? `<button class="btn btn-small" onclick="editAssign('${escapeHtml(x.assignId)}')">Edit</button> ` : ''}<button class="btn btn-small icon-cross" id="del-item-${escapeHtml(x.id)}" onclick="deleteAssign('', '${escapeHtml(x.id)}')">Delete</button>` : ''}</td>
+      <td class="nowrap">${x.status === 'Done' && x.waitClose && (user.level === 0 || assignMineById(x.assignId)) ? `<button class="btn btn-small btn-primary" onclick="assignClose('${escapeHtml(x.id)}', false)">&#10004; Close</button> <input type="text" id="arz-${escapeHtml(x.id)}" placeholder="Why open again" style="width:120px;margin:2px 0"> <button class="btn btn-small" onclick="assignClose('${escapeHtml(x.id)}', true)">Open again</button> ` : ''}${x.status === 'Open' && x.stage === 'test' && (user.level === 0 || assignMineById(x.assignId)) ? `<button class="btn btn-small btn-primary" onclick="asgStage('${escapeHtml(x.id)}', 'close')">&#10004; Close</button> <button class="btn btn-small" onclick="asgReassignAsk('${escapeHtml(x.id)}', this)">&#8617; Re-assign</button> ` : ''}${user && user.level === 0 && x.status === 'Open' ? `<button class="btn btn-small" id="cx-item-${escapeHtml(x.id)}" onclick="cancelAssign('${escapeHtml(x.id)}')">Cancel</button> ` : ''}${x.status === 'Cancelled' ? '' : assignMineById(x.assignId) ? `${assignDefById(x.assignId) ? `<button class="btn btn-small" onclick="editAssign('${escapeHtml(x.assignId)}')">Edit</button> ` : ''}<button class="btn btn-small icon-cross" id="del-item-${escapeHtml(x.id)}" onclick="deleteAssign('', '${escapeHtml(x.id)}')">Delete</button>` : ''}</td>
     </tr>`).join('') || '<tr><td colspan="8" class="report-meta">Nothing here.</td></tr>'}</tbody>`;
   const defs = assignData.assignments.filter(a => a.schedule && a.schedule.on);
   document.getElementById('assign-defs').innerHTML = `<thead><tr><th>Task</th><th>For</th><th>Repeat</th><th>Status</th><th></th></tr></thead><tbody>${
@@ -12577,6 +13078,7 @@ async function loadMyAssigned() {
     if (!result.ok) { list.innerHTML = `<div class="report-meta">${escapeHtml(result.error || 'Could not load')}</div>`; return; }
     const canDo = user.name === profile.name || user.level === 0;
     const items = result.items || [];
+    asgMineCache = items;
     asgHiddenMap = result.asgHidden || {};
     if (user.name === profile.name && result.myDay) { if (!remData) remData = { items: [], assigned: [] }; remData.myDay = result.myDay; }
     const openAll = items.filter(x => x.status === 'Open');
@@ -12586,11 +13088,12 @@ async function loadMyAssigned() {
     const cancelled = items.filter(x => x.status === 'Cancelled');
     list.innerHTML = cancelled.map(x => `<div class="assign-card cancelled"><h3>${escapeHtml(x.title)} <span class="status-pill status-cancel">Cancelled</span></h3><div class="report-meta">Cancelled${x.cancelledBy ? ' by <b>' + escapeHtml(x.cancelledBy) + '</b>' : ''}${x.cancelledAt ? ' · ' + escapeHtml(x.cancelledAt) : ''}. Nothing to do. It goes away by itself.</div></div>`).join('') + open.map(x => `
       <div class="assign-card${x.late ? ' late' : ''}">
-        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? myDaySun('a:' + x.id) : ''}${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${priorityBadge(x.priority)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
+        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? myDaySun('a:' + x.id) : ''}${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${asgStagePill(x)} ${priorityBadge(x.priority)}${asgPtsPill(x)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
         <div class="as-more hidden" id="am-${escapeHtml(x.id)}">${x.created ? '<span><b>Live since:</b> ' + escapeHtml(x.created) + '</span>' : ''}<span><b>Due:</b> ${escapeHtml(x.due)}</span>${x.late ? '<span class="band-late"><b>Late by ' + escapeHtml(x.lateBy || '') + '</b></span>' : x.left ? '<span><b>Working time left:</b> ' + escapeHtml(x.left) + '</span>' : ''}${x.by ? '<span><b>Given by:</b> ' + escapeHtml(x.by) + '</span>' : ''}${x.notes ? '<span style="flex-basis:100%"><b>Details:</b> ' + escapeHtml(x.notes) + '</span>' : ''}</div>
         <div class="report-meta">${x.by ? 'Assigned by <b>' + escapeHtml(x.by) + '</b> to <b>' + escapeHtml((x.people || []).join(', ')) + '</b> · ' : ''}${x.repeat ? '&#8635; ' + escapeHtml(scheduleSummary(x.repeat)) + ' · ' : ''}Due ${escapeHtml(x.due)}${x.next ? ' · Next: ' + escapeHtml(x.next) : ''}${x.shared ? ' · shared with ' + escapeHtml(x.people.filter(p => p !== profile.name).join(', ')) + ' (one Done closes it for all)' : ''}</div>
         ${x.notes ? `<div class="assign-notes">${escapeHtml(x.notes)}</div>` : '<div style="height:8px;"></div>'}
         ${subsHtml('asg:' + x.id, x.subs, canDo || user.level === 0)}
+        ${canDo ? asgStageBar(x, false) : ''}
         ${asgCmtsHtml(x)}
         ${canDo ? `<div class="report-bar">
           <input type="text" class="assign-note" id="an-${escapeHtml(x.id)}" placeholder="Note for ${escapeHtml(x.by || 'Jawad')} (optional)">
@@ -13852,6 +14355,13 @@ function rdmRows() {
 
 function rdmShort(p) { return p.short || p.name; }
 
+function rdmColShort(lbl) {
+  let t = String(lbl || '').split(/›|>/).pop().replace(/\(.*?\)/g, '').replace(/\bdate\b/ig, '').replace(/\s+/g, ' ').trim();
+  const m = t.match(/\b(ETA|ETD|BL|LC|GD|DO|PO)\b/i);
+  if (m) return m[1].toUpperCase();
+  return t.length > 10 ? t.slice(0, 9) + '…' : (t || String(lbl || ''));
+}
+
 function rdmKinds(rd) {
   const k = {};
   ((rd && rd.checks) || []).forEach(c => { if (c.over) k[c.kind] = true; });
@@ -13922,11 +14432,11 @@ function renderRdm() {
   const P = d.phases;
   const none = '<span class="rdm-none">–</span>';
   const hdr = (lbl, cls, f) => `<tr class="rdm-h ${cls}"><th class="rdm-lbl">${lbl}</th>${P.map(p => `<th>${f(p)}</th>`).join('')}${d.dateCols.map(() => '<th></th>').join('')}</tr>`;
-  const head = hdr('From date', 'rdm-h1', p => p.dates.length ? p.dates.map(x => escapeHtml(x.label)).join(', ') : '')
+  const head = hdr('From date', 'rdm-h1', p => p.dates.length ? p.dates.map(x => `<span title="${escapeHtml(x.label)}">${escapeHtml(rdmColShort(x.label))}</span>`).join(', ') : '')
     + hdr('Plus', 'rdm-h2', p => p.dates.length ? p.dates.map(x => (x.days >= 0 ? '+' : '') + x.days).join(', ') : none)
     + hdr('Running', 'rdm-h3', p => p.cum ? `<span title="from ${escapeHtml(p.cum.from)}">${p.cum.total}</span>` : none)
     + hdr('Own', 'rdm-h4', p => p.own != null ? p.own : none)
-    + `<tr class="rdm-h rdm-h5"><th class="rdm-lbl">Phase</th>${P.map(p => `<th title="${escapeHtml(p.name)}">${escapeHtml(rdmShort(p))}</th>`).join('')}${d.dateCols.map(c => `<th>${escapeHtml(c.label)}</th>`).join('')}</tr>`;
+    + `<tr class="rdm-h rdm-h5"><th class="rdm-lbl">Phase</th>${P.map(p => `<th title="${escapeHtml(p.name)}">${escapeHtml(rdmShort(p))}</th>`).join('')}${d.dateCols.map(c => `<th title="${escapeHtml(c.label)}">${escapeHtml(rdmColShort(c.label))}</th>`).join('')}</tr>`;
   const body = rows.map((x, ri) => {
     const cells = P.map(p => {
       const c = x.cells[p.name];
@@ -14414,11 +14924,14 @@ function togglePlusMenu(e, anchor) {
   if (e) e.stopPropagation();
   const m = document.getElementById('plus-menu');
   const b = document.getElementById(anchor || 'btn-assign-new').getBoundingClientRect();
+  m.classList.toggle('fab-row', anchor === 'fab-plus');
   m.classList.toggle('hidden');
   if (anchor === 'fab-plus') {
-    m.style.top = Math.max(8, b.top - m.offsetHeight - 8) + 'px';
-    m.style.left = Math.max(8, b.right - m.offsetWidth) + 'px';
+    const on = !m.classList.contains('hidden');
+    document.body.classList.toggle('fab-open', on);
+    if (on) { m.style.left = 'auto'; m.style.right = (window.innerWidth - b.left + 10) + 'px'; m.style.top = Math.max(8, b.top + b.height / 2 - m.offsetHeight / 2) + 'px'; }
   } else {
+    m.style.right = 'auto';
     m.style.top = (b.bottom + 6) + 'px';
     m.style.left = Math.max(8, Math.min(b.left, window.innerWidth - 260)) + 'px';
   }
@@ -14441,11 +14954,12 @@ function openLeaveForm() {
   setTimeout(go, 900);
 }
 
-function closePlusMenu() { document.getElementById('plus-menu').classList.add('hidden'); }
+function closePlusMenu() { document.getElementById('plus-menu').classList.add('hidden'); document.body.classList.remove('fab-open'); }
 
 document.addEventListener('click', function (e) {
   const m = document.getElementById('plus-menu');
-  if (m && !m.classList.contains('hidden') && !(e.target.closest && e.target.closest('#plus-menu'))) m.classList.add('hidden');
+  if (m && !m.classList.contains('hidden') && !(e.target.closest && e.target.closest('#plus-menu'))) { m.classList.add('hidden'); if (!(e.target.closest && e.target.closest('#fab-stack, #fab-rem'))) document.body.classList.remove('fab-open'); }
+  else if (document.body.classList.contains('fab-open') && !(e.target.closest && e.target.closest('#fab-stack, #fab-rem, #fab-plus'))) document.body.classList.remove('fab-open');
 });
 
 function openAddCase() {
@@ -14952,7 +15466,7 @@ async function linksSync(which) {
   try {
     const r = await apiCall(which === 'hp' ? 'hpSync' : 'importSync', {});
     toast(r.ok ? (r.same ? 'Already up to date' : 'Updated') : (r.error || 'Could not sync'), !r.ok);
-    if (which === 'hp') { hpData = null; try { localStorage.removeItem('tk_hp_cache'); } catch (e) {} } else impData = null;
+    if (which === 'hp') hpForget(); else impData = null;
     linksInfo();
   } catch (e) { toast('Network error', true); }
 }
