@@ -1563,7 +1563,7 @@ body.fabwin-open .container, body.fabwin-open #scr-entry { margin-right: 620px; 
 .fab-pill.on .fab-ico { background: var(--pine, #24533a); }
 .fab-badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #f2a541; color: #1f2937; font-size: 0.68rem; line-height: 18px; text-align: center; }
 .dash-mode .fab-stack { display: none !important; }
-body:not(.fab-open):not(.rem-open):not(.fabwin-open) #fab-stack, body:not(.fab-open):not(.rem-open):not(.fabwin-open) #fab-rem { display: none !important; }
+body:not(.fab-open) #fab-stack, body:not(.fab-open) #fab-rem { display: none !important; }
 body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none; }
 #fab-plus { transition: transform 0.18s; } body.fab-open #fab-plus { transform: rotate(45deg); }
 .plus-menu.fab-row { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: calc(100vw - 110px); gap: 6px; background: transparent; border: 0; box-shadow: none; padding: 0; }
@@ -1793,6 +1793,15 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .hp-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: 0.88rem; }
 .hp-slip.over { border-color: #f04438; background: #fff1f0; } .hp-slip.over .hp-slip-d { color: #b42318; font-weight: 800; }
 .hp-slip-k { cursor: pointer; } .hp-slip-k b { font-size: 1rem; } .hp-slip-st { font-weight: 700; } .hp-slip .btn { margin-left: auto; }
+.asg-sec { margin: 4px 0 8px; } .asg-sec-h { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 2px; font-size: 0.85rem; } .asg-sec-h b { color: var(--muted); }
+.hp-instno { font-size: 0.78rem; font-weight: 800; background: #eef2f6; color: #344054; border-radius: 6px; padding: 1px 7px; }
+.hp-sub { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.hp-fu { font-weight: 700; color: #1f7a45; } .hp-fu.old { color: #b42318; } .hp-fu.none { color: #98a2b3; font-weight: 600; }
+.hp-trd { display: inline-flex; gap: 2px; } .hp-trd i { font-style: normal; font-size: 0.72rem; font-weight: 800; min-width: 20px; text-align: center; padding: 0 3px; border-radius: 4px; background: #eef2f6; color: #475467; } .hp-trd i.l { background: #fde8e8; color: #b42318; } .hp-trd i.e { background: #e6f6ec; color: #1f7a45; }
+.hp-lastc { font-style: italic; color: #475467; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slash-sug { position: fixed; z-index: 3000; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.18); padding: 4px; max-width: 340px; }
+.slash-sug button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 0.9rem; }
+.slash-sug button.on, .slash-sug button:hover { background: #eef6f2; } .slash-sug button small { margin-left: auto; color: var(--muted); font-size: 0.72rem; } .slash-tip { font-size: 0.7rem; color: var(--muted); padding: 2px 8px; }
 .chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
@@ -2460,7 +2469,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <select id="hp-branch" onchange="renderHp()" title="Branch"></select>
 <select id="hp-sales" onchange="renderHp()" title="Salesman"></select>
 <select id="hp-city" onchange="renderHp()" title="City"></select>
-<select id="hp-sort" onchange="renderHp()" title="Sort"><option value="bal">Biggest balance</option><option value="late">Most late first</option><option value="due">Next due first</option><option value="name">Name A-Z</option></select>
+<select id="hp-sort" onchange="hpPrefsSave(); renderHp()" title="Sort"><option value="duev">Biggest due now</option><option value="bal">Biggest balance</option><option value="late">Most late first</option><option value="due">Next due first</option><option value="name">Name A-Z</option></select>
 <button class="btn btn-small" onclick="hpClear()">Clear</button>
 </div>
 <div id="hp-slips"></div>
@@ -2516,7 +2525,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
 <div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
-<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">&#128203;</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
+<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">&#128204;</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
 <div class="report-bar" id="rem-filters">
 <button class="btn btn-small" id="rem-view-list" onclick="remView='list'; renderReminders()">List</button>
 <button class="btn btn-small" id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button>
@@ -2526,7 +2535,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <input type="text" id="rem-q" class="report-search" placeholder="Search reminders" oninput="renderReminders()">
 </div>
 <div id="rem-list"></div>
-<p class="report-meta" style="margin-top:16px;">Only you see your reminders. They never count for points or reports.</p>
+<p class="report-meta" id="rem-foot" style="margin-top:16px;">Only you see your reminders. They never count for points or reports.</p>
 </div>
 
 <div id="form-myassigned" class="hidden">
@@ -2736,7 +2745,7 @@ style="margin:0; padding:8px 12px 8px 30px; width:180px; font-size:0.8rem;">
 </div>
 <div id="fab-stack" class="fab-stack hidden"></div>
 <div id="fab-win" class="rem-drawer fab-win hidden"><div class="rem-drawer-h"><b id="fab-win-title"></b><button class="btn btn-small" onclick="fabWinClose()" title="Close">&times;</button></div><div id="fab-win-body"></div></div>
-<button id="fab-rem" class="fab-plus fab-rem hidden" onclick="remPanelToggle()" title="Reminders and assignments — stays open until you press this again" aria-label="Reminders and assignments">&#9200;<span class="fab-rem-lbl">Reminders &amp; Assignments</span></button>
+<button id="fab-rem" class="fab-plus fab-rem hidden" onclick="closePlusMenu(); remPanelToggle()" title="Reminders and assignments — stays open until you press this again" aria-label="Reminders and assignments">&#9200;<span class="fab-rem-lbl">Reminders &amp; Assignments</span></button>
 <button id="fab-plus" class="fab-plus hidden" onclick="togglePlusMenu(event, 'fab-plus')" title="Add a reminder, assign, leave or a case" aria-label="Add">+</button>
 <div id="addcase-overlay" class="pic-overlay hidden" onclick="if(event.target===this)closeAddCase()">
 <div class="pic-panel addcase-panel">
@@ -3250,7 +3259,8 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R58";
+const APP_VERSION = "R59";
+(function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
 
 function showVersionBanner() {
@@ -3947,7 +3957,7 @@ function renderDash(animate, stale) {
   const want = dashRangeDates(dashRange);
   const wrong = !dashScreenMode && (D.from !== (dashRange === 'custom' ? dashFrom : want[0]) || D.to !== (dashRange === 'custom' ? dashTo : want[1]));
   const old = !!stale || wrong;
-  const rolaCard = dashScreenMode ? '' : dashRolaHtml();
+  const rolaCard = dashScreenMode ? '' : (dashRolaHtml(), '');
   const topX = dashScreenMode ? '' : dashTodayBanner() + rolaCard;
   root.innerHTML = (old ? `<div class="dsh-loadbar">&#8635; ${wrong ? 'Loading ' + escapeHtml((ranges.filter(x => x[0] === dashRange)[0] || ['', 'new dates'])[1]) + '… the numbers below are still the old ones.' : 'Showing the last saved numbers, getting the newest…'}</div>` : '') + html.slice(0, heroEnd) + (topX ? `<div class="dsh-under">${topX}</div>` : '') + html.slice(heroEnd);
   root.classList.toggle('dsh-old', old);
@@ -3960,10 +3970,10 @@ function renderDash(animate, stale) {
 let dashLoading = false;
 let dashRola = null, dashRolaAt = 0;
 
-function dashTicker(cls, icon, label, items, click) {
+function dashTicker(cls, icon, label, items, click, shortTxt) {
   if (!items.length) return '';
   const run = items.map(x => `<span class="dsh-tb-i${x.late ? ' late' : ''}">${x.h}</span>`).join('');
-  return `<div class="dsh-today-banner ${cls}" onclick="${click}" title="${escapeHtml(label)}"><b class="dsh-tb-h">${icon} ${escapeHtml(label)} <span>${items.length}</span></b><div class="dsh-tb-track"><div class="dsh-tb-run" style="animation-duration:${Math.max(14, items.length * 5)}s">${run}${run}</div></div></div>`;
+  return `<div class="dsh-today-banner ${cls}" onclick="${click}" title="${escapeHtml(label)}"><b class="dsh-tb-h">${icon}${shortTxt ? ' ' + escapeHtml(shortTxt) : ''} <span>${items.length}</span></b><div class="dsh-tb-track"><div class="dsh-tb-run" style="animation-duration:${Math.max(14, items.length * 5)}s">${run}${run}</div></div></div>`;
 }
 
 function dashTodayBanner() {
@@ -3972,17 +3982,17 @@ function dashTodayBanner() {
   if (remData) {
     const md = remData.myDay || [];
     const mdItems = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1).map(x => ({ h: '&#9200; ' + escapeHtml(x.title), late: x.late }))
-      .concat((remData.assigned || []).concat(remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1).filter((a, i, A) => A.findIndex(y => y.id === a.id) === i).map(a => ({ h: '&#128203; ' + escapeHtml(a.title), late: a.late })))
+      .concat((remData.assigned || []).concat(remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1).filter((a, i, A) => A.findIndex(y => y.id === a.id) === i).map(a => ({ h: '&#128204; ' + escapeHtml(a.title), late: a.late })))
       .concat(myDayChainItems().map(p => ({ h: '&#128279; ' + escapeHtml(p.taskName + ' · ' + keyLabel(p)), late: p.late })));
-    out += dashTicker('dsh-tk-day', '&#9728;&#65039;', 'My Day', mdItems, "remWho='myday'; remPanelToggle(true)");
+    out += dashTicker('dsh-tk-day', '&#9728;&#65039;', 'My Day', mdItems, "remWho='myday'; remPanelToggle(true)", '');
   }
   const rl = ((dashRola && dashRola.lines) || []).filter(x => x.loadToCost !== undefined ? x.loadToCost : x.fromLoad !== false);
-  out += dashTicker('dsh-tk-rola', '&#9201;', 'Rola days · loading to costing', rl.map(x => ({ h: '<b>' + escapeHtml(x.key) + '</b> ' + escapeHtml(x.phase) + ' +' + x.over + 'd', late: x.over > 0 })), 'openRolaReport()');
+  out += dashTicker('dsh-tk-rola', '', 'Rola days over the limit · loading to costing', rl.map(x => ({ h: '<b>' + escapeHtml(x.key) + '</b> ' + escapeHtml(x.phase) + ' +' + x.over + 'd', late: x.over > 0 })), 'openRolaReport()', 'R-Days');
   if (remData) {
     const r = (remData.items || []).filter(x => x.status === 'Open' && x.dueMs && x.dueDay && x.dueDay <= today && !(x.hideTill && x.hideTill > Date.now()));
     const a = (remData.assigned || []).filter(x => x.dueMs && ymdLocal(new Date(x.dueMs)) <= today);
     const items = r.map(x => ({ h: '&#128276; ' + escapeHtml(x.title), late: x.dueDay < today })).concat(a.map(x => ({ h: '&#9873; ' + escapeHtml(x.title), late: x.late })));
-    out += dashTicker('dsh-tk-rem', '&#9200;', 'Reminders today', items, "remWho='mine'; remPanelToggle(true)");
+    out += dashTicker('dsh-tk-rem', '&#9200;', 'Reminders today', items, "remWho='mine'; remPanelToggle(true)", '');
   }
   return out;
 }
@@ -4255,7 +4265,26 @@ function hpFill(id, label, vals, keep) {
   if (vals.indexOf(cur) !== -1) el.value = cur;
 }
 
-let hpPersonInit = false, hpAdmOpened = false;
+let hpPersonInit = false, hpAdmOpened = false, hpPrefsApplied = false, hpPrefsT = null, hpPrefsLast = '';
+
+function hpPrefsLoad() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem('tk_hp_prefs|' + (user && user.name)) || 'null'); } catch (e) {}
+  return p || (hpData && hpData.prefs) || null;
+}
+
+function hpPrefsSave() {
+  if (!hpPrefsApplied || !user) return;
+  const p = { view: hpView, chipOff: hpChipOff, up: hpShowUp, dueF: hpDueF, closed: hpShowClosed, exempt: hpShowExempt, branch: valOf('hp-branch'), sales: valOf('hp-sales'), city: valOf('hp-city'), person: valOf('hp-person'), sort: valOf('hp-sort') };
+  const t = JSON.stringify(p);
+  if (t === hpPrefsLast) return;
+  const first = !hpPrefsLast;
+  hpPrefsLast = t;
+  try { localStorage.setItem('tk_hp_prefs|' + user.name, t); } catch (e) {}
+  if (first && hpData && hpData.prefs && JSON.stringify(hpData.prefs) === t) return;
+  clearTimeout(hpPrefsT);
+  hpPrefsT = setTimeout(() => { if (hpData) hpData.prefs = JSON.parse(t); apiCall('hpPrefs', { prefs: p }).catch(() => {}); }, 2000);
+}
 
 function hpFiltered() {
   const d = hpData;
@@ -4269,9 +4298,10 @@ function hpFiltered() {
     if (sa && c.sales !== sa) return false;
     if (ci && c.city !== ci) return false;
     if (pe && c.person !== pe) return false;
-    if (hpChipOff[c.phase]) return false;
-    if (!q && !hpShowUp && c.days !== null && c.days < -1 && !c.closed) return false;
     if (Object.keys(hpDueF).some(k => hpDueF[k]) && !hpDueF[Math.min(c.overdueN, 4)]) return false;
+    const upc = c.days !== null && c.days < -1 && !c.closed;
+    if (upc) return hpShowUp && c.days >= -7;
+    if (hpChipOff[c.phase]) return false;
     return true;
   });
 }
@@ -4301,11 +4331,13 @@ function hpMatch(c, q) {
 }
 
 function hpSort(list) {
-  const s = valOf('hp-sort') || 'bal';
+  const s = valOf('hp-sort') || 'duev';
+  const dv = c => c.overdueN ? c.overdueAmt : 0;
   const k = c => c.days === null ? -99999 : c.days;
   if (s === 'late') list.sort((a, b) => k(b) - k(a) || b.overdueAmt - a.overdueAmt);
   else if (s === 'due') list.sort((a, b) => String(a.curDue || '9').localeCompare(String(b.curDue || '9')));
   else if (s === 'bal') list.sort((a, b) => b.balance - a.balance);
+  else if (s === 'duev') list.sort((a, b) => dv(b) - dv(a) || (b.curAmt || 0) - (a.curAmt || 0) || b.balance - a.balance);
   else list.sort((a, b) => a.name.localeCompare(b.name));
   return list;
 }
@@ -4333,6 +4365,17 @@ function renderHp() {
   hpFill('hp-sales', 'All salesmen', uniq(c => c.sales));
   hpFill('hp-city', 'All cities', uniq(c => c.city));
   const people = Array.from(new Set(hpPhases().map(p => p.person).filter(Boolean))).sort();
+  const pf = hpPrefsApplied ? null : hpPrefsLoad();
+  if (pf) {
+    hpPrefsApplied = true;
+    if (pf.view && pf.view !== hpView) { hpView = pf.view; try { localStorage.setItem('tk_hpView2', hpView); } catch (e) {} }
+    hpChipOff = pf.chipOff || {}; hpChipInit = true; hpShowUp = !!pf.up; hpDueF = pf.dueF || {}; hpShowClosed = !!pf.closed; hpShowExempt = !!pf.exempt;
+    hpFill('hp-branch', 'All branches', uniq(c => c.branch), pf.branch || ''); hpFill('hp-sales', 'All salesmen', uniq(c => c.sales), pf.sales || ''); hpFill('hp-city', 'All cities', uniq(c => c.city), pf.city || '');
+    const so = document.getElementById('hp-sort'); if (so && pf.sort) so.value = pf.sort;
+    hpFill('hp-person', 'Everyone', people, pf.person !== undefined ? pf.person : (people.indexOf(d.me) !== -1 ? d.me : ''));
+    hpPersonInit = true;
+  }
+  hpPrefsApplied = true;
   hpFill('hp-person', 'Everyone', people, hpPersonInit ? undefined : (people.indexOf(d.me) !== -1 ? d.me : people.indexOf('Sumaira') !== -1 ? 'Sumaira' : ''));
   hpPersonInit = true;
   if (!hpChipInit) { hpChipOff = {}; hpPhases().forEach(p => { if (Number(p.from) > 30) hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpChipInit = true; }
@@ -4349,7 +4392,7 @@ function renderHp() {
   const nOk = base.filter(c => c.phase === 'ok').length;
   const nEx = d.cases.filter(c => c.exempt && !c.closed).length;
   const nCl = d.cases.filter(c => c.closed).length;
-  const nUp = base.filter(c => c.days !== null && c.days < -1).length;
+  const nUp = base.filter(c => c.days !== null && c.days < -1 && c.days >= -7).length;
   document.getElementById('hp-chips').innerHTML = chips
     + `<button class="imp-chip${hpChipOff.ok ? '' : ' on'}" onclick="hpChipOff.ok = !hpChipOff.ok; renderHp()" title="Nothing due in the coming days">On track <b>${nOk}</b></button>`
     + (nEx ? `<button class="imp-chip${hpShowExempt ? ' on' : ''}" onclick="hpShowExempt = !hpShowExempt; renderHp()" title="Cases marked Exempt in HP Master">Exempt <b>${nEx}</b></button>` : '')
@@ -4389,9 +4432,10 @@ function renderHp() {
     } else if (g.p) { title = g.p.name; color = g.p.color; sub = [g.p.person, g.p.task].filter(Boolean).join(' · '); }
     else { title = g.name; color = g.color; }
     const due = g.list.reduce((a, c) => a + (c.overdueN ? c.overdueAmt : c.curAmt || 0), 0);
-    return `<div class="imp-sup hp-grp${open ? ' open' : ''}"><div class="imp-sup-head" onclick="hpPhOpen['${hpJs(g.id)}'] = ${open ? 'false' : 'true'}; renderHp()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(title)}</span>${g.days !== undefined ? `<span class="hp-dnum">${g.days > 0 ? '+' : ''}${g.days}</span>` : ''}<span class="report-meta">${escapeHtml(sub)}</span><span class="nav-spacer"></span><b>${g.list.length}</b><span class="report-meta">${hpMoney(due)}</span></div>${open ? `<div class="imp-sup-body">${g.list.map(hpCaseHtml).join('')}</div>` : ''}</div>`;
+    return `<div class="imp-sup hp-grp${open ? ' open' : ''}"><div class="imp-sup-head" onclick="hpPhOpen['${hpJs(g.id)}'] = ${open ? 'false' : 'true'}; renderHp()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(title)}</span><span class="report-meta">${escapeHtml(sub)}</span><span class="nav-spacer"></span><b>${g.list.length}</b><span class="report-meta">${hpMoney(due)}</span></div>${open ? `<div class="imp-sup-body">${g.list.map(hpCaseHtml).join('')}</div>` : ''}</div>`;
   }).join('') || '<div class="report-meta">Nothing matches.</div>';
   if (hpCur && hpOrder.indexOf(hpCur) === -1) hpCur = '';
+  hpPrefsSave();
   const cb = document.getElementById('hp-collapse');
   if (cb) { const anyOpen = !!document.querySelector('#hp-body .hp-grp.open'); cb.innerHTML = anyOpen ? '&#8863; Collapse all' : '&#8862; Expand all'; cb.classList.toggle('hidden', hpView === 'list'); }
 }
@@ -4471,14 +4515,23 @@ function hpCaseHtml(c) {
   const open = hpCur === c.cs;
   const cj = hpJs(c.cs);
   const color = p ? p.color : (c.closed ? '#3fbf5f' : '#98a2b3');
+  const phTxt = escapeHtml(p ? p.name : (c.closed ? 'Fully paid' : 'On track'));
+  const pill = hpView === 'phase' ? `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}" title="${phTxt}">${escapeHtml(hpDaysTxt(c))}</span>` : `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${phTxt}</span>`;
+  const daysTxt = hpView === 'list' ? `<span class="hp-days${c.days > 0 ? ' late' : ''}">${escapeHtml(hpDaysTxt(c))}</span>` : '';
+  const instN = c.cur && !c.closed ? `<span class="hp-instno" title="${escapeHtml('Instalment ' + c.cur + ' of ' + c.inst.length + (c.overdueN > 1 ? ' · ' + c.overdueN + ' instalments due' : ''))}">Inst ${c.cur}/${c.inst.length}</span>` : '';
+  const lastN = (c.notes || []).filter(n => n.kind !== 'recv').slice(-1)[0];
+  const fuDays = lastN && lastN.atMs ? Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(lastN.atMs).setHours(0, 0, 0, 0)) / 86400000) : null;
+  const fuTxt = fuDays === null ? `<span class="hp-fu none" title="No follow-up yet">&#128172; none yet</span>` : `<span class="hp-fu${fuDays >= 7 ? ' old' : ''}" title="${escapeHtml('Last follow-up ' + (lastN.at || '') + ' by ' + (lastN.by || '') + (c.fuN ? ' · ' + c.fuN + ' since the last payment' : ''))}">&#128172; ${fuDays === 0 ? 'today' : fuDays + 'd ago'}</span>`;
+  const tr = (c.trend || []).slice(-12);
+  const trendHtml = tr.length ? `<span class="hp-trd" title="${escapeHtml('Each paid instalment: minus = days early, plus = days late' + (c.avgLate !== null ? ' · average ' + c.avgLate : ''))}">${tr.map(v => `<i class="${v > 0 ? 'l' : v < 0 ? 'e' : 'o'}">${v}</i>`).join('')}</span>` : '';
   const head = `<div class="imp-line-head hp-head" onclick="hpToggle('${cj}')">
-    <span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(p ? p.name : (c.closed ? 'Fully paid' : 'On track'))}</span>
-    <b class="hp-name">${escapeHtml(c.name)}</b>${c.ref && c.ref !== 'old' && c.ref !== '0' ? `<span class="hp-ref">${escapeHtml(c.ref)}</span>` : ''}<span class="report-meta">Case ${escapeHtml(c.cs)}</span>
+    ${pill}
+    <b class="hp-name">${escapeHtml(c.name)}</b>${c.ref && c.ref !== 'old' && c.ref !== '0' ? `<span class="hp-ref">${escapeHtml(c.ref)}</span>` : ''}<span class="report-meta">Case ${escapeHtml(c.cs)}</span>${instN}
     ${hpBadges(c)}
-    <span class="hp-days${c.days > 0 ? ' late' : ''}">${escapeHtml(hpDaysTxt(c))}</span>
+    ${daysTxt}
     <span class="nav-spacer"></span>
     ${hpDueVal(c)}
-    <div class="hp-sub report-meta">${escapeHtml([c.mobile, [c.area, c.city].filter(x => x && x !== '0').join(', '), c.sales, c.branch].filter(x => x && x !== '0').join(' · '))}${c.avgLate !== null ? ` · <span title="${escapeHtml('Days late on each paid instalment: ' + c.trend.join(', '))}">pays ${c.avgLate > 0 ? 'about ' + c.avgLate + ' days late' : c.avgLate < 0 ? 'about ' + (-c.avgLate) + ' days early' : 'on time'}</span>` : ''}${c.fuN ? ` · <span title="Follow-ups since the last payment">&#128172; ${c.fuN} follow-up${c.fuN === 1 ? '' : 's'}</span>` : ''}</div>
+    <div class="hp-sub report-meta">${fuTxt}${trendHtml}<span>${escapeHtml([c.mobile, c.sales, c.branch].filter(x => x && x !== '0').join(' · '))}</span>${lastN ? `<span class="hp-lastc" title="${escapeHtml(lastN.by + ': ' + lastN.text)}">&#8220;${escapeHtml(String(lastN.text).slice(0, 70))}${String(lastN.text).length > 70 ? '…' : ''}&#8221;</span>` : ''}</div>
   </div>`;
   if (!open) return `<div class="imp-line hp-line" id="hpl-${escapeHtml(c.cs)}" style="--hpc:${escapeHtml(color)}">${head}</div>`;
   const d = hpData;
@@ -4941,7 +4994,7 @@ function impCount(kind, n, title) {
 
 function pts4Html(p, label) {
   if (!p) return '';
-  const cell = (k, v) => `<i class="${k}${p.band === (k === 'at' ? 'late' : k === 'b' ? 'before' : k === 'o' ? 'on' : 'after') ? ' on' : ''}" title="${k === 'b' ? 'Before time' : k === 'o' ? 'On time' : k === 'a' ? 'Late (after)' : 'Late (after that)'}">${v > 0 ? '+' : ''}${v}</i>`;
+  const cell = (k, v) => `<i class="${k}${p.band === (k === 'at' ? 'late' : k === 'b' ? 'before' : k === 'o' ? 'on' : 'after') ? ' on' : ''}" title="${k === 'b' ? 'Before time' : k === 'o' ? 'On time' : k === 'a' ? 'Late (after)' : 'Late (after that)'}">${v}</i>`;
   return `<span class="pts4" title="Points: Before / On time / After / After that — the circled one is what you get right now">${label ? '<small>Points</small> ' : ''}${cell('b', p.b)}${cell('o', p.o)}${cell('a', p.a)}${cell('at', p.at)}</span>`;
 }
 
@@ -6572,10 +6625,42 @@ function asgPtsPill(a) {
   return `<span class="asg-pts" title="Points proposed for this task">&#11088; ${escapeHtml(bits.join(' · '))}</span>`;
 }
 
+const ASG_ORDER = [['todo', 'To do'], ['progress', 'In progress'], ['postpone', 'Postponed'], ['reassign', 'Re-assigned'], ['test', 'Test'], ['done', 'Done · waiting to close'], ['closed', 'Closed']];
+let asgSecOpen = {};
+
+function asgStageKey(a) { return a.status === 'Done' ? (a.waitClose ? 'done' : 'closed') : (a.stage || 'todo'); }
+
+function asgGroupedHtml(title, list, byMe) {
+  if (!list.length) return '';
+  const nOpen = list.filter(a => a.status === 'Open').length;
+  const secs = ASG_ORDER.map(([k, name]) => {
+    const L = list.filter(a => asgStageKey(a) === k);
+    if (!L.length) return '';
+    const key = (byMe ? 'b' : 'm') + k;
+    const open = asgSecOpen[key] !== undefined ? asgSecOpen[key] : k !== 'closed';
+    return `<div class="asg-sec"><div class="asg-sec-h" onclick="asgSecOpen['${key}'] = ${open ? 'false' : 'true'}; renderReminders()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="asg-stage st-${k === 'closed' ? 'done' : k}">${escapeHtml(name)}</span><b>${L.length}</b></div>${open ? L.map(a => asgRemHtml(a, byMe)).join('') : ''}</div>`;
+  }).join('');
+  return `<div class="rem-section"><div class="rem-sec-head">${escapeHtml(title)} <span class="sidebar-count">${nOpen}</span></div>${secs}</div>`;
+}
+
+function asgStagePick(id, byMe, el) {
+  const L = [].concat((remData && remData.assigned) || [], (remData && remData.byMe) || [], (remData && remData.myDone) || [], asgMineCache || []);
+  const a = L.filter(x => x.id === id)[0];
+  if (!a) return;
+  const cur = asgStageKey(a);
+  const b = (k, txt, fn) => `<button class="btn btn-small${cur === k ? ' btn-primary' : ''}" style="display:block;width:100%;text-align:left;margin:2px 0" onclick="${fn}">${txt}</button>`;
+  let html = '<b>Stage</b>';
+  const giver = byMe || (user && user.level === 0 && a.by === user.name);
+  if (!byMe && a.status === 'Open') html += ['todo', 'progress', 'postpone', 'test'].map(k => b(k, ASG_STAGE_TXT[k], `miniPopClose(); asgStage('${escapeHtml(id)}', '${k}')`)).join('') + b('done', '&#10003; Done', `miniPopClose(); asgDoneQuick('${escapeHtml(id)}')`);
+  if (giver && (a.status === 'Open' || a.waitClose)) html += b('reassign', '&#8617; Re-assign (send back)', `miniPopClose(); asgOpenMap['${escapeHtml(id)}'] = true; renderReminders(); setTimeout(() => asgReassignAsk('${escapeHtml(id)}'), 50)`) + b('closed', '&#10004; Close', `miniPopClose(); asgStage('${escapeHtml(id)}', 'close')`);
+  if (html === '<b>Stage</b>') html += '<div class="report-meta">Nothing to change here.</div>';
+  miniPop(el, html);
+}
+
 function asgStageBar(a, byMe) {
   const id = escapeHtml(a.id);
   if (byMe) {
-    if (a.status !== 'Done' && a.stage !== 'test') return '';
+    if (a.status === 'Done' && !a.waitClose) return '';
     return `<div class="asg-stages"><button class="dn" onclick="asgStage('${id}', 'close')">&#10004; Close</button><button class="rs" onclick="asgReassignAsk('${id}', this)">&#8617; Re-assign</button></div>`;
   }
   if (a.status !== 'Open') return '';
@@ -6589,7 +6674,7 @@ function asgRemHtml(a, byMe) {
   const id = escapeHtml(a.id);
   const open = !!asgOpenMap[a.id];
   const who = byMe ? 'to ' + (a.people || []).join(', ') : 'from ' + (a.by || 'Jawad');
-  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${escapeHtml(a.title)} ${asgStagePill(a)} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div></div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">${escapeHtml(a.notes)}</div>` : ''}${asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${escapeHtml(a.title)} <span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span> ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div></div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">${escapeHtml(a.notes)}</div>` : ''}${asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
 }
 
 async function asgStage(id, stage, reason) {
@@ -6597,7 +6682,8 @@ async function asgStage(id, stage, reason) {
     const r = await apiCall('assignStage', { id: id, stage: stage, reason: reason || '' });
     if (!r.ok) return toast(r.error || 'Could not save', true);
     toast(stage === 'close' ? 'Closed ✓' : stage === 'reassign' ? 'Sent back. They get a notification.' : 'Now: ' + (ASG_STAGE_TXT[stage] || stage));
-    asgPatch(id, r.item, stage === 'close');
+    asgPatch(id, r.item, false);
+    if (remData) loadReminders();
   } catch (e) { toast('Network error', true); }
 }
 
@@ -6634,7 +6720,7 @@ async function asgDoneQuick(id) {
     const r = await apiCall('assignDone', { id: id, note: '' });
     if (!r.ok) return toast(r.error || 'Could not mark done', true);
     toast(r.late ? 'Marked done (late).' : 'Marked done. They will check and close it.');
-    if (remData) { remData.assigned = (remData.assigned || []).filter(x => x.id !== id); renderReminders(); }
+    if (remData) loadReminders();
     loadPending();
   } catch (e) { toast('Network error', true); }
 }
@@ -6667,7 +6753,7 @@ function renderRemAsgForm() {
   if (!box || !d) return;
   const people = Object.keys(STAFF).sort();
   box.innerHTML = `<b>&#128228; New assignment</b>
-    <input type="text" id="ra-title" placeholder="What needs doing?" value="${escapeHtml(d.title)}" oninput="remAsgDraft.title = this.value">
+    <input type="text" id="ra-title" placeholder="What needs doing? Type / for people, priority, day" value="${escapeHtml(d.title)}" oninput="remAsgDraft.title = this.value">
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
     <div class="report-bar" style="margin:4px 0"><label class="inline-label">Due <input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><input type="text" value="${escapeHtml(d.time)}" style="width:90px" title="Time, e.g. 6:00 PM" onchange="remAsgDraft.time = this.value"><select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
     <textarea rows="2" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>
@@ -6683,6 +6769,14 @@ function remAsgPerson(n) {
 
 async function remAsgSave() {
   const d = remAsgDraft;
+  const sp = parseSlashes(d.title);
+  if (sp) {
+    d.title = sp.title;
+    sp.people.forEach(n => { if (d.people.indexOf(n) === -1) d.people.push(n); });
+    if (sp.priority) d.priority = sp.priority;
+    if (sp.when) { d.date = sp.when.date; if (sp.when.time) d.time = sp.when.time; }
+    if (sp.project) d.project = sp.project;
+  }
   if (!d.title.trim()) return toast('Write what needs doing.', true);
   if (!d.people.length) return toast('Pick at least one person.', true);
   const dueMs = endOfDayMs(d.date, d.time);
@@ -6691,7 +6785,7 @@ async function remAsgSave() {
   const cp = currentProject && currentProject !== ADMIN_PROJECT && PROJECTS.some(p => p.id === currentProject) ? currentProject : '';
   const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
   const payload = { id: '', title: d.title.trim(), notes: d.notes, people: d.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: d.priority || 'Normal',
-    project: cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null,
+    project: d.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null,
     points: (on || late) && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: on, ad: 0, ah: 0, ap: 0, lp: late } : null };
   const b = document.getElementById('ra-save'); if (b) b.disabled = true;
   try {
@@ -6893,12 +6987,14 @@ function renderReminders() {
   const order = ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'No date', 'Done'];
   const groups = {};
   list.forEach(x => { const b = remBucket(x); (groups[b] = groups[b] || []).push(x); });
-  const assHtml = ass.length ? `<div class="rem-section"><div class="rem-sec-head">Assigned to me <span class="sidebar-count">${ass.length}</span></div>${ass.map(a => asgRemHtml(a, false)).join('')}</div>` : '';
-  const rq2 = String(valOf('rem-q') || '').toLowerCase();
+  const rq2 = String(valOf('rem-q') || '').toLowerCase(), rq2x = rq2;
+  const myDone = (remData.myDone || []).filter(a => !rq2x || (a.title + ' ' + (a.by || '')).toLowerCase().indexOf(rq2x) !== -1);
+  const assHtml = asgGroupedHtml('Assigned to me', ass.concat(myDone), false);
   const byMe = (remData.byMe || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1);
-  const byMeHtml = byMe.length ? `<div class="rem-section"><div class="rem-sec-head">I assigned <span class="sidebar-count">${byMe.length}</span>${byMe.filter(a => a.waitClose || a.stage === 'test').length ? ' <span class="asg-stage st-test">' + byMe.filter(a => a.waitClose || a.stage === 'test').length + ' to check</span>' : ''}</div>${byMe.map(a => asgRemHtml(a, true)).join('')}</div>` : '';
+  const byMeHtml = asgGroupedHtml('I assigned', byMe, true);
   const ab = document.getElementById('rem-asg-btn'); if (ab) ab.classList.toggle('hidden', !remData.canAssign);
   const fl = document.getElementById('rem-filters'); if (fl) fl.classList.toggle('hidden', !remGear);
+  const ft = document.getElementById('rem-foot'); if (ft) ft.innerText = remWho === 'assigned' ? 'Assignments are seen by the person who gave the task and the person doing it. They count for points when they are closed.' : remWho === 'myday' ? 'My Day is your own list for today. Only you see it, and it starts empty every morning.' : 'Only you see your reminders. They never count for points or reports.';
   const gb = document.getElementById('rem-gear'); if (gb) gb.classList.toggle('on', remGear);
   const fb = document.getElementById('rem-full'); if (fb) fb.classList.toggle('hidden', !remDrawerOpen);
   const cal = remView === 'cal' && remWho === 'mine' ? `<div class="rem-cal">${remCalendarHtml(list)}</div>` : '';
@@ -6907,7 +7003,7 @@ function renderReminders() {
   const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1);
   const mdBy = (remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
   const mdChain = myDayChainItems();
-  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: '&#128203;' };
+  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: '&#128204;' };
   const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
   ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
   const eye = document.getElementById('rem-eye');
@@ -7277,16 +7373,21 @@ function fabGo(kind) {
 function fabStackRender() {
   const box = document.getElementById('fab-stack');
   if (!box) return;
-  const on = !!(user && user.level === 0);
+  const adm = !!(user && user.level === 0);
+  const fb = can('fab:board'), fl = can('fab:late');
+  const on = adm || fb || fl;
   box.classList.toggle('hidden', !on);
-  if (!on) return;
+  const fr = document.getElementById('fab-rem');
+  if (fr && user) { const rOn = can('fab:rem'); fr.classList.toggle('hidden', !rOn); const hr = document.getElementById('btn-rem'); if (hr) hr.classList.toggle('hidden', rOn); }
+  if (!on) { box.innerHTML = ''; return; }
   const waiting = typeof approvalItems !== 'undefined' && approvalItems ? approvalItems.filter(x => x.status === 'Waiting').length : 0;
-  const cur = currentProject;
   box.innerHTML = `
-    <button class="fab-pill${fabWinKind === 'approvals' ? ' on' : ''}" onclick="fabWin('approvals')" aria-label="Approvals"><span class="fab-lbl">Approvals</span><span class="fab-ico fab-ico-red">&#9989;${waiting ? `<b class="fab-badge">${waiting}</b>` : ''}</span></button>
-    <button class="fab-pill${fabWinKind === 'board' ? ' on' : ''}" onclick="fabWin('board')" aria-label="Taskboard"><span class="fab-lbl">Taskboard</span><span class="fab-ico">&#128203;</span></button>
-    <button class="fab-pill${fabWinKind === 'late' ? ' on' : ''}" onclick="fabWin('late')" aria-label="Late"><span class="fab-lbl">Late</span><span class="fab-ico">&#127939;</span></button>`;
+    ${adm ? `<button class="fab-pill${fabWinKind === 'approvals' ? ' on' : ''}" onclick="fabPick('approvals')" aria-label="Approvals"><span class="fab-lbl">Approvals</span><span class="fab-ico fab-ico-red">&#9989;${waiting ? `<b class="fab-badge">${waiting}</b>` : ''}</span></button>` : ''}
+    ${fb ? `<button class="fab-pill${fabWinKind === 'board' ? ' on' : ''}" onclick="fabPick('board')" aria-label="Taskboard"><span class="fab-lbl">Taskboard</span><span class="fab-ico">&#128203;</span></button>` : ''}
+    ${fl ? `<button class="fab-pill${fabWinKind === 'late' ? ' on' : ''}" onclick="fabPick('late')" aria-label="Late"><span class="fab-lbl">Late</span><span class="fab-ico">&#127939;</span></button>` : ''}`;
 }
+
+function fabPick(kind) { closePlusMenu(); fabWin(kind); }
 
 function extraTabsHtml(asButtons) {
   const extras = profile ? extraPanelsFor(profile.name) : [];
@@ -7496,11 +7597,12 @@ async function completeLogin() {
     document.getElementById('btn-logout').classList.remove('hidden');
     document.getElementById('btn-refresh').classList.remove('hidden');
     document.getElementById('fab-plus').classList.remove('hidden');
-    if (user && user.level === 0) { document.getElementById('fab-rem').classList.remove('hidden'); const hr = document.getElementById('btn-rem'); if (hr) hr.classList.add('hidden'); fabStackRender(); if (!fabApprLoaded) { fabApprLoaded = true; setTimeout(fabApprCount, 1500); } }
+    fabStackRender();
+    if (user && user.level === 0) { if (!fabApprLoaded) { fabApprLoaded = true; setTimeout(fabApprCount, 1500); } }
     document.querySelectorAll('#plus-menu .lvl1').forEach(b => b.classList.toggle('hidden', user.level > 1));
     document.getElementById('btn-notifications').classList.remove('hidden');
     document.getElementById('btn-search').classList.remove('hidden');
-    if (!(user && user.level === 0)) document.getElementById('btn-rem').classList.remove('hidden');
+    if (!can('fab:rem')) document.getElementById('btn-rem').classList.remove('hidden');
     if (localStorage.getItem('tk_rem_open') === '1') setTimeout(() => remPanelToggle(true), 300);
     else setTimeout(() => { if (!remData) apiCallRaw('remList', {}).then(r => { if (r && r.ok && !remData) { remData = r; remCountUpdate(); } }).catch(() => {}); }, 2500);
     document.getElementById('active-user-display').classList.remove('hidden');
@@ -12643,6 +12745,83 @@ function localMs(ymd, clock) {
   return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, Number(c[2])).getTime();
 }
 
+const SLASH_FIELDS = { 'rem-title': 'rem', 'tr-text': 'rem', 'as-title': 'asg', 'ra-title': 'asg' };
+let slashSt = null;
+
+function slashOpts(kind) {
+  const o = [];
+  const add = (cat, icon, label) => { label = String(label || '').trim(); if (label && !o.some(x => x.cat === cat && x.label.toLowerCase() === label.toLowerCase())) o.push({ cat: cat, icon: icon, label: label }); };
+  if (kind === 'asg') {
+    asStaffList().forEach(n => add('person', '&#128100;', n));
+    (typeof PROJECTS !== 'undefined' ? PROJECTS : []).filter(p => p.active !== false && p.id !== ADMIN_PROJECT).forEach(p => add('project', '&#128193;', p.name));
+    ['Urgent', 'High', 'Normal', 'Low'].forEach(p => add('priority', '&#9873;', p));
+  } else {
+    remGroupsAll().forEach(g => add('group', '&#128193;', g));
+    ((remData && remData.tags) || []).forEach(t => add('tag', '&#127991;', t));
+  }
+  ['today', 'tmr', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].forEach(w => add('when', '&#128197;', w));
+  return o;
+}
+
+function slashBox() {
+  let b = document.getElementById('slash-sug');
+  if (!b) { b = document.createElement('div'); b.id = 'slash-sug'; b.className = 'slash-sug hidden'; document.body.appendChild(b); }
+  return b;
+}
+
+function slashHide() { slashSt = null; const b = document.getElementById('slash-sug'); if (b) b.classList.add('hidden'); }
+
+function slashInput(el, ev) {
+  const kind = SLASH_FIELDS[el.id];
+  if (!kind) return;
+  const v = el.value, pos = el.selectionStart === null ? v.length : el.selectionStart;
+  const m = v.slice(0, pos).match(/(?:^|\s)\/([^\/]*)$/);
+  if (!m || m[1].length > 30) return slashHide();
+  const tok = m[1].toLowerCase().replace(/^\s+/, '');
+  const opts = slashOpts(kind);
+  const hits = tok ? opts.filter(o => o.label.toLowerCase().indexOf(tok) === 0).concat(opts.filter(o => o.label.toLowerCase().indexOf(tok) > 0)) : opts.filter(o => o.cat !== 'when').concat(opts.filter(o => o.cat === 'when').slice(0, 2));
+  const typing = ev && ev.inputType && ev.inputType.indexOf('insert') === 0;
+  if (tok.length >= 2 && typing && hits.length === 1 && hits[0].label.toLowerCase() !== tok && hits[0].cat !== 'when') { slashPick(el, hits[0].label); return; }
+  if (!hits.length) return slashHide();
+  slashSt = { el: el, hits: hits.slice(0, 8), i: 0 };
+  slashDraw();
+}
+
+function slashDraw() {
+  const b = slashBox(), st = slashSt;
+  if (!st) return;
+  const r = st.el.getBoundingClientRect();
+  b.style.left = Math.max(4, r.left) + 'px';
+  b.style.top = (r.bottom + 2) + 'px';
+  b.style.minWidth = Math.min(r.width, 320) + 'px';
+  b.innerHTML = st.hits.map((o, i) => `<button type="button" class="${i === st.i ? 'on' : ''}" onmousedown="event.preventDefault(); slashPickI(${i})"><span>${o.icon}</span>${escapeHtml(o.label)}<small>${escapeHtml(o.cat)}</small></button>`).join('') + '<div class="slash-tip">&uarr;&darr; to move · Enter or Tab to pick</div>';
+  b.classList.remove('hidden');
+}
+
+function slashPickI(i) { if (slashSt && slashSt.hits[i]) slashPick(slashSt.el, slashSt.hits[i].label); }
+
+function slashPick(el, label) {
+  const v = el.value, pos = el.selectionStart === null ? v.length : el.selectionStart;
+  const before = v.slice(0, pos).replace(/\/([^\/]*)$/, '/' + label + ' ');
+  el.value = before + v.slice(pos).replace(/^\S*/, '');
+  try { el.setSelectionRange(before.length, before.length); } catch (e) {}
+  slashHide();
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  slashHide();
+  el.focus();
+}
+
+document.addEventListener('input', e => { const t = e.target; if (t && t.id && SLASH_FIELDS[t.id]) slashInput(t, e); }, true);
+document.addEventListener('keydown', e => {
+  if (!slashSt || e.target !== slashSt.el) return;
+  const b = document.getElementById('slash-sug');
+  if (!b || b.classList.contains('hidden')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); slashSt.i = (slashSt.i + (e.key === 'ArrowDown' ? 1 : -1) + slashSt.hits.length) % slashSt.hits.length; slashDraw(); }
+  else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); slashPickI(slashSt.i); }
+  else if (e.key === 'Escape') { e.stopPropagation(); slashHide(); }
+}, true);
+document.addEventListener('focusout', e => { if (slashSt && e.target === slashSt.el) setTimeout(() => { if (slashSt && document.activeElement !== slashSt.el) slashHide(); }, 150); }, true);
+
 function asStaffList() {
   return Object.keys(STAFF).filter(n => !(user && user.level === 1 && n === 'Jawad'));
 }
@@ -12650,7 +12829,8 @@ function asStaffList() {
 function parseSlashes(text) {
   const parts = String(text || '').split(/(?:^|\s)\/(?=\S)/);
   if (parts.length < 2) return null;
-  const out = { title: parts[0].trim(), people: [], project: '', projectName: '', when: null, found: false };
+  const out = { title: parts[0].trim(), people: [], project: '', projectName: '', when: null, priority: '', found: false };
+  const PRI = ['urgent', 'high', 'normal', 'low'];
   const staff = asStaffList();
   const projs = PROJECTS.filter(p => p.active !== false);
   const one = a => (a.length === 1 ? a[0] : null);
@@ -12659,6 +12839,7 @@ function parseSlashes(text) {
   const when = w => parseRemWhen('x /' + w);
   const take = (w, loose) => {
     let x;
+    if (PRI.indexOf(w) !== -1) { out.priority = w.charAt(0).toUpperCase() + w.slice(1); return true; }
     if ((x = person(w, false))) { if (out.people.indexOf(x) === -1) out.people.push(x); return true; }
     if ((x = proj(w, false))) { out.project = x.id; out.projectName = x.name; return true; }
     if ((x = when(w))) { out.when = x; return true; }
@@ -12691,7 +12872,7 @@ function asTitleTyped(v) {
   const el = document.getElementById('as-parse');
   if (!el) return;
   if (!p) { el.innerHTML = '<small class="report-meta">Tip: type / to pick things, like "Send report /tmr /Ahmed /Imports".</small>'; return; }
-  el.innerHTML = (p.when ? `<span class="rem-when">&#128197; ${escapeHtml(p.when.label)}</span>` : '') + p.people.map(n => `<span class="rem-when">&#128100; ${escapeHtml(n)}</span>`).join('') + (p.project ? `<span class="rem-when">&#128193; ${escapeHtml(p.projectName)}</span>` : '');
+  el.innerHTML = (p.when ? `<span class="rem-when">&#128197; ${escapeHtml(p.when.label)}</span>` : '') + p.people.map(n => `<span class="rem-when">&#128100; ${escapeHtml(n)}</span>`).join('') + (p.project ? `<span class="rem-when">&#128193; ${escapeHtml(p.projectName)}</span>` : '') + (p.priority ? `<span class="rem-when">&#9873; ${escapeHtml(p.priority)}</span>` : '');
 }
 
 function asApplySlash(redraw) {
@@ -12701,6 +12882,7 @@ function asApplySlash(redraw) {
   d.title = p.title;
   p.people.forEach(n => { if (d.people.indexOf(n) === -1) d.people.push(n); });
   if (p.project) d.project = p.project;
+  if (p.priority) d.priority = p.priority;
   if (p.when) {
     d.repeat = false; d.dueKind = 'date'; d.dueDate = p.when.date;
     if (p.when.time) d.dueTime = p.when.time;
