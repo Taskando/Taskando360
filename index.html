@@ -1823,6 +1823,8 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .pend-selbar .btn.arm { background: #b42318; border-color: #b42318; color: #fff; }
 .case-chip.picked { position: relative; padding-right: 22px; outline: 3px solid var(--pine, #24533a); outline-offset: 1px; background: #e7f3ec; } .case-chip.picked::after { content: "\2713"; position: absolute; top: 2px; right: 6px; font-weight: 900; color: var(--pine, #24533a); }
 .asg-proj { display: inline-block; font-size: 0.7rem; font-weight: 800; color: #6b4500; background: #fff1cc; border: 1px solid #f0d58a; border-radius: 5px; padding: 0 6px; vertical-align: 1px; }
+.hp-drop-zone { border: 2px dashed #9ccbb8; background: #f3faf6; border-radius: 12px; padding: 16px; margin: 8px 0; cursor: pointer; text-align: center; font-size: 0.9rem; } .hp-drop-zone.over { background: #dff1e7; border-color: var(--pine, #24533a); } .hp-drop-zone.busy, #hp-up-btn.busy { opacity: 0.5; pointer-events: none; }
+#form-hp { position: relative; } .hp-drop { position: absolute; inset: 0; z-index: 50; background: rgba(36,83,58,0.88); color: #fff; font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; justify-content: center; border-radius: 12px; pointer-events: none; } .hp-drop.hidden { display: none; }
 .chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
@@ -2468,12 +2470,13 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 
 <div id="form-hp" class="hidden">
-<div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()">Sync now</button></div>
+<div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small btn-primary hidden" id="hp-up-btn" onclick="document.getElementById('hp-up-file').click()" title="Pick or drop the HP Master Excel file">&#128194; Load HP Master file</button><input type="file" id="hp-up-file" accept=".xlsx,.xlsm" class="hidden" onchange="if (this.files[0]) hpUploadFile(this.files[0]); this.value = ''"><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()">Sync now</button></div>
+<div id="hp-drop" class="hp-drop hidden">&#128194; Drop the HP Master file here</div>
 <div id="hp-error" class="imp-error hidden"></div>
 <details id="hp-admin" class="imp-setup hidden"><summary>Phases, messages and ready comments</summary>
-<p class="report-meta">The HP Master file link is in <b>Admin &rarr; Data links</b>.</p>
+<p class="report-meta">Load the HP Master with the <b>&#128194; Load HP Master file</b> button above, or drop the file anywhere on this screen.</p>
 <label style="margin-top:12px;">Phases</label>
-<p class="report-meta">Days late of the most recent unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
+<p class="report-meta">Days late of the oldest unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
 <div id="hp-phases-ed"></div>
 <label style="margin-top:12px;">Ready comments for the comment list</label>
 <p class="report-meta">One per line. Sumaira picks them with the arrow keys or from the list. Her own most-used comments show at the top by themselves.</p>
@@ -2615,6 +2618,9 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 <div class="schedule-box" style="margin-top:12px;">
 <b>HP Recovery &middot; HP Master file</b> <small class="report-meta" id="lk-hp-info"></small>
+<div class="hp-drop-zone" id="hp-drop-zone" onclick="document.getElementById('hp-up-file2').click()" ondragover="event.preventDefault(); this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault(); this.classList.remove('over'); if (event.dataTransfer.files[0]) hpUploadFile(event.dataTransfer.files[0])">&#128194; <b>Drop the HP Master file here</b> or click to pick it (.xlsx or .xlsm). It is read straight away; no link needed.</div>
+<input type="file" id="hp-up-file2" accept=".xlsx,.xlsm" class="hidden" onchange="if (this.files[0]) hpUploadFile(this.files[0]); this.value = ''">
+<div class="report-meta" style="margin:6px 0 2px">Or use a link instead (optional):</div>
 <div class="imp-link-row"><input type="text" id="hp-link" placeholder="https://drive.google.com/file/d/... or Dropbox link" autocomplete="off"><button class="btn btn-small btn-primary" id="hp-link-btn" onclick="hpSaveLink()">Save and sync</button><button class="btn btn-small" onclick="linksSync('hp')">Sync now</button></div>
 <div id="hp-link-status" class="report-meta"></div>
 </div>
@@ -4461,8 +4467,10 @@ function hpSort(list) {
 function renderHp() {
   const d = hpData;
   if (!d) return;
-  document.getElementById('hp-sync-info').innerText = (d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not synced yet') + (d.nextSync ? ' · next auto sync ' + d.nextSync : '');
-  document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.canSync);
+  document.getElementById('hp-sync-info').innerText = (d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not loaded yet') + (d.nextSync && d.linkSet2 ? ' · next auto sync ' + d.nextSync : '');
+  document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.canSync || !d.linkSet2);
+  document.getElementById('hp-up-btn').classList.toggle('hidden', !d.canSync);
+  hpDropWire(!!d.canSync);
   const err = document.getElementById('hp-error');
   err.classList.toggle('hidden', !d.error);
   err.innerText = d.error ? 'Last sync problem: ' + d.error : '';
@@ -4831,6 +4839,46 @@ document.addEventListener('keydown', function (e) {
     hpCopyMsg(hpCur);
   }
 });
+
+let hpDropOn = false, hpUploading = false;
+
+function hpDropWire(on) {
+  if (!on || hpDropOn) return;
+  hpDropOn = true;
+  const f = document.getElementById('form-hp');
+  const ov = document.getElementById('hp-drop');
+  if (!f || !ov) return;
+  let n = 0;
+  f.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) { n++; ov.classList.remove('hidden'); } });
+  f.addEventListener('dragleave', () => { n = Math.max(0, n - 1); if (!n) ov.classList.add('hidden'); });
+  f.addEventListener('dragover', e => e.preventDefault());
+  f.addEventListener('drop', e => { e.preventDefault(); n = 0; ov.classList.add('hidden'); const file = e.dataTransfer && e.dataTransfer.files[0]; if (file) hpUploadFile(file); });
+}
+
+async function hpUploadFile(file) {
+  if (hpUploading) return;
+  if (!/\.(xlsx|xlsm)$/i.test(file.name)) return toast('Drop the Excel file (.xlsx or .xlsm).', true);
+  if (file.size > 40 * 1024 * 1024) return toast('That file is too big.', true);
+  hpUploading = true;
+  const btns = [document.getElementById('hp-up-btn'), document.getElementById('hp-drop-zone')];
+  btns.forEach(b => { if (b) b.classList.add('busy'); });
+  toast('Reading ' + file.name + '…');
+  try {
+    const buf = new Uint8Array(await file.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+    const r = await apiCall('hpUpload', { b64: btoa(bin), name: file.name });
+    if (!r.ok) { toast(r.error || 'Could not read the file', true); }
+    else {
+      toast('Loaded ' + (r.cases || '') + ' cases from ' + file.name + '.');
+      hpForget();
+      try { linksInfo(); } catch (e) {}
+      if (hpOnScreen()) { await hpFetch(); renderHp(); }
+    }
+  } catch (e) { toast('Network error. The file was not loaded.', true); }
+  btns.forEach(b => { if (b) b.classList.remove('busy'); });
+  hpUploading = false;
+}
 
 async function hpSyncNow() {
   const b = document.getElementById('hp-sync-btn');
