@@ -1816,6 +1816,8 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .duty-rep .imp-rep td { text-align: center; } .duty-rep .imp-rep td.left { text-align: left; }
 .duty-rep tr.duty-a td.duty-c, .duty-rep tr.duty-a td.duty-d { background: #fbe4d6; } .duty-rep tr.duty-b td.duty-c, .duty-rep tr.duty-b td.duty-d { background: #f6cbb0; }
 .duty-na { color: #1a1a1a; } .duty-aw { color: #98a2b3; font-weight: 600; }
+.asg-ico { width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -0.2em; display: inline-block; }
+.rem-tab .asg-ico { width: 26px; height: 26px; vertical-align: middle; }
 .chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
@@ -2539,7 +2541,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
 <div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
-<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">&#128204;</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
+<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')"></button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
 <div class="rem-searchbar"><input type="text" id="rem-q" class="report-search" placeholder="&#128269; Search reminders and assignments" oninput="renderReminders()"></div>
 <div class="report-bar" id="rem-filters">
 <select id="rem-gridby" class="report-search" style="width:auto" title="Make grids by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Grids: Date</option><option value="group">Grids: Group</option><option value="tag">Grids: Tag</option><option value="priority">Grids: Priority</option></select>
@@ -3275,7 +3277,8 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R61";
+const APP_VERSION = "R62";
+const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
 
@@ -3998,7 +4001,7 @@ function dashTodayBanner() {
   if (remData) {
     const md = remData.myDay || [];
     const mdItems = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1).map(x => ({ h: '&#9200; ' + escapeHtml(x.title), late: x.late }))
-      .concat((remData.assigned || []).concat(remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1).filter((a, i, A) => A.findIndex(y => y.id === a.id) === i).map(a => ({ h: '&#128204; ' + escapeHtml(a.title), late: a.late })))
+      .concat((remData.assigned || []).concat(remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1).filter((a, i, A) => A.findIndex(y => y.id === a.id) === i).map(a => ({ h: ASG_ICON + ' ' + escapeHtml(a.title), late: a.late })))
       .concat(myDayChainItems().map(p => ({ h: '&#128279; ' + escapeHtml(p.taskName + ' · ' + keyLabel(p)), late: p.late })));
     out += dashTicker('dsh-tk-day', '&#9728;&#65039;', 'My Day', mdItems, "remWho='myday'; remPanelToggle(true)", '');
   }
@@ -7360,7 +7363,7 @@ function renderReminders() {
   const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1 || a.priority === 'Urgent');
   const mdBy = (remData.byMe || []).filter(a => a.status === 'Open' && md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
   const mdChain = myDayChainItems();
-  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: '&#128204;' };
+  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: ASG_ICON };
   const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
   ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
   const eye = document.getElementById('rem-eye');
@@ -16014,7 +16017,7 @@ function showLoginNote() {
     ${sec('&#128666;', 'Tasks and consignments given to you', forMe, key)}
     ${sec('&#127381;', 'New tasks', fresh.filter(p => forMe.indexOf(p) === -1), key)}
     ${sec('&#10071;', 'Marked important', imp.filter(p => must.indexOf(p) === -1), key)}
-    ${sec('&#128204;', 'Assigned to you', asg, x => escapeHtml(x.title || '') + (x.dueMs ? ' <span class="report-meta">· due ' + escapeHtml(new Date(x.dueMs).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) + '</span>' : ''))}
+    ${sec(ASG_ICON, 'Assigned to you', asg, x => escapeHtml(x.title || '') + (x.dueMs ? ' <span class="report-meta">· due ' + escapeHtml(new Date(x.dueMs).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })) + '</span>' : ''))}
     ${sec('&#9200;', 'Reminders for today', rem, x => escapeHtml(x.title || ''))}
     <div class="report-bar" style="margin-top:12px;"><button class="btn btn-primary" id="login-note-ok">Got it</button></div></div>`;
   const close = () => { ov.classList.add('hidden'); save(); };
