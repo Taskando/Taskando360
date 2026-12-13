@@ -1781,14 +1781,14 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .asg-pts { font-size: 0.75rem; font-weight: 800; color: #8a5a00; background: #fff8e6; border-radius: 999px; padding: 1px 8px; margin-left: 4px; white-space: nowrap; }
 .asg-stages { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .asg-stages button { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; } .asg-stages button.on { background: var(--pine, #24533a); color: #fff; border-color: var(--pine, #24533a); } .asg-stages button.dn { border-color: #1f7a45; color: #1f7a45; } .asg-stages button.rs { border-color: #b42318; color: #b42318; }
 .rem-asg-more { flex-basis: 100%; margin-top: 4px; order: 4; }
-.chat { display: flex; flex-direction: column; gap: 4px; background: #efeae2; border-radius: 12px; padding: 8px; margin: 6px 0; }
-.chat-b { max-width: 82%; padding: 5px 9px 3px; border-radius: 10px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 0.88rem; align-self: flex-start; word-wrap: break-word; }
-.chat-b.me { align-self: flex-end; background: #d9fdd3; }
+.chat { display: flex; flex-direction: column; gap: 5px; background: linear-gradient(180deg, #f4f1ea, #eef2ef); border: 1px solid #e3e8e4; border-radius: 14px; padding: 10px; margin: 6px 0; }
+.chat-b { max-width: 82%; padding: 6px 11px 4px; border-radius: 4px 14px 14px 14px; background: #fff; border-left: 3px solid #c9a44c; box-shadow: 0 1px 2px rgba(16,40,28,0.08); font-size: 0.88rem; align-self: flex-start; word-wrap: break-word; }
+.chat-b.me { align-self: flex-end; background: var(--pine, #24533a); color: #fff; border-left: 0; border-radius: 14px 4px 14px 14px; } .chat-b.me small { color: rgba(255,255,255,0.7); }
 .chat-b small { display: block; text-align: right; font-size: 0.68rem; color: #667085; margin-top: 1px; }
-.chat-b .chat-who { display: block; font-size: 0.72rem; font-weight: 800; color: #1d4ed8; }
+.chat-b .chat-who { display: block; font-size: 0.72rem; font-weight: 800; color: #8a5a00; }
 .chat-sys { align-self: center; font-size: 0.72rem; background: #fff7d6; color: #6b4500; border-radius: 8px; padding: 2px 8px; }
 .chat-older { align-self: center; border: 0; background: rgba(255,255,255,0.8); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; cursor: pointer; }
-.chat-in { display: flex; gap: 6px; margin-top: 4px; } .chat-in input { flex: 1; border-radius: 999px; margin: 0; } .chat-send { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #128c7e; color: #fff; font-size: 1rem; cursor: pointer; flex: none; }
+.chat-in { display: flex; gap: 6px; margin-top: 4px; } .chat-in input { flex: 1; border-radius: 999px; margin: 0; } .chat-send { border: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--pine, #24533a); color: #f5d68a; font-size: 1rem; cursor: pointer; flex: none; }
 .hp-slips-box { border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
 .hp-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: 0.88rem; }
 .hp-slip.over { border-color: #f04438; background: #fff1f0; } .hp-slip.over .hp-slip-d { color: #b42318; font-weight: 800; }
@@ -1802,6 +1802,20 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .slash-sug { position: fixed; z-index: 3000; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.18); padding: 4px; max-width: 340px; }
 .slash-sug button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 0.9rem; }
 .slash-sug button.on, .slash-sug button:hover { background: #eef6f2; } .slash-sug button small { margin-left: auto; color: var(--muted); font-size: 0.72rem; } .slash-tip { font-size: 0.7rem; color: var(--muted); padding: 2px 8px; }
+.hp-ms.on { background: #eef6f2; border-color: #9ccbb8; font-weight: 700; } .hp-ms-list { max-height: 260px; overflow: auto; display: flex; flex-direction: column; gap: 2px; min-width: 200px; } .hp-ms-list label { display: flex; gap: 6px; align-items: center; font-size: 0.88rem; cursor: pointer; }
+.hp-wa { color: #128c7e; font-weight: 700; text-decoration: none; } .hp-wa:hover { text-decoration: underline; } .hp-allchip { font-weight: 700; }
+.rem-searchbar { margin: 6px 0; } .rem-searchbar input { width: 100%; margin: 0; }
+.asg-stagebar { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .asg-stagebar button { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; } .asg-stagebar button.on { background: var(--pine, #24533a); color: #fff; border-color: var(--pine, #24533a); } .asg-stagebar b { opacity: 0.7; }
+.asg-selrow { display: flex; align-items: flex-start; gap: 6px; } .asg-selrow > input { margin-top: 14px; } .asg-selrow > .rem-item { flex: 1; } .asg-selall { font-size: 0.78rem; display: inline-flex; gap: 4px; align-items: center; }
+.asg-note1 { font-size: 0.8rem; color: #6b4500; background: #fff8e6; border-radius: 6px; padding: 2px 6px; margin-top: 3px; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-rep-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; } .imp-rep th.sortable { cursor: pointer; user-select: none; white-space: nowrap; } .imp-rep th.sorted { color: var(--pine, #24533a); }
+.imp-rep tr.imp-sep td { background: var(--sc); text-align: left; font-size: 0.9rem; padding: 6px 10px; } .imp-ok { color: #1f7a45; font-weight: 800; }
+.imp-repmap { margin: 4px 0 8px; } .imp-repmap summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--muted); } .imp-repmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 12px; margin: 6px 0; } .imp-repmap-grid label { display: flex; flex-direction: column; font-size: 0.8rem; font-weight: 700; } .imp-repmap-grid select { margin: 2px 0 0; }
+.duty-rep .imp-rep thead th { background: #f5b800; color: #1a1a1a; font-weight: 800; border-color: #d9a400; }
+.duty-rep .imp-rep thead th.duty-d, .duty-rep .imp-rep th:nth-last-child(-n+3) { background: #c99700; }
+.duty-rep .imp-rep td { text-align: center; } .duty-rep .imp-rep td.left { text-align: left; }
+.duty-rep tr.duty-a td.duty-c, .duty-rep tr.duty-a td.duty-d { background: #fbe4d6; } .duty-rep tr.duty-b td.duty-c, .duty-rep tr.duty-b td.duty-d { background: #f6cbb0; }
+.duty-na { color: #1a1a1a; } .duty-aw { color: #98a2b3; font-weight: 600; }
 .chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
@@ -2465,9 +2479,9 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </details>
 <input type="text" id="hp-q" class="report-search imp-search" placeholder="Search anything: name, ref, case, mobile, area, salesman, partner, comments" oninput="hpSearchSoon()" autocomplete="off">
 <div class="imp-row">
-<select id="hp-person" onchange="renderHp()" title="Whose cases"></select>
-<select id="hp-branch" onchange="renderHp()" title="Branch"></select>
-<select id="hp-sales" onchange="renderHp()" title="Salesman"></select>
+<select id="hp-person" onchange="hpPersonPick()" title="Whose cases"></select>
+<button type="button" class="btn btn-small hp-ms" id="hp-br-btn" onclick="hpMsOpen('br', this)" title="Pick one or more branches">All branches &#9662;</button>
+<button type="button" class="btn btn-small hp-ms" id="hp-sa-btn" onclick="hpMsOpen('sa', this)" title="Pick one or more salesmen">All salesmen &#9662;</button>
 <select id="hp-city" onchange="renderHp()" title="City"></select>
 <select id="hp-sort" onchange="hpPrefsSave(); renderHp()" title="Sort"><option value="duev">Biggest due now</option><option value="bal">Biggest balance</option><option value="late">Most late first</option><option value="due">Next due first</option><option value="name">Name A-Z</option></select>
 <button class="btn btn-small" onclick="hpClear()">Clear</button>
@@ -2475,7 +2489,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="hp-slips"></div>
 <div id="hp-chips" class="imp-chips"></div>
 <div id="hp-chips2" class="imp-chips"></div>
-<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><span class="report-meta" id="hp-count"></span></div>
+<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-month" onclick="hpSetView('month')">By month</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><span class="report-meta" id="hp-count"></span></div>
 <div class="hp-keys report-meta"><kbd>Tab</kbd> next case · <kbd>Shift</kbd>+<kbd>Tab</kbd> back · <kbd>&uarr;</kbd><kbd>&darr;</kbd> pick a comment · <kbd>Enter</kbd> save it · <kbd>Ctrl</kbd>+<kbd>C</kbd> copy the WhatsApp message</div>
 <div id="hp-body"></div>
 </div>
@@ -2505,7 +2519,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 <div id="imp-chips" class="imp-chips"></div>
 <div class="imp-row">
-<div class="fbox"><button class="phase-btn" id="imp-v-sup" onclick="setImpView('sup')">By supplier</button><button class="phase-btn" id="imp-v-group" onclick="setImpView('group')">By consignment</button><button class="phase-btn" id="imp-v-rows" onclick="setImpView('rows')">All rows</button><button class="phase-btn" id="imp-v-diff" onclick="setImpView('diff')">Taskando vs C MSTR</button><button class="phase-btn" id="imp-v-cost" onclick="setImpView('cost')" title="Consignments that passed Costing Calculation, with Purchases and Balance">&#129534; Costing report</button><button class="phase-btn imp-v-late" id="imp-v-late" onclick="setImpView('late')">&#9888; Late</button><button class="phase-btn" id="imp-sort-late" onclick="impSortToggle()" title="Put the most late consignments first">&#8645; Most late first</button></div>
+<div class="fbox"><button class="phase-btn" id="imp-v-sup" onclick="setImpView('sup')">By supplier</button><button class="phase-btn" id="imp-v-group" onclick="setImpView('group')">By consignment</button><button class="phase-btn" id="imp-v-rows" onclick="setImpView('rows')">All rows</button><button class="phase-btn" id="imp-v-diff" onclick="setImpView('diff')">Taskando vs C MSTR</button><button class="phase-btn" id="imp-v-cost" onclick="setImpView('cost')" title="Consignments that passed Costing Calculation, with Purchases and Balance">&#129534; Purchase Balance</button><button class="phase-btn" id="imp-v-ship" onclick="setImpView('ship')" title="Every open line by stage, like the Shipment Status sheet">&#128674; Shipment status</button><button class="phase-btn" id="imp-v-duty" onclick="setImpView('duty')" title="Duty amounts and dates per consignment">&#128176; Duties calendar</button><button class="phase-btn imp-v-late" id="imp-v-late" onclick="setImpView('late')">&#9888; Late</button><button class="phase-btn" id="imp-sort-late" onclick="impSortToggle()" title="Put the most late consignments first">&#8645; Most late first</button></div>
 <button class="btn btn-small" onclick="impCollapseAll()">Collapse all</button>
 <button class="btn btn-small" onclick="clearImpFilters()">Clear</button>
 </div>
@@ -2526,14 +2540,16 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
 <div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
 <div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">&#128204;</button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
+<div class="rem-searchbar"><input type="text" id="rem-q" class="report-search" placeholder="&#128269; Search reminders and assignments" oninput="renderReminders()"></div>
 <div class="report-bar" id="rem-filters">
+<select id="rem-gridby" class="report-search" style="width:auto" title="Make grids by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Grids: Date</option><option value="group">Grids: Group</option><option value="tag">Grids: Tag</option><option value="priority">Grids: Priority</option></select>
 <button class="btn btn-small" id="rem-view-list" onclick="remView='list'; renderReminders()">List</button>
 <button class="btn btn-small" id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button>
 <select id="rem-show" class="report-search" style="width:auto" onchange="renderReminders()"><option value="todo">To do</option><option value="done">Done</option><option value="open">All</option></select>
 <select id="rem-group" class="report-search" style="width:auto" onchange="renderReminders()"></select>
 <select id="rem-tag" class="report-search" style="width:auto" onchange="renderReminders()"></select>
-<input type="text" id="rem-q" class="report-search" placeholder="Search reminders" oninput="renderReminders()">
 </div>
+<div id="rem-stagebar" class="asg-stagebar hidden"></div>
 <div id="rem-list"></div>
 <p class="report-meta" id="rem-foot" style="margin-top:16px;">Only you see your reminders. They never count for points or reports.</p>
 </div>
@@ -3259,7 +3275,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R59";
+const APP_VERSION = "R61";
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
 
@@ -4214,7 +4230,7 @@ async function hpFetch() {
     try {
       const r = await apiCall('hpData', { ver: hpData && hpData.ver ? hpData.ver : '' });
       if (!r || !r.ok) return { err: (r && r.error) || 'Could not load' };
-      if (r.same && hpData) { hpData.syncedMs = r.syncedMs; hpData.syncedAt = r.syncedAt; hpData.error = r.error; return { same: true }; }
+      if (r.same && hpData) { hpData.syncedMs = r.syncedMs; hpData.syncedAt = r.syncedAt; hpData.error = r.error; hpData.nextSync = r.nextSync || hpData.nextSync; return { same: true }; }
       if (r.same) return { err: 'Could not load' };
       hpData = r;
       hpSave();
@@ -4252,7 +4268,8 @@ function hpSetView(v) { hpView = v; try { localStorage.setItem('tk_hpView2', v);
 
 function hpClear() {
   ['hp-q'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  ['hp-branch', 'hp-sales', 'hp-city'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['hp-city'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  hpBrSel = []; hpSaSel = [];
   hpChipOff = {}; hpShowClosed = false; hpShowExempt = false; hpShowUp = false; hpDueF = {}; hpChipInit = false;
   renderHp();
 }
@@ -4265,6 +4282,97 @@ function hpFill(id, label, vals, keep) {
   if (vals.indexOf(cur) !== -1) el.value = cur;
 }
 
+let hpBrSel = [], hpSaSel = [];
+
+function hpMsOpen(kind, el) {
+  const d = hpData;
+  if (!d) return;
+  const sel = kind === 'br' ? hpBrSel : hpSaSel;
+  const f = kind === 'br' ? (c => c.branch) : (c => c.sales);
+  const cnt = {};
+  d.cases.filter(c => !c.closed).forEach(c => { const v = f(c); if (v && v !== '0') cnt[v] = (cnt[v] || 0) + 1; });
+  const vals = Object.keys(cnt).sort();
+  miniPop(el, `<b>${kind === 'br' ? 'Branches' : 'Salesmen'}</b><div class="report-bar" style="margin:4px 0"><button class="btn btn-small" onclick="hpMsSet('${kind}', 'all')">&#9745; Select all</button><button class="btn btn-small" onclick="hpMsSet('${kind}', 'none')">&#9744; Unselect all</button></div><div class="hp-ms-list">${vals.map(v => `<label><input type="checkbox"${!sel.length || sel.indexOf(v) !== -1 ? ' checked' : ''} onchange="hpMsSet('${kind}', '${hpJs(v)}', this.checked)"> ${escapeHtml(v)} <small class="report-meta">${cnt[v]}</small></label>`).join('')}</div>`);
+}
+
+function hpMsSet(kind, v, on) {
+  const d = hpData;
+  const f = kind === 'br' ? (c => c.branch) : (c => c.sales);
+  const all = Array.from(new Set(d.cases.filter(c => !c.closed).map(f).filter(x => x && x !== '0'))).sort();
+  let sel = kind === 'br' ? hpBrSel : hpSaSel;
+  if (v === 'all') sel = [];
+  else if (v === 'none') sel = ['\u0000'];
+  else {
+    if (!sel.length) sel = all.slice();
+    sel = sel.filter(x => x !== '\u0000');
+    if (on && sel.indexOf(v) === -1) sel.push(v);
+    if (!on) sel = sel.filter(x => x !== v);
+    if (sel.length === all.length) sel = [];
+    if (!sel.length && !on) sel = ['\u0000'];
+  }
+  if (kind === 'br') hpBrSel = sel; else hpSaSel = sel;
+  renderHp();
+  const btn = document.getElementById(kind === 'br' ? 'hp-br-btn' : 'hp-sa-btn');
+  if (v === 'all' || v === 'none') hpMsOpen(kind, btn);
+}
+
+function hpChipsForPerson(pe) {
+  hpChipOff = {};
+  hpPhases().forEach(p => { if (pe && p.person !== pe) hpChipOff[p.id] = true; if (!pe && Number(p.from) > 30) hpChipOff[p.id] = true; });
+  hpChipOff.ok = true;
+}
+
+function hpPersonPick() { hpChipsForPerson(valOf('hp-person')); hpChipInit = true; renderHp(); }
+
+function hpChipsAll(on) {
+  hpChipOff = {};
+  if (!on) { hpPhases().forEach(p => { hpChipOff[p.id] = true; }); hpChipOff.ok = true; }
+  renderHp();
+}
+
+function hpWaLink(m) {
+  const raw = String(m || '').trim();
+  if (!raw || raw === '0') return '';
+  let dg = raw.replace(/\D/g, '');
+  if (dg.length === 11 && dg[0] === '0') dg = '92' + dg.slice(1);
+  else if (dg.length === 10 && dg[0] === '3') dg = '92' + dg;
+  if (dg.length < 11) return `<span>${escapeHtml(raw)}</span>`;
+  return `<a class="hp-wa" href="https://wa.me/${dg}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open in WhatsApp">&#128172; ${escapeHtml(raw)}</a>`;
+}
+
+function hpOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+function hpInstCopy(cs, n) {
+  const c = hpData.cases.filter(x => x.cs === cs)[0];
+  if (!c) return;
+  const t = `${hpOrd(n)} Instalment Value received against (Ref No: ${c.ref && c.ref !== '0' && c.ref !== 'old' ? c.ref : ''} / Case No: ${c.cs}) for ${c.name || ''} | () () ()`;
+  navigator.clipboard.writeText(t).then(() => toast('Copied: ' + t)).catch(() => toast('Could not copy.', true));
+}
+
+function hpMonthGroups(all) {
+  const now = new Date();
+  const m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+  const mk = off => new Date(m0.getFullYear(), m0.getMonth() + off, 1);
+  const nm = d => d.toLocaleString('en-GB', { month: 'short' }) + (d.getFullYear() !== now.getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : '');
+  const slots = [{ id: 'mb', name: 'All before ' + nm(mk(-2)), color: '#7a271a' }, { id: 'm-2', name: nm(mk(-2)), color: '#b42318' }, { id: 'm-1', name: nm(mk(-1)), color: '#dc6803' }, { id: 'm0', name: nm(mk(0)) + ' · this month', color: '#1d4ed8' }, { id: 'm1', name: nm(mk(1)), color: '#1f7a45' }, { id: 'm2', name: nm(mk(2)), color: '#12866a' }, { id: 'ma', name: 'All ahead', color: '#98a2b3' }];
+  const m = {};
+  all.forEach(c => {
+    const due = c.overdueN ? (c.inst || []).filter(it => !it.recd && it.days >= 0).map(it => it.effDue || it.due).sort()[0] : c.curDue;
+    let id = 'none';
+    if (c.closed) id = 'closed';
+    else if (due) {
+      const dd = new Date(String(due).slice(0, 10) + 'T00:00:00');
+      const off = (dd.getFullYear() - m0.getFullYear()) * 12 + dd.getMonth() - m0.getMonth();
+      id = off < -2 ? 'mb' : off > 2 ? 'ma' : 'm' + off;
+    }
+    (m[id] = m[id] || []).push(c);
+  });
+  const out = slots.filter(s0 => m[s0.id]).map(s0 => ({ id: s0.id, mon: true, name: s0.name, color: s0.color, sub: 'by the oldest unpaid due date', list: m[s0.id] }));
+  if (m.none) out.push({ id: 'mnone', mon: true, name: 'No due date', color: '#98a2b3', list: m.none });
+  if (m.closed) out.push({ id: 'dclosed', mon: true, name: 'Fully paid', color: '#3fbf5f', list: m.closed });
+  return out;
+}
+
 let hpPersonInit = false, hpAdmOpened = false, hpPrefsApplied = false, hpPrefsT = null, hpPrefsLast = '';
 
 function hpPrefsLoad() {
@@ -4275,7 +4383,7 @@ function hpPrefsLoad() {
 
 function hpPrefsSave() {
   if (!hpPrefsApplied || !user) return;
-  const p = { view: hpView, chipOff: hpChipOff, up: hpShowUp, dueF: hpDueF, closed: hpShowClosed, exempt: hpShowExempt, branch: valOf('hp-branch'), sales: valOf('hp-sales'), city: valOf('hp-city'), person: valOf('hp-person'), sort: valOf('hp-sort') };
+  const p = { view: hpView, chipOff: hpChipOff, up: hpShowUp, dueF: hpDueF, closed: hpShowClosed, exempt: hpShowExempt, branch: hpBrSel, sales: hpSaSel, city: valOf('hp-city'), person: valOf('hp-person'), sort: valOf('hp-sort') };
   const t = JSON.stringify(p);
   if (t === hpPrefsLast) return;
   const first = !hpPrefsLast;
@@ -4289,13 +4397,13 @@ function hpPrefsSave() {
 function hpFiltered() {
   const d = hpData;
   const q = String(valOf('hp-q') || '').trim().toLowerCase();
-  const br = valOf('hp-branch'), sa = valOf('hp-sales'), ci = valOf('hp-city'), pe = valOf('hp-person');
+  const ci = valOf('hp-city'), pe = valOf('hp-person');
   if (q) return d.cases.filter(c => hpMatch(c, q));
   return d.cases.filter(c => {
     if (c.closed && !hpShowClosed) return false;
     if (c.exempt && !c.closed && !hpShowExempt) return false;
-    if (br && c.branch !== br) return false;
-    if (sa && c.sales !== sa) return false;
+    if (hpBrSel.length && hpBrSel.indexOf(c.branch) === -1) return false;
+    if (hpSaSel.length && hpSaSel.indexOf(c.sales) === -1) return false;
     if (ci && c.city !== ci) return false;
     if (pe && c.person !== pe) return false;
     if (Object.keys(hpDueF).some(k => hpDueF[k]) && !hpDueF[Math.min(c.overdueN, 4)]) return false;
@@ -4345,7 +4453,7 @@ function hpSort(list) {
 function renderHp() {
   const d = hpData;
   if (!d) return;
-  document.getElementById('hp-sync-info').innerText = d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not synced yet';
+  document.getElementById('hp-sync-info').innerText = (d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not synced yet') + (d.nextSync ? ' · next auto sync ' + d.nextSync : '');
   document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.canSync);
   const err = document.getElementById('hp-error');
   err.classList.toggle('hidden', !d.error);
@@ -4361,8 +4469,6 @@ function renderHp() {
   }
   if (d.isAdmin) { const ce = document.getElementById('hp-cm-ed'); if (ce && hpCmDraft === null) { hpCmDraft = (d.setup.comments || []).join('\n'); ce.value = hpCmDraft; } }
   const uniq = f => Array.from(new Set(d.cases.map(f).filter(v => v && v !== '0'))).sort();
-  hpFill('hp-branch', 'All branches', uniq(c => c.branch));
-  hpFill('hp-sales', 'All salesmen', uniq(c => c.sales));
   hpFill('hp-city', 'All cities', uniq(c => c.city));
   const people = Array.from(new Set(hpPhases().map(p => p.person).filter(Boolean))).sort();
   const pf = hpPrefsApplied ? null : hpPrefsLoad();
@@ -4370,7 +4476,7 @@ function renderHp() {
     hpPrefsApplied = true;
     if (pf.view && pf.view !== hpView) { hpView = pf.view; try { localStorage.setItem('tk_hpView2', hpView); } catch (e) {} }
     hpChipOff = pf.chipOff || {}; hpChipInit = true; hpShowUp = !!pf.up; hpDueF = pf.dueF || {}; hpShowClosed = !!pf.closed; hpShowExempt = !!pf.exempt;
-    hpFill('hp-branch', 'All branches', uniq(c => c.branch), pf.branch || ''); hpFill('hp-sales', 'All salesmen', uniq(c => c.sales), pf.sales || ''); hpFill('hp-city', 'All cities', uniq(c => c.city), pf.city || '');
+    hpBrSel = Array.isArray(pf.branch) ? pf.branch : pf.branch ? [pf.branch] : []; hpSaSel = Array.isArray(pf.sales) ? pf.sales : pf.sales ? [pf.sales] : []; hpFill('hp-city', 'All cities', uniq(c => c.city), pf.city || '');
     const so = document.getElementById('hp-sort'); if (so && pf.sort) so.value = pf.sort;
     hpFill('hp-person', 'Everyone', people, pf.person !== undefined ? pf.person : (people.indexOf(d.me) !== -1 ? d.me : ''));
     hpPersonInit = true;
@@ -4378,8 +4484,13 @@ function renderHp() {
   hpPrefsApplied = true;
   hpFill('hp-person', 'Everyone', people, hpPersonInit ? undefined : (people.indexOf(d.me) !== -1 ? d.me : people.indexOf('Sumaira') !== -1 ? 'Sumaira' : ''));
   hpPersonInit = true;
-  if (!hpChipInit) { hpChipOff = {}; hpPhases().forEach(p => { if (Number(p.from) > 30) hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpChipInit = true; }
-  ['days', 'phase', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
+  if (!hpChipInit) { if (valOf('hp-person')) hpChipsForPerson(valOf('hp-person')); else { hpChipOff = {}; hpPhases().forEach(p => { if (Number(p.from) > 30) hpChipOff[p.id] = true; }); hpChipOff.ok = true; } hpChipInit = true; }
+  ['days', 'phase', 'month', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
+  const msLbl = (sel, all, one) => sel.length === 0 ? all : sel[0] === '\u0000' ? 'No ' + one : sel.length === 1 ? sel[0] : sel.length + ' ' + one;
+  document.getElementById('hp-br-btn').innerHTML = escapeHtml(msLbl(hpBrSel, 'All branches', 'branches')) + ' &#9662;';
+  document.getElementById('hp-sa-btn').innerHTML = escapeHtml(msLbl(hpSaSel, 'All salesmen', 'salesmen')) + ' &#9662;';
+  document.getElementById('hp-br-btn').classList.toggle('on', hpBrSel.length > 0);
+  document.getElementById('hp-sa-btn').classList.toggle('on', hpSaSel.length > 0);
   const body = document.getElementById('hp-body');
   if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the HP Master link in Admin → Data links.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; document.getElementById('hp-chips2').innerHTML = ''; return; }
   renderHpSlips();
@@ -4393,7 +4504,8 @@ function renderHp() {
   const nEx = d.cases.filter(c => c.exempt && !c.closed).length;
   const nCl = d.cases.filter(c => c.closed).length;
   const nUp = base.filter(c => c.days !== null && c.days < -1 && c.days >= -7).length;
-  document.getElementById('hp-chips').innerHTML = chips
+  const allOn = !hpPhases().some(p => hpChipOff[p.id]) && !hpChipOff.ok;
+  document.getElementById('hp-chips').innerHTML = `<button class="imp-chip hp-allchip" onclick="hpChipsAll(${allOn ? 'false' : 'true'})" title="${allOn ? 'Unselect every phase' : 'Select every phase'}">${allOn ? '&#9744; Unselect all' : '&#9745; Select all'}</button>` + chips
     + `<button class="imp-chip${hpChipOff.ok ? '' : ' on'}" onclick="hpChipOff.ok = !hpChipOff.ok; renderHp()" title="Nothing due in the coming days">On track <b>${nOk}</b></button>`
     + (nEx ? `<button class="imp-chip${hpShowExempt ? ' on' : ''}" onclick="hpShowExempt = !hpShowExempt; renderHp()" title="Cases marked Exempt in HP Master">Exempt <b>${nEx}</b></button>` : '')
     + `<button class="imp-chip${hpShowClosed ? ' on' : ''}" onclick="hpShowClosed = !hpShowClosed; renderHp()" title="Fully paid">Fully paid <b>${nCl}</b></button>`;
@@ -4405,6 +4517,7 @@ function renderHp() {
   hpSort(all);
   let groups;
   if (hpView === 'list') groups = [{ id: 'all', flat: true, list: all }];
+  else if (hpView === 'month') groups = hpMonthGroups(all);
   else if (hpView === 'days') {
     const m = {};
     all.forEach(c => { const k = c.closed ? 'closed' : c.days === null ? 'none' : String(c.days); (m[k] = m[k] || []).push(c); });
@@ -4429,7 +4542,8 @@ function renderHp() {
       color = ph ? ph.color : '#98a2b3';
       title = g.days < -1 ? 'Due in ' + (-g.days) + ' days' : g.days === -1 ? 'Due tomorrow' : g.days === 0 ? 'Due today' : g.days + ' day' + (g.days === 1 ? '' : 's') + ' late';
       sub = (ph ? ph.name + (ph.person ? ' · ' + ph.person : '') : '');
-    } else if (g.p) { title = g.p.name; color = g.p.color; sub = [g.p.person, g.p.task].filter(Boolean).join(' · '); }
+    } else if (g.mon) { title = g.name; color = g.color; sub = g.sub || ''; }
+    else if (g.p) { title = g.p.name; color = g.p.color; sub = [g.p.person, g.p.task].filter(Boolean).join(' · '); }
     else { title = g.name; color = g.color; }
     const due = g.list.reduce((a, c) => a + (c.overdueN ? c.overdueAmt : c.curAmt || 0), 0);
     return `<div class="imp-sup hp-grp${open ? ' open' : ''}"><div class="imp-sup-head" onclick="hpPhOpen['${hpJs(g.id)}'] = ${open ? 'false' : 'true'}; renderHp()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(title)}</span><span class="report-meta">${escapeHtml(sub)}</span><span class="nav-spacer"></span><b>${g.list.length}</b><span class="report-meta">${hpMoney(due)}</span></div>${open ? `<div class="imp-sup-body">${g.list.map(hpCaseHtml).join('')}</div>` : ''}</div>`;
@@ -4516,7 +4630,7 @@ function hpCaseHtml(c) {
   const cj = hpJs(c.cs);
   const color = p ? p.color : (c.closed ? '#3fbf5f' : '#98a2b3');
   const phTxt = escapeHtml(p ? p.name : (c.closed ? 'Fully paid' : 'On track'));
-  const pill = hpView === 'phase' ? `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}" title="${phTxt}">${escapeHtml(hpDaysTxt(c))}</span>` : `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${phTxt}</span>`;
+  const pill = hpView === 'phase' || hpView === 'month' ? `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}" title="${phTxt}">${escapeHtml(hpDaysTxt(c))}</span>` : `<span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${phTxt}</span>`;
   const daysTxt = hpView === 'list' ? `<span class="hp-days${c.days > 0 ? ' late' : ''}">${escapeHtml(hpDaysTxt(c))}</span>` : '';
   const instN = c.cur && !c.closed ? `<span class="hp-instno" title="${escapeHtml('Instalment ' + c.cur + ' of ' + c.inst.length + (c.overdueN > 1 ? ' · ' + c.overdueN + ' instalments due' : ''))}">Inst ${c.cur}/${c.inst.length}</span>` : '';
   const lastN = (c.notes || []).filter(n => n.kind !== 'recv').slice(-1)[0];
@@ -4531,7 +4645,7 @@ function hpCaseHtml(c) {
     ${daysTxt}
     <span class="nav-spacer"></span>
     ${hpDueVal(c)}
-    <div class="hp-sub report-meta">${fuTxt}${trendHtml}<span>${escapeHtml([c.mobile, c.sales, c.branch].filter(x => x && x !== '0').join(' · '))}</span>${lastN ? `<span class="hp-lastc" title="${escapeHtml(lastN.by + ': ' + lastN.text)}">&#8220;${escapeHtml(String(lastN.text).slice(0, 70))}${String(lastN.text).length > 70 ? '…' : ''}&#8221;</span>` : ''}</div>
+    <div class="hp-sub report-meta">${fuTxt}${trendHtml}${hpWaLink(c.mobile)}<span>${escapeHtml([c.sales, c.branch].filter(x => x && x !== '0').join(' · '))}</span>${lastN ? `<span class="hp-lastc" title="${escapeHtml(lastN.by + ': ' + lastN.text)}">&#8220;${escapeHtml(String(lastN.text).slice(0, 70))}${String(lastN.text).length > 70 ? '…' : ''}&#8221;</span>` : ''}</div>
   </div>`;
   if (!open) return `<div class="imp-line hp-line" id="hpl-${escapeHtml(c.cs)}" style="--hpc:${escapeHtml(color)}">${head}</div>`;
   const d = hpData;
@@ -4544,7 +4658,7 @@ function hpCaseHtml(c) {
   const showOld = !!hpOlder[c.cs];
   const rows = !hpStmt[c.cs] ? '' : c.inst.map(it => {
     const late = it.recd ? (it.late > 0 ? it.late + ' days late' : it.late < 0 ? (-it.late) + ' days early' : 'on time') : (it.days !== undefined && it.days >= 0 ? '<b class="band-late">' + it.days + ' days late</b>' : it.effDue ? 'due ' + hpDay(it.effDue) : '');
-    return `<tr class="${it.recd ? 'dim-row' : ''}"><td>${it.n}</td><td>${hpMoney(it.amt)}</td><td>${hpDay(it.due)}${it.ext ? `<br><small class="report-meta" title="${escapeHtml(it.exts.map(e => '+' + e.days + ' days · ' + e.reason + ' · ' + e.by + ', ' + e.at).join('\n'))}">+${it.ext} days → ${hpDay(it.effDue)}</small>` : ''}</td><td>${it.recd ? hpDay(it.recd) + (it.tk ? `<br><small class="report-meta">by ${escapeHtml(it.recdBy || '')}</small>` : '') : ''}</td><td>${late}</td>
+    return `<tr class="${it.recd ? 'dim-row' : ''}"><td class="nowrap">${it.n} <button class="imp-x" title="Copy: instalment received message" onclick="event.stopPropagation(); hpInstCopy('${cj}', ${it.n})">&#128203;</button></td><td>${hpMoney(it.amt)}</td><td>${hpDay(it.due)}${it.ext ? `<br><small class="report-meta" title="${escapeHtml(it.exts.map(e => '+' + e.days + ' days · ' + e.reason + ' · ' + e.by + ', ' + e.at).join('\n'))}">+${it.ext} days → ${hpDay(it.effDue)}</small>` : ''}</td><td>${it.recd ? hpDay(it.recd) + (it.tk ? `<br><small class="report-meta">by ${escapeHtml(it.recdBy || '')}</small>` : '') : ''}</td><td>${late}</td>
       <td class="nowrap">${d.canRecv ? (it.recd ? (it.tk ? `<button class="btn btn-small" onclick="hpAct('${cj}', 'unrecv', ${it.n})">Undo</button>` : '') : `<label class="hp-recv"><input type="checkbox" onchange="if (this.checked) hpAct('${cj}', 'recv', ${it.n}, { date: this.parentNode.querySelector('input[type=date]').value })"> Received <input type="date" value="${escapeHtml(d.today)}" onclick="event.stopPropagation()"></label>`) : ''}
       ${!it.recd ? `<button class="btn btn-small" onclick="hpExtendOpen('${cj}', ${it.n})">+ Days</button>` : ''}</td></tr>`;
   }).join('');
@@ -4803,7 +4917,7 @@ function hpSlipList() {
   return out.sort((a, b) => (b.over - a.over) || (b.days - a.days));
 }
 
-function hpCanIds() { const d = hpData; return !!(d && (d.isAdmin || (((d.setup || {}).slip || {}).ids || []).indexOf(d.me) !== -1)); }
+function hpCanIds() { const d = hpData; return !!(d && (d.isAdmin || d.canIds || (((d.setup || {}).slip || {}).ids || []).indexOf(d.me) !== -1)); }
 
 function renderHpSlips() {
   const box = document.getElementById('hp-slips');
@@ -4870,6 +4984,7 @@ async function loadImports() {
     const keepTmp = impData ? impData.notes.filter(n => n.pending || n.failed) : [];
     impData = r;
     impData.notes = impData.notes.concat(keepTmp);
+    if (impView === 'ship' || impView === 'duty') impRepLoad(); else impRepData = null;
     try { localStorage.setItem('tk_imp_cache', JSON.stringify(Object.assign({}, r, { notes: r.notes.filter(n => !n.pending && !n.failed) }))); } catch (e) {}
     renderImports();
   } catch (e) { if (!impData) document.getElementById('imp-body').innerHTML = '<div class="report-meta">Network error</div>'; }
@@ -5263,7 +5378,7 @@ function renderImports() {
     document.getElementById('imp-link-status').innerText = d.linkSet ? 'A link is saved. Paste a new one only if the file moved.' : 'No link saved yet.';
     if (!d.linkSet) adm.open = true;
   }
-  ['sup', 'group', 'rows', 'diff', 'late', 'cost'].forEach(v => document.getElementById('imp-v-' + v).classList.toggle('active', impView === v));
+  ['sup', 'group', 'rows', 'diff', 'late', 'cost', 'ship', 'duty'].forEach(v => document.getElementById('imp-v-' + v).classList.toggle('active', impView === v));
   const body = document.getElementById('imp-body');
   if (!d.rows.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the C MSTR link in Admin → Data links.' : 'No data yet. Jawad needs to add the file link.'}</div>`; document.getElementById('imp-chips').innerHTML = ''; return; }
   const C0 = impCols();
@@ -5290,6 +5405,8 @@ function renderImports() {
   else if (impView === 'rows') body.innerHTML = impRowsHtml(B);
   else if (impView === 'diff') body.innerHTML = impDiffHtml(B);
   else if (impView === 'cost') body.innerHTML = impCostHtml(B);
+  else if (impView === 'ship') body.innerHTML = impShipHtml(B);
+  else if (impView === 'duty') body.innerHTML = impDutyHtml(B);
   else if (impView === 'group') body.innerHTML = B.shown.map(g => impLineHtml(g, B)).join('') || '<div class="report-meta">Nothing matches.</div>';
   else {
     const bySup = {}, sorder = [];
@@ -6012,33 +6129,247 @@ function impCostTask() {
   return list.filter(t => /costing/i.test(t))[0] || list.filter(t => /cost/i.test(t))[0] || '';
 }
 
+const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+let impTblLast = {}, impTblSort = {}, impCostF = '', impRepData = null, impRepLoading = false, impShipOff = {};
+
+async function exportXlsx(title, head, rows) {
+  toast('Making the Excel file…');
+  try {
+    await loadScriptOnce(XLSX_URL);
+    const ws = window.XLSX.utils.aoa_to_sheet([head].concat(rows));
+    ws['!cols'] = head.map((h, j) => ({ wch: Math.min(40, Math.max(String(h).length, ...rows.map(r => String(r[j] === undefined ? '' : r[j]).length)) + 2) }));
+    const wb = window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(wb, ws, String(title).slice(0, 30).replace(/[\\/?*\[\]:]/g, ' '));
+    window.XLSX.writeFile(wb, title + ' ' + todayYmd() + '.xlsx');
+  } catch (e) { toast('Could not make the Excel file.', true); }
+}
+
+function impTblHtml(view, title, cols, rows, extraBar, foot) {
+  const S = impTblSort[view];
+  if (S) {
+    const c = cols.filter(x => x.k === S.k)[0];
+    if (c) rows = rows.slice().sort((a, b) => {
+      const x = c.sv ? c.sv(a) : a[c.k], y = c.sv ? c.sv(b) : b[c.k];
+      const nx = typeof x === 'number' ? x : parseFloat(x), ny = typeof y === 'number' ? y : parseFloat(y);
+      const r = (c.num && !isNaN(nx) && !isNaN(ny)) ? nx - ny : String(x === undefined ? '' : x).localeCompare(String(y === undefined ? '' : y), undefined, { numeric: true });
+      return S.dir * r;
+    });
+  }
+  impTblLast[view] = { title: title, cols: cols, rows: rows };
+  const th = cols.map(c => `<th class="sortable${S && S.k === c.k ? ' sorted' : ''}" onclick="impTblSortBy('${view}', '${c.k}')" title="Sort">${escapeHtml(c.label)}${S && S.k === c.k ? (S.dir > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`).join('');
+  const body = rows.map(r => r._sep ? `<tr class="imp-sep" style="--sc:${r._color || '#e9eef3'}"><td colspan="${cols.length}"><b>${escapeHtml(r._sep)}</b> <small>${r._n || ''}</small></td></tr>` : `<tr${r._cls ? ` class="${r._cls}"` : ''}>${cols.map(c => `<td class="${c.left ? 'left' : ''}${c.cls ? ' ' + c.cls : ''}">${c.html ? c.html(r) : escapeHtml(r[c.k] === undefined || r[c.k] === null ? '' : String(r[c.k]))}</td>`).join('')}</tr>`).join('');
+  return `<div class="imp-rep-bar">${extraBar || ''}<span class="nav-spacer"></span><button class="btn btn-small" onclick="impTblExport('${view}')">&#11015; Excel</button><button class="btn btn-small" onclick="impTblPicture('${view}')">&#128247; Copy picture</button></div><div class="report-wrap" style="max-height:none;" id="imp-tbl-${view}"><table class="report-table imp-rep">${'<thead><tr>' + th + '</tr></thead>'}<tbody>${body || `<tr><td colspan="${cols.length}" class="report-meta">Nothing matches.</td></tr>`}</tbody>${foot || ''}</table></div>`;
+}
+
+function impTblSortBy(view, k) {
+  const S = impTblSort[view];
+  impTblSort[view] = S && S.k === k ? (S.dir > 0 ? { k: k, dir: -1 } : null) : { k: k, dir: 1 };
+  renderImports();
+}
+
+function impTblExport(view) {
+  const L = impTblLast[view];
+  if (!L) return;
+  exportXlsx(L.title, L.cols.map(c => c.label), L.rows.filter(r => !r._sep).map(r => L.cols.map(c => { const v = c.xv ? c.xv(r) : r[c.k]; return v === undefined || v === null ? '' : v; })));
+}
+
+function impTblPicture(view) {
+  const L = impTblLast[view], el = document.getElementById('imp-tbl-' + view);
+  if (!L || !el) return;
+  copyPicture(() => nodesToBlob([el.querySelector('table')], L.title + ' · ' + formatDateDMY(todayYmd())));
+}
+
+function impCostTask() {
+  const list = (impData.tasks || []);
+  return list.filter(t => /costing/i.test(t))[0] || list.filter(t => /cost/i.test(t))[0] || '';
+}
+
 function impCostHtml(B) {
   const task = impCostTask();
   if (!task) return '<div class="report-meta">No Costing Calculation task found in the Import project.</div>';
   const H = (impData.headers || []).map(x => String(x).trim().toLowerCase());
   const at = (re, fb) => { const i = H.findIndex(x => re.test(x)); return i === -1 ? fb : i; };
   const C = B.C, oc = impOmerCol();
-  const cFac = at(/^factory/, -1), cSupM = at(/^supplier model/, -1), cMake = at(/^(make|brand)$/, C.supplier);
+  const cFac = at(/^factory/, -1), cMake = at(/^(make|brand)$/, C.supplier);
   const groups = B.shown.filter(g => g.prog.done.some(x => x.task === task));
-  const v = (r, j) => j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : '';
-  const rows = [];
+  const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
+  const all = [];
   groups.forEach(g => {
     const cd = g.prog.done.filter(x => x.task === task).slice(-1)[0];
-    g.list.forEach(r => rows.push({ g: g, r: r, costed: cd ? cd.done : '' }));
+    g.list.forEach(r => {
+      const p = impPurchOf(r, B), qty = oc >= 0 ? Number(r[oc]) || 0 : 0;
+      const st = !p ? 'pend' : p < qty ? 'part' : 'recd';
+      all.push({ g: g, r: r, k: impPurchKey(r, B), cons: g.title || g.name, costed: cd ? shortWhenImp(cd.done) : '', product: v(r, C.product), make: v(r, cMake), model: v(r, C.model), fac: v(r, cFac), qty: qty, p: p, bal: qty - (p || 0), st: st });
+    });
   });
-  if (!rows.length) return `<div class="report-meta">No consignment has passed <b>${escapeHtml(task)}</b> yet (with these filters).</div>`;
+  if (!all.length) return `<div class="report-meta">No consignment has passed <b>${escapeHtml(task)}</b> yet (with these filters).</div>`;
+  const n = k => all.filter(x => x.st === k).length;
+  const rows = all.filter(x => !impCostF || x.st === impCostF);
+  const qh = oc >= 0 ? impData.headers[oc] : 'Qty';
   const seen = {};
   let tq = 0, tp = 0;
-  const body = rows.map(x => {
-    const r = x.r, p = impPurchOf(r, B), qty = oc >= 0 ? Number(r[oc]) || 0 : 0;
-    const k = impPurchKey(r, B);
-    tq += qty;
-    if (!seen[k]) { seen[k] = true; tp += p || 0; }
-    const bal = qty - (p || 0);
-    return `<tr><td class="left"><b>${escapeHtml(x.g.title || x.g.name)}</b><br><small class="report-meta">costed ${escapeHtml(shortWhenImp(x.costed))}</small></td><td class="left">${escapeHtml(v(r, C.product))}</td><td class="left">${escapeHtml(v(r, cMake))}</td><td class="left">${escapeHtml(v(r, C.model))}</td><td class="left">${escapeHtml(v(r, cFac) === '0' ? '' : v(r, cFac))}</td><td class="left">${escapeHtml(v(r, cSupM) === '0' ? '' : v(r, cSupM))}</td><td class="left">${escapeHtml(v(r, C.each))}</td><td class="left">${impTkPill(x.g)}</td><td>${qty || ''}</td><td class="imp-purch-c">${impData.canPurchase ? `<input type="number" min="0" class="imp-purch" value="${p === null ? '' : p}" placeholder="0" data-k="${escapeHtml(k)}" onchange="impPurchSave(this)" onkeydown="if (event.key === 'Enter') this.blur()">` : (p === null ? '' : p)}</td><td class="imp-bal${bal < 0 ? ' neg' : bal === 0 && qty ? ' zero' : ''}"><b>${qty || p !== null ? bal : ''}</b></td></tr>`;
-  }).join('');
-  const qh = oc >= 0 ? escapeHtml(impData.headers[oc]) : 'Qty';
-  return `<div class="report-meta" style="margin-bottom:6px">${groups.length} consignments passed <b>${escapeHtml(task)}</b> · Balance = ${qh} (costing) − Purchases</div><div class="report-wrap"><table class="report-table"><thead><tr><th>Consignment</th><th>Product</th><th>Make</th><th>Model</th><th>Factory model</th><th>Supplier model</th><th>Consign</th><th>Taskando status</th><th>${qh}</th><th class="imp-purch-h">Purchases</th><th class="imp-purch-h">Balance</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td class="left"><b>Total</b></td><td colspan="7"></td><td><b>${tq}</b></td><td><b>${tp}</b></td><td><b>${tq - tp}</b></td></tr></tfoot></table></div>`;
+  rows.forEach(x => { tq += x.qty; if (!seen[x.k]) { seen[x.k] = true; tp += x.p || 0; } });
+  const chip = (k, t) => `<button class="imp-chip${impCostF === k ? ' on' : ''}" onclick="impCostF = impCostF === '${k}' ? '' : '${k}'; renderImports()">${t} <b>${n(k)}</b></button>`;
+  const cols = [
+    { k: 'cons', label: 'Consignment', left: true, html: x => `<b>${escapeHtml(x.cons)}</b><br><small class="report-meta">costed ${escapeHtml(x.costed)}</small>` },
+    { k: 'product', label: 'Product', left: true }, { k: 'make', label: 'Make', left: true }, { k: 'model', label: 'Model', left: true }, { k: 'fac', label: 'Factory model', left: true },
+    { k: 'qty', label: qh, num: true, html: x => x.qty || '' },
+    { k: 'p', label: 'Purchases', num: true, sv: x => x.p || 0, cls: 'imp-purch-c', html: x => impData.canPurchase ? `<input type="number" min="0" class="imp-purch" value="${x.p === null ? '' : x.p}" placeholder="0" data-k="${escapeHtml(x.k)}" onchange="impPurchSave(this)" onkeydown="if (event.key === 'Enter') this.blur()">` : (x.p === null ? '' : x.p), xv: x => x.p || 0 },
+    { k: 'bal', label: 'Balance', num: true, html: x => `<b class="imp-bal${x.bal < 0 ? ' neg' : x.bal === 0 && x.qty ? ' zero' : ''}">${x.qty || x.p !== null ? x.bal : ''}</b>` }
+  ];
+  return `<div class="report-meta" style="margin-bottom:6px">${groups.length} consignments passed <b>${escapeHtml(task)}</b> · Balance = ${escapeHtml(qh)} (costing) − Purchases</div>` +
+    impTblHtml('cost', 'Purchase Balance', cols, rows, chip('pend', 'Fully pending') + chip('part', 'Partial pending') + chip('recd', 'Fully received'),
+      `<tfoot><tr><td class="left"><b>Total</b></td><td colspan="4"></td><td><b>${tq}</b></td><td><b>${tp}</b></td><td><b>${tq - tp}</b></td></tr></tfoot>`);
+}
+
+async function impRepLoad(save) {
+  if (impRepLoading) return;
+  impRepLoading = true;
+  try {
+    const r = await apiCall('impReport', save ? { save: save } : {});
+    if (r.ok) { impRepData = r; if (save) toast('Saved.'); }
+    else { if (!impRepData) impRepData = { failed: r.error || 'Could not load' }; toast(r.error || 'Could not load', true); }
+  } catch (e) { if (!impRepData) impRepData = { failed: 'Network error' }; toast('Network error', true); }
+  impRepLoading = false;
+  if (impView === 'ship' || impView === 'duty') renderImports();
+}
+
+function impRepVal(g, ref) {
+  if (!ref) return '';
+  if (ref.indexOf('task:') === 0) { const t = ref.slice(5), DN = (impRepData && impRepData.done) || {}; return g.prog.done.some(x => x.task === t) || g.keys.some(k => (DN[k] || []).indexOf(t) !== -1) ? 'OK' : ''; }
+  if (ref.indexOf('field:') === 0) {
+    const fid = ref.slice(6), V = (impRepData && impRepData.values) || {};
+    for (const k of g.keys) { const D = V[k]; if (D && D[fid]) return D[fid]; }
+  }
+  return '';
+}
+
+function impRepDate(v) {
+  const s0 = String(v || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}/.test(s0)) return s0;
+  const d = new Date(s0.slice(0, 10) + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/ /g, '');
+}
+
+function impRepMapBar(rep, labels) {
+  const R = impRepData;
+  if (!R || !R.canEdit) return '';
+  const M = (R.map && R.map[rep]) || {};
+  const opts = (cur, kind) => `<option value="">Not set</option>` + (kind !== 'field' ? `<optgroup label="Task done = OK">${(R.tasks || []).map(t => `<option value="task:${escapeHtml(t)}"${cur === 'task:' + t ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</optgroup>` : '') + `<optgroup label="Task field">${(R.fields || []).map(f => `<option value="field:${escapeHtml(f.id)}"${cur === 'field:' + f.id ? ' selected' : ''}>${escapeHtml(f.task + ' › ' + f.label)}</option>`).join('')}</optgroup>`;
+  return `<details class="imp-repmap"><summary>&#9881;&#65039; Where each column comes from</summary><div class="imp-repmap-grid">${labels.map(([k, lbl, kind]) => `<label>${escapeHtml(lbl)}<select data-rep="${rep}" data-k="${k}">${opts(M[k] || '', kind)}</select></label>`).join('')}</div><button class="btn btn-small btn-primary" onclick="impRepMapSave()">Save</button></details>`;
+}
+
+function impRepMapSave() {
+  const m = JSON.parse(JSON.stringify((impRepData && impRepData.map) || {}));
+  document.querySelectorAll('.imp-repmap select').forEach(el => { const r = el.getAttribute('data-rep'); m[r] = m[r] || {}; m[r][el.getAttribute('data-k')] = el.value; });
+  impRepLoad(m);
+}
+
+const IMP_SHIP_ORDER = ['informal order', 'formal order', 'production', 'short load', 'loaded', 'foreign banking', 'on road', 'clearance', 'recently recd'];
+
+function impShipHtml(B) {
+  if (!impRepData) { impRepLoad(); return '<div class="report-meta">Loading…</div>'; }
+  if (impRepData.failed) return `<div class="report-meta">${escapeHtml(impRepData.failed)} <button class="btn btn-small" onclick="impRepData = null; renderImports()">Try again</button></div>`;
+  const C = B.C, oc = impOmerCol();
+  const H = (impData.headers || []).map(x => String(x).trim().toLowerCase());
+  const yc = H.findIndex(x => /^\s*yasir/.test(x));
+  const M = impRepData.map.ship || {};
+  const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
+  const rank = st => { const i = IMP_SHIP_ORDER.indexOf(st.toLowerCase()); return i === -1 ? 50 + impStatusRank(st) : i; };
+  const lines = [];
+  B.shown.forEach(g => g.list.forEach(r => {
+    const st = impTitle(r[C.status]).trim();
+    if (!st || /already\s*rec|cancel/i.test(st)) return;
+    const fr = oc >= 0 ? Number(r[oc]) || 0 : 0, bb = yc >= 0 ? Number(r[yc]) || 0 : 0;
+    lines.push({ st: st, rk: rank(st), cons: v(r, C.group) || g.title || g.name, sup: v(r, C.supplier), product: v(r, C.product), model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
+      adv: impRepVal(g, M.adv), fin: impRepVal(g, M.final), etd: impRepDate(impRepVal(g, M.etd)), eta: impRepDate(impRepVal(g, M.eta)), etaRaw: impRepVal(g, M.eta), etdRaw: impRepVal(g, M.etd), cont: v(r, C.each) || v(r, C.main), bm: v(r, C.bm) });
+  }));
+  const sts = Array.from(new Set(lines.map(x => x.st))).sort((a, b) => rank(a) - rank(b));
+  const chips = sts.map(st => `<button class="imp-chip ${impStatusClass(st)}${impShipOff[st] ? '' : ' on'}" onclick="impShipOff['${hpJs(st)}'] = !impShipOff['${hpJs(st)}']; renderImports()">${escapeHtml(st)} <b>${lines.filter(x => x.st === st).length}</b></button>`).join('');
+  let rows = lines.filter(x => !impShipOff[x.st]);
+  rows.sort((a, b) => a.rk - b.rk);
+  const sorted = !!impTblSort.ship;
+  if (!sorted) {
+    const out = [];
+    let cur = null, sno = 0;
+    rows.forEach(x => { if (x.st !== cur) { cur = x.st; out.push({ _sep: x.st, _n: rows.filter(y => y.st === x.st).length + ' lines', _color: impStatusColor(x.st) }); } x.sno = ++sno; out.push(x); });
+    rows = out;
+  } else { let sno = 0; rows.forEach(x => { x.sno = ++sno; }); }
+  const ok = t => t ? `<span class="imp-ok">${escapeHtml(t)}</span>` : '';
+  const cols = [
+    { k: 'sno', label: 'Sno', num: true }, { k: 'cons', label: 'Consignment No', left: true, html: x => `<b>${escapeHtml(x.cons)}</b>` }, { k: 'sup', label: 'Supplier', left: true },
+    { k: 'product', label: 'Product', left: true }, { k: 'model', label: 'Model No', left: true }, { k: 'fr', label: 'FR', num: true }, { k: 'bb', label: 'BB', num: true }, { k: 'total', label: 'Total', num: true, html: x => `<b>${x.total}</b>` },
+    { k: 'adv', label: 'Adv', html: x => ok(x.adv) }, { k: 'fin', label: 'Final', html: x => ok(x.fin) }, { k: 'etd', label: 'ETD', sv: x => x.etdRaw }, { k: 'eta', label: 'ETA', sv: x => x.etaRaw },
+    { k: 'cont', label: 'Container', left: true }, { k: 'bm', label: 'Manager' }, { k: 'st', label: 'Status', sv: x => x.rk, html: x => `<span class="imp-pill ${impStatusClass(x.st)}">${escapeHtml(x.st)}</span>`, xv: x => x.st }
+  ];
+  const tot = rows.filter(x => !x._sep);
+  return impRepMapBar('ship', [['adv', 'Adv (OK when this task is done)', 'any'], ['final', 'Final (OK when this task is done)', 'any'], ['etd', 'ETD', 'field'], ['eta', 'ETA', 'field']]) +
+    impTblHtml('ship', 'Shipment Status', cols, rows, chips, `<tfoot><tr><td></td><td class="left"><b>Total</b></td><td colspan="3"></td><td><b>${tot.reduce((a, x) => a + x.fr, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.bb, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.total, 0)}</b></td><td colspan="7"></td></tr></tfoot>`);
+}
+
+function impStatusColor(st) {
+  const s0 = String(st).toLowerCase();
+  return /formal/.test(s0) ? '#fde2e4' : /production/.test(s0) ? '#fff1c2' : /short/.test(s0) ? '#ffe0c2' : /loaded|banking|road/.test(s0) ? '#dbeafe' : /clearance/.test(s0) ? '#e9d5ff' : /recently/.test(s0) ? '#d1fae5' : '#e9eef3';
+}
+
+function impDutyM(n) {
+  if (!n) return '';
+  let t = String(Math.round(n / 10000) / 100);
+  if (t.indexOf('0.') === 0) t = t.slice(1);
+  return t + 'M';
+}
+
+function impDutyHtml(B) {
+  if (!impRepData) { impRepLoad(); return '<div class="report-meta">Loading…</div>'; }
+  if (impRepData.failed) return `<div class="report-meta">${escapeHtml(impRepData.failed)} <button class="btn btn-small" onclick="impRepData = null; renderImports()">Try again</button></div>`;
+  const M = impRepData.map.duty || {};
+  const C = B.C, oc = impOmerCol();
+  const H = (impData.headers || []).map(x => String(x).trim().toLowerCase());
+  const yc = H.findIndex(x => /^\s*yasir/.test(x));
+  const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const pd = x => { const m = String(x || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const dm = d => d ? d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'short' }) : '';
+  const rows = [];
+  B.shown.forEach(g => {
+    if (g.st.length && g.st.every(st => /already\s*rec|cancel/i.test(st))) return;
+    const amt = impRepVal(g, M.amt), n = Number(String(amt).replace(/[^0-9.\-]/g, ''));
+    const bl = impRepVal(g, M.bl), payto = impRepVal(g, M.payto), to = impRepVal(g, M.to);
+    const d1 = pd(impRepVal(g, M.d1)), d2 = pd(impRepVal(g, M.d2)), eta = pd(impRepVal(g, M.eta));
+    if (!amt && !bl && !d1 && !d2) return;
+    const arrived = eta ? eta <= today : true;
+    const next = [d1, d2].filter(d => d && d >= today).sort((a, b) => a - b)[0] || d1 || d2 || null;
+    g.list.forEach(r => {
+      const st = impTitle(r[C.status]).trim();
+      if (/already\s*rec|cancel/i.test(st)) return;
+      const fr = oc >= 0 ? Number(r[oc]) || 0 : 0, bb = yc >= 0 ? Number(r[yc]) || 0 : 0;
+      rows.push({
+        head: (bl ? bl + ' | ' : '') + (g.title || g.name), duty: (amt ? (isNaN(n) || !n ? amt : impDutyM(n)) : '') + (payto ? ' | ' + payto : ''), dutyN: isNaN(n) ? 0 : n,
+        cont: v(r, C.each) || v(r, C.main), to: to, model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
+        d1: d1 ? dm(d1) : (arrived ? 'Awaited' : 'Not Arrived'), d1s: d1 ? d1.getTime() : 9e15, d1ok: !!d1,
+        d2: d2 ? dm(d2) : (d1 ? 'Awaited' : ''), d2s: d2 ? d2.getTime() : 9e15, d2ok: !!d2,
+        eta: eta ? dm(eta) : '', etas: eta ? eta.getTime() : 9e15, etaDays: eta ? Math.round((today - eta) / 86400000) : null,
+        next: next ? next.getTime() : 9e15, gk: g.name
+      });
+    });
+  });
+  if (!impTblSort.duty) rows.sort((a, b) => a.next - b.next || a.etas - b.etas || a.head.localeCompare(b.head) || a.cont.localeCompare(b.cont));
+  let lastC = null, band = 0;
+  rows.forEach(x => { const k = x.gk + '|' + x.cont; if (k !== lastC) { band++; lastC = k; } x._cls = band % 2 ? 'duty-a' : 'duty-b'; });
+  const dt = (x, k) => x[k + 'ok'] ? `<b>${escapeHtml(x[k])}</b>` : x[k] ? `<b class="${x[k] === 'Not Arrived' ? 'duty-na' : 'duty-aw'}">${escapeHtml(x[k])}</b>` : '';
+  const cols = [
+    { k: 'head', label: 'BL No | Consign', left: true },
+    { k: 'duty', label: 'Duty | Payer', sv: x => x.dutyN },
+    { k: 'cont', label: 'Container', cls: 'duty-c' }, { k: 'to', label: 'Towards', cls: 'duty-c' }, { k: 'model', label: 'Model No', cls: 'duty-c' },
+    { k: 'fr', label: 'FR', num: true, cls: 'duty-c' }, { k: 'bb', label: 'BB', num: true, cls: 'duty-c' }, { k: 'total', label: 'Total', num: true, cls: 'duty-c' },
+    { k: 'd1', label: '1st', sv: x => x.d1s, html: x => dt(x, 'd1'), cls: 'duty-d' },
+    { k: 'd2', label: '2nd', sv: x => x.d2s, html: x => dt(x, 'd2'), cls: 'duty-d' },
+    { k: 'eta', label: 'ETA', sv: x => x.etas, html: x => x.eta ? `<b>${escapeHtml(x.eta)}</b>${x.etaDays > 0 ? ` <small class="band-late">(${x.etaDays}d)</small>` : ''}` : '', xv: x => x.eta + (x.etaDays > 0 ? ' (' + x.etaDays + 'd)' : ''), cls: 'duty-d' }
+  ];
+  const nCons = new Set(rows.map(x => x.gk)).size;
+  return impRepMapBar('duty', [['bl', 'BL No', 'field'], ['amt', 'Duty amount', 'field'], ['payto', 'Payer (who pays)', 'field'], ['to', 'Towards (LHR, RWP…)', 'field'], ['d1', '1st duty date', 'field'], ['d2', '2nd duty date', 'field'], ['eta', 'ETA', 'field']]) +
+    (rows.length ? '' : '<div class="report-meta">No duty data found yet. Jawad can pick the fields with ⚙️ above.</div>') +
+    `<div class="duty-rep">` + impTblHtml('duty', 'Duties Calendar', cols, rows, `<span class="report-meta">${nCons} consignments · ${rows.length} lines · next duty date first</span>`) + `</div>`;
 }
 
 function impDiffHtml(B) {
@@ -6479,6 +6810,7 @@ function renderRemEditor() {
     <input type="text" id="rem-title" value="${escapeHtml(d.title)}" placeholder="What to remember, e.g. Order Homa /12th Nov 16" oninput="remTitleTyped(this.value)" onkeydown="if(event.key==='Enter')saveRem()">
     <div id="rem-parse" class="rem-parse"></div>
     <textarea placeholder="Notes (optional)" oninput="remSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>
+    ${d.id ? '' : `<label class="field-req-pick" title="Also put it in today's My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked)"> &#9728;&#65039; Add to My Day</label>`}
     ${d.id ? '' : `<textarea class="steps-in" placeholder="Steps (optional, one per line)" oninput="remSet('steps', this.value)">${escapeHtml(d.steps || '')}</textarea>`}
     <div class="report-bar">
       <label class="inline-label">Date <input type="date" value="${escapeHtml(d.date)}" onchange="remSet('date', this.value, true)"></label>
@@ -6520,6 +6852,7 @@ async function saveRem() {
     const r = await apiCall('remSave', { steps: d.id ? undefined : String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), id: d.id, title: d.title.trim(), notes: d.notes, group: d.group, tags: d.tags, priority: d.priority, dueMs: dueMs, allDay: !!(d.date && d.allDay), repeat: d.date && d.repeatOn ? d.repeat : null, remindMins: d.date ? d.remind : '' });
     if (!r.ok) { btn.disabled = false; return toast(r.error || 'Could not save', true); }
     toast(d.id ? 'Saved.' : 'Reminder added.');
+    if (!d.id && d.myDay && r.item && remData) myDayToggle('r:' + r.item.id);
     remDraft = null;
     renderRemEditor();
     if (remData && r.item) {
@@ -6585,9 +6918,15 @@ function remBucket(x) {
 
 let remWho = (() => { try { return localStorage.getItem('tk_remWho') || 'mine'; } catch (e) { return 'mine'; } })();
 
+function myDaySunsPaint() {
+  const md = (remData && remData.myDay) || [];
+  document.querySelectorAll('[data-md]').forEach(b => { const on = md.indexOf(b.getAttribute('data-md')) !== -1; b.classList.toggle('on', on); b.innerHTML = on ? '&#9728;&#65039;' : '&#9788;'; });
+  if (currentTask) { try { renderPendingStrip(); } catch (e) {} }
+}
+
 function myDaySun(id) {
   const on = remData && (remData.myDay || []).indexOf(id) !== -1;
-  return `<button class="rem-ic sun${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day (today only)'}" onclick="event.stopPropagation(); myDayToggle('${escapeHtml(id)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</button>`;
+  return `<button data-md="${escapeHtml(id)}" class="rem-ic sun${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day (today only)'}" onclick="event.stopPropagation(); myDayToggle('${escapeHtml(id)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</button>`;
 }
 
 async function myDayToggle(id) {
@@ -6596,14 +6935,14 @@ async function myDayToggle(id) {
   const on = cur.indexOf(id) === -1;
   remData.myDay = on ? cur.concat([id]) : cur.filter(x => x !== id);
   renderReminders();
-  if (document.getElementById('form-myassigned') && !document.getElementById('form-myassigned').classList.contains('hidden')) loadMyAssigned();
+  myDaySunsPaint();
   try {
     const r = await apiCall('myDay', { id: id, on: on });
-    if (!r.ok) { toast(r.error || 'Could not save', true); return; }
+    if (!r.ok) { remData.myDay = cur; renderReminders(); myDaySunsPaint(); toast(r.error || 'Could not save', true); return; }
+    const same = JSON.stringify(r.myDay) === JSON.stringify(remData.myDay);
     remData.myDay = r.myDay;
-    toast(on ? 'Added to My Day.' : 'Taken out of My Day.');
-    renderReminders();
-  } catch (e) { toast('Network error', true); }
+    if (!same) { renderReminders(); myDaySunsPaint(); }
+  } catch (e) { remData.myDay = cur; renderReminders(); myDaySunsPaint(); toast('Network error. Not saved.', true); }
 }
 
 const ASG_STAGE_TXT = { todo: 'To do', progress: 'In progress', postpone: 'Postponed', reassign: 'Re-assigned', test: 'Test' };
@@ -6626,19 +6965,35 @@ function asgPtsPill(a) {
 }
 
 const ASG_ORDER = [['todo', 'To do'], ['progress', 'In progress'], ['postpone', 'Postponed'], ['reassign', 'Re-assigned'], ['test', 'Test'], ['done', 'Done · waiting to close'], ['closed', 'Closed']];
-let asgSecOpen = {};
+let asgSecOpen = {}, asgStageF = '', asgSel = {}, remGridBy = (() => { try { return localStorage.getItem('tk_rem_gridby') || 'date'; } catch (e) { return 'date'; } })();
+
+async function asgCloseSelected() {
+  const ids = Object.keys(asgSel).filter(k => asgSel[k] && ((remData && remData.byMe) || []).some(a => a.id === k && (a.waitClose || a.stage === 'test')));
+  if (!ids.length) return;
+  toast('Closing ' + ids.length + '…');
+  let ok = 0, bad = 0;
+  for (const id of ids) {
+    try { const r = await apiCall('assignStage', { id: id, stage: 'close' }); if (r.ok) ok++; else bad++; } catch (e) { bad++; }
+  }
+  asgSel = {};
+  toast('Closed ' + ok + (bad ? ' · ' + bad + ' could not close' : '') + '.', !!bad);
+  loadReminders();
+}
 
 function asgStageKey(a) { return a.status === 'Done' ? (a.waitClose ? 'done' : 'closed') : (a.stage || 'todo'); }
 
 function asgGroupedHtml(title, list, byMe) {
+  if (asgStageF) list = list.filter(a => asgStageKey(a) === asgStageF);
   if (!list.length) return '';
   const nOpen = list.filter(a => a.status === 'Open').length;
   const secs = ASG_ORDER.map(([k, name]) => {
     const L = list.filter(a => asgStageKey(a) === k);
     if (!L.length) return '';
-    const key = (byMe ? 'b' : 'm') + k;
+    const key = (byMe === 'watch' ? 'w' : byMe ? 'b' : 'm') + k;
     const open = asgSecOpen[key] !== undefined ? asgSecOpen[key] : k !== 'closed';
-    return `<div class="asg-sec"><div class="asg-sec-h" onclick="asgSecOpen['${key}'] = ${open ? 'false' : 'true'}; renderReminders()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="asg-stage st-${k === 'closed' ? 'done' : k}">${escapeHtml(name)}</span><b>${L.length}</b></div>${open ? L.map(a => asgRemHtml(a, byMe)).join('') : ''}</div>`;
+    const bulk = byMe === true && (k === 'done' || k === 'test');
+    const nSel = bulk ? L.filter(a => asgSel[a.id]).length : 0;
+    return `<div class="asg-sec"><div class="asg-sec-h" onclick="asgSecOpen['${key}'] = ${open ? 'false' : 'true'}; renderReminders()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="asg-stage st-${k === 'closed' ? 'done' : k}">${escapeHtml(name)}</span><b>${L.length}</b>${bulk && open ? `<span class="nav-spacer"></span><label class="asg-selall" onclick="event.stopPropagation()"><input type="checkbox"${nSel === L.length ? ' checked' : ''} onchange="${JSON.stringify(L.map(a => a.id)).replace(/"/g, "'")}.forEach(i => asgSel[i] = this.checked); renderReminders()"> all</label>${nSel ? `<button class="btn btn-small btn-primary" onclick="event.stopPropagation(); asgCloseSelected()">&#10004; Close ${nSel}</button>` : ''}` : ''}</div>${open ? L.map(a => (bulk ? `<div class="asg-selrow"><input type="checkbox" title="Select to close" ${asgSel[a.id] ? 'checked' : ''} onchange="asgSel['${escapeHtml(a.id)}'] = this.checked; renderReminders()">` : '') + asgRemHtml(a, byMe === true, byMe === 'watch') + (bulk ? '</div>' : '')).join('') : ''}</div>`;
   }).join('');
   return `<div class="rem-section"><div class="rem-sec-head">${escapeHtml(title)} <span class="sidebar-count">${nOpen}</span></div>${secs}</div>`;
 }
@@ -6668,13 +7023,13 @@ function asgStageBar(a, byMe) {
   return `<div class="asg-stages">${['todo', 'progress', 'postpone', 'test'].map(k => `<button class="${cur === k ? 'on' : ''}" onclick="asgStage('${id}', '${k}')">${ASG_STAGE_TXT[k]}</button>`).join('')}<button class="dn" onclick="asgDoneQuick('${id}')">&#10003; Done</button></div>`;
 }
 
-function asgRemHtml(a, byMe) {
+function asgRemHtml(a, byMe, ro) {
   const hid = asgHiddenMap[a.id] > Date.now();
   const nC = (a.comments || []).length;
   const id = escapeHtml(a.id);
   const open = !!asgOpenMap[a.id];
-  const who = byMe ? 'to ' + (a.people || []).join(', ') : 'from ' + (a.by || 'Jawad');
-  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${escapeHtml(a.title)} <span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span> ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div></div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">${escapeHtml(a.notes)}</div>` : ''}${asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
+  const who = 'Executor ' + (a.by || 'Jawad') + ' · Performer ' + (a.people || []).join(', ') + (a.principal ? ' · Principal ' + a.principal : '');
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
 }
 
 async function asgStage(id, stage, reason) {
@@ -6739,7 +7094,7 @@ function remFullPage() {
 let remAsgDraft = null;
 
 function remAsgNew() {
-  remAsgDraft = remAsgDraft || { title: '', people: [], date: todayYmd(), time: '6:00 PM', priority: 'Normal', notes: '', on: '', late: '' };
+  remAsgDraft = remAsgDraft || { title: '', people: [], date: todayYmd(), time: '6:00 PM', priority: 'Normal', notes: '', on: '', late: '', steps: '', principal: '', myDay: false };
   const box = document.getElementById('rem-asg-form');
   if (!box) return;
   if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
@@ -6757,6 +7112,8 @@ function renderRemAsgForm() {
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
     <div class="report-bar" style="margin:4px 0"><label class="inline-label">Due <input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><input type="text" value="${escapeHtml(d.time)}" style="width:90px" title="Time, e.g. 6:00 PM" onchange="remAsgDraft.time = this.value"><select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
     <textarea rows="2" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>
+    <textarea rows="2" class="steps-in" placeholder="Steps (optional, one per line)" oninput="remAsgDraft.steps = this.value">${escapeHtml(d.steps || '')}</textarea>
+    <div class="report-bar" style="margin:4px 0"><label class="inline-label" title="The principal sees this task and its chat, and gets its notifications">Principal <select onchange="remAsgDraft.principal = this.value"><option value="">None</option>${people.map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label><label class="field-req-pick" title="Also put it in your My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked"> &#9728;&#65039; My Day</label></div>
     ${user && user.level <= 1 ? `<div class="report-bar" style="margin:4px 0"><span class="report-meta">&#11088; Points (optional)</span><input type="number" placeholder="On time" style="width:90px" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"><input type="number" placeholder="Late" style="width:80px" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></div>` : ''}
     <div class="report-bar" style="margin:4px 0"><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>`;
 }
@@ -6786,7 +7143,8 @@ async function remAsgSave() {
   const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
   const payload = { id: '', title: d.title.trim(), notes: d.notes, people: d.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: d.priority || 'Normal',
     project: d.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null,
-    points: (on || late) && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: on, ad: 0, ah: 0, ap: 0, lp: late } : null };
+    points: (on || late) && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: on, ad: 0, ah: 0, ap: 0, lp: late } : null,
+    steps: String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), principal: d.principal || '', myDay: !!d.myDay };
   const b = document.getElementById('ra-save'); if (b) b.disabled = true;
   try {
     const r = await apiCall('assignSave', payload);
@@ -6817,10 +7175,8 @@ function chipSun(p) {
 }
 
 async function chipSunToggle(pid) {
-  if (!remData) { try { const r = await apiCall('remList'); if (r && r.ok) remData = r; } catch (e) {} }
-  if (!remData) return toast('Network error', true);
-  await myDayToggle('t:' + pid);
-  renderPendingStrip();
+  if (!remData) { remData = { items: [], assigned: [], myDay: [], stub: true }; loadReminders(); }
+  myDayToggle('t:' + pid);
 }
 
 function remWhoSet(w) {
@@ -6982,7 +7338,8 @@ function renderReminders() {
   const box = document.getElementById('rem-list');
   asgHiddenMap = remData.asgHidden || asgHiddenMap || {};
   const assAll = (remData.assigned || []).filter(a => !valOf('rem-group') && !valOf('rem-tag') && valOf('rem-show') !== 'done' && (!remDayPick || (a.dueMs && (a.occurrence || ymdLocal(new Date(a.dueMs))) === remDayPick)));
-  const ass = remShowHidden ? assAll : assAll.filter(a => !(asgHiddenMap[a.id] > Date.now()));
+  const rq0 = String(valOf('rem-q') || '').toLowerCase();
+  const ass = (remShowHidden ? assAll : assAll.filter(a => !(asgHiddenMap[a.id] > Date.now()))).filter(a => !rq0 || (a.title + ' ' + (a.by || '') + ' ' + (a.notes || '')).toLowerCase().indexOf(rq0) !== -1);
   const nHid = remFilteredAll().filter(remIsHidden).length + assAll.filter(a => asgHiddenMap[a.id] > Date.now()).length;
   const order = ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'No date', 'Done'];
   const groups = {};
@@ -6999,9 +7356,9 @@ function renderReminders() {
   const fb = document.getElementById('rem-full'); if (fb) fb.classList.toggle('hidden', !remDrawerOpen);
   const cal = remView === 'cal' && remWho === 'mine' ? `<div class="rem-cal">${remCalendarHtml(list)}</div>` : '';
   const md = remData.myDay || [];
-  const mdRem = (remData.items || []).filter(x => x.status === 'Open' && md.indexOf('r:' + x.id) !== -1);
-  const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1);
-  const mdBy = (remData.byMe || []).filter(a => md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
+  const mdRem = (remData.items || []).filter(x => x.status === 'Open' && (md.indexOf('r:' + x.id) !== -1 || x.priority === 'Urgent'));
+  const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1 || a.priority === 'Urgent');
+  const mdBy = (remData.byMe || []).filter(a => a.status === 'Open' && md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
   const mdChain = myDayChainItems();
   const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: '&#128204;' };
   const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
@@ -7017,8 +7374,28 @@ function renderReminders() {
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
     return;
   }
+  const sb = document.getElementById('rem-stagebar');
+  if (sb) sb.classList.toggle('hidden', remWho !== 'assigned');
   if (remWho === 'assigned') {
-    box.innerHTML = hidBar + assHtml + byMeHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
+    const allA = ass.concat(myDone, byMe, remData.watch || []);
+    const cnt = k => allA.filter(a => asgStageKey(a) === k).length;
+    if (sb) sb.innerHTML = `<button class="${!asgStageF ? 'on' : ''}" onclick="asgStageF = ''; renderReminders()">All <b>${allA.length}</b></button>` + ASG_ORDER.map(([k, n]) => cnt(k) ? `<button class="${asgStageF === k ? 'on' : ''} st-${k === 'closed' ? 'done' : k}" onclick="asgStageF = asgStageF === '${k}' ? '' : '${k}'; renderReminders()">${escapeHtml(n.replace(' · waiting to close', ''))} <b>${cnt(k)}</b></button>` : '').join('');
+    const watchHtml = asgGroupedHtml('I am principal (watching)', (remData.watch || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1), 'watch');
+    box.innerHTML = hidBar + assHtml + byMeHtml + watchHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
+    document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
+    document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
+    return;
+  }
+  const gsel = document.getElementById('rem-gridby'); if (gsel && gsel.value !== remGridBy) gsel.value = remGridBy;
+  if (remGridBy !== 'date' && remView !== 'cal') {
+    const gk = {}, gorder = [];
+    list.forEach(x => {
+      const ks = remGridBy === 'group' ? [x.group || 'No group'] : remGridBy === 'tag' ? ((x.tags || []).length ? x.tags : ['No tag']) : [x.priority || 'Normal'];
+      ks.forEach(k => { if (!gk[k]) { gk[k] = []; gorder.push(k); } gk[k].push(x); });
+    });
+    const po = ['Urgent', 'High', 'Normal', 'Low'];
+    gorder.sort((a, b) => remGridBy === 'priority' ? po.indexOf(a) - po.indexOf(b) : (/^No /.test(a) ? 1 : /^No /.test(b) ? -1 : a.localeCompare(b)));
+    box.innerHTML = hidBar + (gorder.map(k => `<div class="rem-section"><div class="rem-sec-head">${remGridBy === 'priority' ? priorityBadge(k) || escapeHtml(k) : escapeHtml(k)} <span class="sidebar-count">${gk[k].length}</span></div>${gk[k].map(remItemHtml).join('')}</div>`).join('') || '<div class="empty-tile" style="padding:30px 20px;">Nothing here.</div>');
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
     return;
@@ -8734,7 +9111,15 @@ async function loadPending() {
   if (!user) return;
   try {
     const result = await apiCall('pendingList', { taskNames: visibleTaskNames() });
-    if (result.ok) {
+    if (result.ok) applyPendingResult(result);
+  } catch (e) {
+
+  }
+}
+
+function applyPendingResult(result) {
+  {
+    {
       pendingItems = result.items || [];
       if (wantPendingId && currentTask) {
         const wp = pendingItems.filter(x => x.pendingId === wantPendingId)[0];
@@ -8750,8 +9135,6 @@ async function loadPending() {
       if (profile && !document.getElementById('scr-entry').classList.contains('hidden')) { renderProjectNav(); if (currentProject) renderPhaseBar(); }
       renderTaskSidebar();
     }
-  } catch (e) {
-
   }
 }
 
@@ -8947,7 +9330,7 @@ function renderPendingStrip() {
 
   list.innerHTML = items.map((p, i) => `
     <span class="case-chip${caseTagClass(p)}${p.important ? ' imp' : ''}${p.mandatory ? ' must' : ''}${p.hold ? ' hold' : ''}" onclick="fillKeysFromPendingId('${escapeHtml(p.pendingId || '')}', ${i})" data-tip="${escapeHtml(pendingTip(p))}">
-      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}${infoLine(p)}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
+      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${(p.info || []).length ? '<span class="chip-ic" title="' + escapeHtml((p.info || []).map(x => x[0] + ': ' + x[1]).join(' · ')) + ' (click the tile to see it)">&#8505;</span>' : ''}${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
     </span>`).join('');
 }
 
@@ -10873,13 +11256,16 @@ async function saveDynamicEntry(type) {
       clearDynamicForm(task);
       toast("Draft saved.");
     } else {
-      const result = await apiWithExitReason('finalAdd', payload);
+      const result = await apiWithExitReason('finalAdd', Object.assign({ withPending: visibleTaskNames() }, payload));
       if (result.cancelled) return;
       if (!result.ok) return toast(result.error || "Could not save entry", true);
+      const doneKey = [currentTask, String(values.refNo || '').trim().toLowerCase(), String(values.caseNo || '').trim().toLowerCase()];
+      pendingItems = pendingItems.filter(x => !(x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]));
       clearDynamicForm(task);
       showCaseInfo(null);
       toast(savedMessage(result));
-      loadPending();
+      if (result.pendingList && result.pendingList.ok) applyPendingResult(result.pendingList);
+      else { if (currentTask) renderPendingStrip(); loadPending(); }
       if (recentOpen) loadRecent();
     }
     setPartialEditing(null);
@@ -12659,7 +13045,8 @@ function renderAssignForm() {
     <label>Notes (optional)</label>
     <textarea id="as-notes" placeholder="Details, links, what done looks like" oninput="asSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>
     ${d.id ? '' : `<textarea class="steps-in" placeholder="Steps (optional, one per line)" oninput="asSet('steps', this.value)">${escapeHtml(d.steps || '')}</textarea>`}
-    <label>Assign to</label>
+    <div class="report-bar"><label class="inline-label" title="The principal sees this task and its chat, and gets its notifications. You are the executor; the person doing it is the performer.">Principal <select onchange="asSet('principal', this.value)"><option value="">None</option>${Object.keys(STAFF).map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>${d.id ? '' : `<label class="field-req-pick"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="asSet('myDay', this.checked)"> &#9728;&#65039; Add to my My Day</label>`}</div>
+    <label>Assign to (performer)</label>
     <div class="owner-grid">${staff.map(n => `<label class="owner-pick${d.people.indexOf(n) !== -1 ? ' on' : ''}"><input type="checkbox"${d.people.indexOf(n) !== -1 ? ' checked' : ''} onchange="asTogglePerson('${escapeHtml(n).replace(/'/g, "\\'")}')"> ${escapeHtml(n)}</label>`).join('')}</div>
     ${d.people.length > 1 ? `<div class="report-bar"><select class="report-search" onchange="asSet('mode', this.value)">
       <option value="each"${d.mode === 'each' ? ' selected' : ''}>Each person does their own copy</option>
@@ -12912,7 +13299,8 @@ async function saveAssign() {
     priority: d.priority || 'Normal',
     project: d.project || DEFAULT_PROJECT,
     allow: !d.repeat && d.dueKind === 'allow' ? { d: asNum(d.allowD), h: asNum(d.allowH) } : null,
-    remind: d.remind === '' ? null : d.remind === 'at' ? { mode: 'at', ms: localMs(d.remindDate, d.remindTime) } : { mode: 'before', mins: Number(d.remind) }
+    remind: d.remind === '' ? null : d.remind === 'at' ? { mode: 'at', ms: localMs(d.remindDate, d.remindTime) } : { mode: 'before', mins: Number(d.remind) },
+    principal: d.principal || '', myDay: !d.id && !!d.myDay
   };
   if (payload.allow) {
     if (!payload.allow.d && !payload.allow.h) return toast("Type the allowed days or hours.", true);
@@ -13089,6 +13477,7 @@ function editAssign(id) {
   if (!a) return toast("That assignment was stopped.", true);
   const d = newAssignDraft();
   d.id = a.id; d.title = a.title; d.notes = a.notes; d.people = a.people.slice(); d.mode = a.mode || 'each';
+  d.principal = a.principal || '';
   if (a.schedule && a.schedule.on) { d.repeat = true; d.schedule = Object.assign(d.schedule, a.schedule); }
   else if (a.dueMs) {
     const t0 = new Date(a.dueMs);
