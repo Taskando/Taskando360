@@ -1955,10 +1955,24 @@ button.rdm-c.on { outline: 2px solid var(--accent-color); outline-offset: 1px; }
 .imp-rep tbody tr:not([class]):hover td { background-color: #eef6f0; }
 .imp-rep tfoot td { background: #eef3ef; font-weight: 700; }
 .shot-wrap .srt { display: none; }
+.shot-wrap th, .shot-wrap td { box-shadow: none !important; }
 .shot-wrap .imp-rep { overflow: visible; }
 .shot-head { font-size: 1rem; margin-bottom: 10px; color: #24533a; }
 .hp-keys { margin: 6px 0 10px; }
 .imp-sup-head { min-height: 44px; }
+
+table.imp-rep-ship thead th, table.imp-rep-cost thead th { background: #24533a !important; color: #fff !important; border-color: #1b4430 !important; box-shadow: none; }
+table.imp-rep-ship thead th .srt, table.imp-rep-cost thead th .srt { opacity: 0.7; }
+.imp-rep tbody tr.tint td, .imp-rep tbody tr.tint:nth-child(even) td { background-color: var(--rt); }
+.imp-rep tbody tr.imp-sep td, .imp-rep tbody tr.imp-sep:nth-child(even) td { background: var(--sc); }
+table.imp-rep-duty tbody tr:nth-child(even) td { background-color: #fff; }
+table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a td.duty-d { background-color: #fbe4d6; } table.imp-rep-duty tbody tr.duty-b td.duty-c, table.imp-rep-duty tbody tr.duty-b td.duty-d { background-color: #f6cbb0; }
+.imp-rep tr.tint:hover td { filter: brightness(0.97); }
+.imp-rep tr.imp-sep td { border-left: 4px solid rgba(0,0,0,0.18); font-weight: 700; }
+
+.save-q { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9000; background: #24533a; color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.save-q-dot { width: 8px; height: 8px; border-radius: 50%; background: #f5d68a; animation: saveq 0.9s ease-in-out infinite alternate; }
+@keyframes saveq { from { opacity: 0.3; } to { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -3331,7 +3345,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R64";
+const APP_VERSION = "R66";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -4417,8 +4431,8 @@ function hpKeyGroups(all, field, none, color) {
 }
 
 function hpUnselectAll() {
-  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]);
-  if (anyOn) { hpChipOff = {}; hpPhases().forEach(p => { hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpShowExempt = false; hpShowClosed = false; hpShowUp = false; hpDueF = {}; }
+  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]) || hpBrSel.length > 0 || hpSaSel.length > 0;
+  if (anyOn) { hpChipOff = {}; hpPhases().forEach(p => { hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpShowExempt = false; hpShowClosed = false; hpShowUp = false; hpDueF = {}; hpBrSel = []; hpSaSel = []; }
   else { hpChipOff = {}; }
   hpChipInit = true;
   renderHp();
@@ -4582,7 +4596,7 @@ function renderHp() {
   const nCl = d.cases.filter(c => c.closed).length;
   const nUp = base.filter(c => c.days !== null && c.days < -1 && c.days >= -7).length;
   const allOn = !hpPhases().some(p => hpChipOff[p.id]) && !hpChipOff.ok;
-  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]);
+  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]) || hpBrSel.length > 0 || hpSaSel.length > 0;
   const ub = document.getElementById('hp-unsel');
   if (ub) { ub.innerHTML = anyOn ? '&#10005; Unselect all' : '&#9745; Select all'; ub.title = anyOn ? 'Turn off every selected filter button' : 'Turn on every phase'; ub.classList.toggle('on', anyOn); }
   void allOn;
@@ -6280,7 +6294,7 @@ function impTblHtml(view, title, cols, rows, extraBar, foot, tcls) {
   }
   impTblLast[view] = { title: title, cols: cols, rows: rows };
   const th = cols.map(c => `<th class="sortable${S && S.k === c.k ? ' sorted' : ''}${c.cls ? ' ' + c.cls : ''}" onclick="impTblSortBy('${view}', '${c.k}')" title="Click to sort">${escapeHtml(c.label)}<span class="srt">${S && S.k === c.k ? (S.dir > 0 ? '&#9650;' : '&#9660;') : '&#8693;'}</span></th>`).join('');
-  const body = rows.map(r => r._sep ? `<tr class="imp-sep" style="--sc:${r._color || '#e9eef3'}"><td colspan="${cols.length}"><b>${escapeHtml(r._sep)}</b> <small>${r._n || ''}</small></td></tr>` : `<tr${r._cls ? ` class="${r._cls}"` : ''}>${cols.map(c => `<td class="${c.left ? 'left' : ''}${c.cls ? ' ' + c.cls : ''}">${c.html ? c.html(r) : escapeHtml(r[c.k] === undefined || r[c.k] === null ? '' : String(r[c.k]))}</td>`).join('')}</tr>`).join('');
+  const body = rows.map(r => r._sep ? `<tr class="imp-sep" style="--sc:${r._color || '#e9eef3'}"><td colspan="${cols.length}"><b>${escapeHtml(r._sep)}</b> <small>${r._n || ''}</small></td></tr>` : `<tr${r._cls || r._tint ? ` class="${r._cls || 'tint'}"` : ''}${r._tint ? ` style="--rt:${r._tint}"` : ''}>${cols.map(c => `<td class="${c.left ? 'left' : ''}${c.cls ? ' ' + c.cls : ''}">${c.html ? c.html(r) : escapeHtml(r[c.k] === undefined || r[c.k] === null ? '' : String(r[c.k]))}</td>`).join('')}</tr>`).join('');
   return `<div class="imp-rep-bar">${extraBar || ''}<span class="nav-spacer"></span><button class="btn btn-small" onclick="impTblExport('${view}')">&#11015; Excel</button><button class="btn btn-small" onclick="impTblPicture('${view}')">&#128247; Copy picture</button></div><div class="report-wrap" style="max-height:none;" id="imp-tbl-${view}"><table class="report-table imp-rep imp-rep-${view}${tcls ? ' ' + tcls : ''}">${'<thead><tr>' + th + '</tr></thead>'}<tbody>${body || `<tr><td colspan="${cols.length}" class="report-meta">Nothing matches.</td></tr>`}</tbody>${foot || ''}</table></div>`;
 }
 
@@ -6330,7 +6344,8 @@ async function exportXlsxStyled(title, cols, rows, T) {
           const band = T.band && T.band[r._cls];
           if (band && (T.bandCols || []).indexOf(c.k) !== -1) st.fill = { patternType: 'solid', fgColor: { rgb: band } };
           if ((T.boldCols || []).indexOf(c.k) !== -1) st.font.bold = true;
-          if (!T.band && i % 2) st.fill = st.fill || { patternType: 'solid', fgColor: { rgb: 'F7F9F8' } };
+          if (r._tint && !st.fill) st.fill = { patternType: 'solid', fgColor: { rgb: r._tint.replace('#', '').toUpperCase() } };
+          if (!T.band && !r._tint && i % 2) st.fill = st.fill || { patternType: 'solid', fgColor: { rgb: 'F7F9F8' } };
         }
         ws[a].s = st;
       });
@@ -6377,6 +6392,7 @@ function impCostHtml(B) {
   if (!all.length) return `<div class="report-meta">No consignment has passed <b>${escapeHtml(task)}</b> yet (with these filters).</div>`;
   const n = k => all.filter(x => x.st === k).length;
   const rows = all.filter(x => !impCostF || x.st === impCostF);
+  rows.forEach(x => { x._tint = x.st === 'pend' ? '#fdecec' : x.st === 'part' ? '#fff4d6' : '#e6f6ec'; });
   const qh = oc >= 0 ? impData.headers[oc] : 'Qty';
   const seen = {};
   let tq = 0, tp = 0;
@@ -6430,7 +6446,7 @@ function impRepMapBar(rep, labels) {
   const M = (R.map && R.map[rep]) || {};
   const opts = (cur, kind) => `<option value="">Not set</option>` + (kind !== 'field' ? `<optgroup label="Task done = OK">${(R.tasks || []).map(t => `<option value="task:${escapeHtml(t)}"${cur === 'task:' + t ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</optgroup>` : '') + `<optgroup label="Task field">${(R.fields || []).map(f => `<option value="field:${escapeHtml(f.id)}"${cur === 'field:' + f.id ? ' selected' : ''}>${escapeHtml(f.task + ' › ' + f.label)}</option>`).join('')}</optgroup>`;
   return `<details class="imp-repmap"><summary>&#9881;&#65039; Where each column comes from</summary><div class="imp-repmap-grid">${labels.map(([k, lbl, kind]) => {
-    if (kind === 'field2') { const pr = String(M[k] || '').split('||'); return `<label>${escapeHtml(lbl)} · first from<select data-rep="${rep}" data-k="${k}" data-i="0">${opts(pr[0] || '', 'field')}</select><small>else from</small><select data-rep="${rep}" data-k="${k}" data-i="1">${opts(pr[1] || '', 'field')}</select></label>`; }
+    if (kind === 'field2') { const pr = String(M[k] || '').split('||'); return `<label>${escapeHtml(lbl)} · first from<select data-rep="${rep}" data-k="${k}" data-i="0">${opts(pr[0] || '', 'field')}</select><small>else from</small><select data-rep="${rep}" data-k="${k}" data-i="1">${opts(pr[1] || '', 'field')}</select><small>else from</small><select data-rep="${rep}" data-k="${k}" data-i="2">${opts(pr[2] || '', 'field')}</select></label>`; }
     return `<label>${escapeHtml(lbl)}<select data-rep="${rep}" data-k="${k}">${opts(M[k] || '', kind)}</select></label>`;
   }).join('')}</div><button class="btn btn-small btn-primary" onclick="impRepMapSave()">Save</button></details>`;
 }
@@ -6475,9 +6491,9 @@ function impShipHtml(B) {
   if (!sorted) {
     const out = [];
     let cur = null, sno = 0;
-    rows.forEach(x => { if (x.st !== cur) { cur = x.st; out.push({ _sep: x.st, _n: rows.filter(y => y.st === x.st).length + ' lines', _color: impStatusColor(x.st) }); } x.sno = ++sno; out.push(x); });
+    rows.forEach(x => { if (x.st !== cur) { cur = x.st; out.push({ _sep: x.st, _n: rows.filter(y => y.st === x.st).length + ' lines', _color: impStatusColor(x.st) }); } x.sno = ++sno; x._tint = impTint(impStatusColor(x.st), 0.45); out.push(x); });
     rows = out;
-  } else { let sno = 0; rows.forEach(x => { x.sno = ++sno; }); }
+  } else { let sno = 0; rows.forEach(x => { x.sno = ++sno; x._tint = impTint(impStatusColor(x.st), 0.45); }); }
   const ok = t => t ? `<span class="imp-ok">${escapeHtml(t)}</span>` : '';
   const cols = [
     { k: 'sno', label: 'Sno', num: true }, { k: 'cons', label: 'Consignment No', left: true, html: x => `<b>${escapeHtml(x.cons)}</b>` }, { k: 'sup', label: 'Supplier', left: true },
@@ -6488,6 +6504,13 @@ function impShipHtml(B) {
   const tot = rows.filter(x => !x._sep);
   return impRepMapBar('ship', [['adv', 'Adv (OK when this task is done)', 'any'], ['final', 'Final (OK when this task is done)', 'any'], ['etd', 'ETD', 'field2'], ['eta', 'ETA', 'field2']]) +
     impTblHtml('ship', 'Shipment Status', cols, rows, chips, `<tfoot><tr><td></td><td class="left"><b>Total</b></td><td colspan="3"></td><td><b>${tot.reduce((a, x) => a + x.fr, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.bb, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.total, 0)}</b></td><td colspan="7"></td></tr></tfoot>`);
+}
+
+function impTint(hex, k) {
+  const m = String(hex || '').match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return '';
+  const f = i => Math.round(parseInt(m[i], 16) * k + 255 * (1 - k)).toString(16).padStart(2, '0');
+  return '#' + f(1) + f(2) + f(3);
 }
 
 function impStatusColor(st) {
@@ -6502,6 +6525,24 @@ function impDutyM(n) {
   return t + 'M';
 }
 
+function impAnyDate(x) {
+  const t = String(x === undefined || x === null ? '' : x).trim();
+  if (!t) return null;
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+  if (m) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return new Date(y, +m[2] - 1, +m[1]); }
+  const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  m = t.match(/^(\d{1,2})[\s\-\/]*([a-z]{3})[a-z]*[\s\-\/,]*(\d{2,4})?/i);
+  if (m && MON[m[2].toLowerCase()] !== undefined) { const y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : new Date().getFullYear(); return new Date(y, MON[m[2].toLowerCase()], +m[1]); }
+  m = t.match(/^([a-z]{3})[a-z]*[\s\-]+(\d{1,2})[\s,]+(\d{4})/i);
+  if (m && MON[m[1].toLowerCase()] !== undefined) return new Date(+m[3], MON[m[1].toLowerCase()], +m[2]);
+  if (/^\d{12,14}$/.test(t)) { const d = new Date(+t); d.setHours(0, 0, 0, 0); return d; }
+  const g = new Date(t);
+  if (!isNaN(g.getTime()) && g.getFullYear() > 2000) { g.setHours(0, 0, 0, 0); return g; }
+  return null;
+}
+
 function impDutyHtml(B) {
   if (!impRepData) { impRepLoad(); return '<div class="report-meta">Loading…</div>'; }
   if (impRepData.failed) return `<div class="report-meta">${escapeHtml(impRepData.failed)} <button class="btn btn-small" onclick="impRepData = null; renderImports()">Try again</button></div>`;
@@ -6511,8 +6552,9 @@ function impDutyHtml(B) {
   const yc = H.findIndex(x => /^\s*yasir/.test(x));
   const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const pd = x => { const m = String(x || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const pd = impAnyDate;
   const dm = d => d ? d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'short' }) : '';
+  const bl4 = x => { const t = String(x || '').trim(); const dg = t.replace(/\D/g, ''); return dg.length > 4 ? dg.slice(-4) : t; };
   const rows = [];
   B.shown.forEach(g => {
     if (g.st.length && g.st.every(st => /already\s*rec|cancel/i.test(st))) return;
@@ -6527,7 +6569,7 @@ function impDutyHtml(B) {
       if (/already\s*rec|cancel/i.test(st)) return;
       const fr = oc >= 0 ? Number(r[oc]) || 0 : 0, bb = yc >= 0 ? Number(r[yc]) || 0 : 0;
       rows.push({
-        head: (bl ? bl + ' | ' : '') + (g.title || g.name), duty: (amt ? (isNaN(n) || !n ? amt : impDutyM(n)) : '') + (payto ? ' | ' + payto : ''), dutyN: isNaN(n) ? 0 : n,
+        head: (bl ? bl4(bl) + ' | ' : '') + (g.title || g.name), duty: (amt ? (isNaN(n) || !n ? amt : impDutyM(n)) : '') + (payto ? ' | ' + payto : ''), dutyN: isNaN(n) ? 0 : n,
         cont: v(r, C.each) || v(r, C.main), to: to, model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
         d1: d1 ? dm(d1) : (arrived ? 'Awaited' : 'Not Arrived'), d1s: d1 ? d1.getTime() : 9e15, d1ok: !!d1,
         d2: d2 ? dm(d2) : (d1 ? 'Awaited' : ''), d2s: d2 ? d2.getTime() : 9e15, d2ok: !!d2,
@@ -6550,7 +6592,7 @@ function impDutyHtml(B) {
     { k: 'eta', label: 'ETA', sv: x => x.etas, html: x => x.eta ? `<b>${escapeHtml(x.eta)}</b>${x.etaDays > 0 ? ` <small class="band-late">(${x.etaDays}d)</small>` : ''}` : '', xv: x => x.eta + (x.etaDays > 0 ? ' (' + x.etaDays + 'd)' : ''), cls: 'duty-d' }
   ];
   const nCons = new Set(rows.map(x => x.gk)).size;
-  return impRepMapBar('duty', [['bl', 'BL No', 'field'], ['amt', 'Duty amount', 'field'], ['payto', 'Payer (who pays)', 'field'], ['to', 'Towards (LHR, RWP…)', 'field'], ['d1', '1st duty date', 'field'], ['d2', '2nd duty date', 'field'], ['eta', 'ETA', 'field']]) +
+  return impRepMapBar('duty', [['bl', 'SBL / BL No', 'field2'], ['amt', 'Duty amount', 'field2'], ['payto', 'Payer (who pays)', 'field2'], ['to', 'Towards (LHR, RWP…)', 'field2'], ['d1', '1st duty date', 'field2'], ['d2', '2nd duty date', 'field2'], ['eta', 'ETA', 'field2']]) +
     (rows.length ? '' : '<div class="report-meta">No duty data found yet. Jawad can pick the fields with ⚙️ above.</div>') +
     `<div class="duty-rep">` + impTblHtml('duty', 'Duties Calendar', cols, rows, `<span class="report-meta">${nCons} consignments · ${rows.length} lines · next duty date first</span>`) + `</div>`;
 }
@@ -9306,7 +9348,7 @@ async function loadPending() {
 function applyPendingResult(result) {
   {
     {
-      pendingItems = result.items || [];
+      pendingItems = (result.items || []).filter(x => !finalInflight[[x.taskName, String(x.refNo || '').trim().toLowerCase(), String(x.caseNo || '').trim().toLowerCase()].join('|')]);
       if (wantPendingId && currentTask) {
         const wp = pendingItems.filter(x => x.pendingId === wantPendingId)[0];
         wantPendingId = '';
@@ -11465,6 +11507,51 @@ function savedMessage(result) {
 }
 
 let savingEntry = false;
+let finalQ = [], finalQBusy = false, finalInflight = {};
+
+function finalQBadge() {
+  let b = document.getElementById('save-q');
+  const n = finalQ.length;
+  if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'save-q'; b.className = 'save-q'; document.body.appendChild(b); }
+  b.innerHTML = '<span class="save-q-dot"></span>Saving ' + n + '…';
+}
+
+async function finalQRun() {
+  finalQBadge();
+  if (finalQBusy) return;
+  finalQBusy = true;
+  try {
+    while (finalQ.length) {
+      const job = finalQ[0];
+      let result = null, tries = 0;
+      while (true) {
+        try { result = await apiWithExitReason('finalAdd', Object.assign({ withPending: visibleTaskNames() }, job.payload)); break; }
+        catch (e) { tries++; if (tries >= 3) { result = { ok: false, error: 'No internet connection' }; break; } await new Promise(r => setTimeout(r, 1500 * tries)); }
+      }
+      finalQ.shift();
+      finalInflight[job.k] = (finalInflight[job.k] || 1) - 1;
+      if (finalInflight[job.k] <= 0) delete finalInflight[job.k];
+      if (!result || result.cancelled || !result.ok) {
+        job.was.forEach(x => { if (pendingItems.indexOf(x) === -1) pendingItems.push(x); });
+        toast('Not saved: ' + job.label + (result && result.cancelled ? ' (no reason given)' : ' · ' + ((result && result.error) || 'Could not save')) + '. It is back in the list.', true);
+        if (currentTask) renderPendingStrip();
+        renderTaskSidebar();
+      } else {
+        if (result.chequeNote || result.nextTask) toast(job.label + ': ' + savedMessage(result));
+        if (!finalQ.length) { if (result.pendingList && result.pendingList.ok) applyPendingResult(result.pendingList); else loadPending(); }
+        if (job.usedPartial) loadPartials();
+      }
+      finalQBadge();
+    }
+    if (recentOpen) loadRecent();
+  } finally {
+    finalQBusy = false;
+    finalQBadge();
+  }
+}
+
+window.addEventListener('beforeunload', e => { if (finalQ.length) { e.preventDefault(); e.returnValue = ''; } });
 
 function setSaveButtons(disabled) {
   ['btn-final-save-dynamic', 'btn-temp-save-dynamic', 'btn-partial-save-dynamic'].forEach(id => {
@@ -11503,6 +11590,23 @@ async function saveDynamicEntry(type) {
       });
       clearDynamicForm(task);
       toast("Draft saved.");
+    } else if (!(chainKeyForTask(currentTask) && chainKeyForTask(currentTask).key.type === 'series' && chainKeyForTask(currentTask).first)) {
+      const doneKey = [currentTask, String(values.refNo || '').trim().toLowerCase(), String(values.caseNo || '').trim().toLowerCase()];
+      const kStr = doneKey.join('|');
+      const was = pendingItems.filter(x => x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]);
+      pendingItems = pendingItems.filter(x => was.indexOf(x) === -1);
+      finalInflight[kStr] = (finalInflight[kStr] || 0) + 1;
+      finalQ.push({ payload: payload, was: was, k: kStr, label: values.refNo || values.caseNo || currentTask, usedPartial: usedPartial, task: currentTask });
+      clearDynamicForm(task);
+      showCaseInfo(null);
+      setPartialEditing(null);
+      renderPendingStrip();
+      renderTaskSidebar();
+      const nx = pendingForTask(currentTask).filter(x => !(pendSelMode && pendSel[x.pendingId]))[0];
+      if (nx) fillKeysFromPendingId(nx.pendingId, 0);
+      toast('Closed ' + (values.refNo || values.caseNo || '') + (nx ? '. Next case is open.' : '.'));
+      finalQRun();
+      return;
     } else {
       const result = await apiWithExitReason('finalAdd', Object.assign({ withPending: visibleTaskNames() }, payload));
       if (result.cancelled) return;
@@ -12501,6 +12605,13 @@ async function nodesToBlob(nodes, title) {
   wrap.innerHTML = `<div class="shot-head"><b>Taskando</b> · ${escapeHtml(title)}</div>`;
   nodes.forEach(n => { if (n) wrap.appendChild(n.cloneNode(true)); });
   document.body.appendChild(wrap);
+  wrap.querySelectorAll('th, td, tr, span, b, div').forEach(el => {
+    const cs = getComputedStyle(el);
+    el.style.setProperty('box-shadow', 'none', 'important');
+    if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') el.style.setProperty('background-color', cs.backgroundColor, 'important');
+    el.style.setProperty('background-image', 'none', 'important');
+    el.style.setProperty('color', cs.color, 'important');
+  });
   try {
     await loadScriptOnce(H2C_URL);
     const canvas = await window.html2canvas(wrap, { backgroundColor: '#ffffff', scale: 1.5 });
