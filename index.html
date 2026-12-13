@@ -1783,12 +1783,12 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .rem-asg-more { flex-basis: 100%; margin-top: 4px; order: 4; }
 .chat { display: flex; flex-direction: column; gap: 5px; background: linear-gradient(180deg, #f4f1ea, #eef2ef); border: 1px solid #e3e8e4; border-radius: 14px; padding: 10px; margin: 6px 0; }
 .chat-b { max-width: 82%; padding: 6px 11px 4px; border-radius: 4px 14px 14px 14px; background: #fff; border-left: 3px solid #c9a44c; box-shadow: 0 1px 2px rgba(16,40,28,0.08); font-size: 0.88rem; align-self: flex-start; word-wrap: break-word; }
-.chat-b.me { align-self: flex-end; background: var(--pine, #24533a); color: #fff; border-left: 0; border-radius: 14px 4px 14px 14px; } .chat-b.me small { color: rgba(255,255,255,0.7); }
+.chat-b.me { align-self: flex-end; background: #2563eb; color: #fff; border-left: 0; border-radius: 14px 4px 14px 14px; } .chat-b.me small { color: rgba(255,255,255,0.7); }
 .chat-b small { display: block; text-align: right; font-size: 0.68rem; color: #667085; margin-top: 1px; }
 .chat-b .chat-who { display: block; font-size: 0.72rem; font-weight: 800; color: #8a5a00; }
 .chat-sys { align-self: center; font-size: 0.72rem; background: #fff7d6; color: #6b4500; border-radius: 8px; padding: 2px 8px; }
 .chat-older { align-self: center; border: 0; background: rgba(255,255,255,0.8); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; cursor: pointer; }
-.chat-in { display: flex; gap: 6px; margin-top: 4px; } .chat-in input { flex: 1; border-radius: 999px; margin: 0; } .chat-send { border: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--pine, #24533a); color: #f5d68a; font-size: 1rem; cursor: pointer; flex: none; }
+.chat-in { display: flex; gap: 6px; margin-top: 4px; } .chat-in input { flex: 1; border-radius: 999px; margin: 0; } .chat-send { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 1rem; cursor: pointer; flex: none; }
 .hp-slips-box { border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
 .hp-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: 0.88rem; }
 .hp-slip.over { border-color: #f04438; background: #fff1f0; } .hp-slip.over .hp-slip-d { color: #b42318; font-weight: 800; }
@@ -1811,10 +1811,11 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .imp-rep-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; } .imp-rep th.sortable { cursor: pointer; user-select: none; white-space: nowrap; } .imp-rep th.sorted { color: var(--pine, #24533a); }
 .imp-rep tr.imp-sep td { background: var(--sc); text-align: left; font-size: 0.9rem; padding: 6px 10px; } .imp-ok { color: #1f7a45; font-weight: 800; }
 .imp-repmap { margin: 4px 0 8px; } .imp-repmap summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--muted); } .imp-repmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 12px; margin: 6px 0; } .imp-repmap-grid label { display: flex; flex-direction: column; font-size: 0.8rem; font-weight: 700; } .imp-repmap-grid select { margin: 2px 0 0; }
-.duty-rep .imp-rep thead th { background: #f5b800; color: #1a1a1a; font-weight: 800; border-color: #d9a400; }
-.duty-rep .imp-rep thead th.duty-d, .duty-rep .imp-rep th:nth-last-child(-n+3) { background: #c99700; }
-.duty-rep .imp-rep td { text-align: center; } .duty-rep .imp-rep td.left { text-align: left; }
-.duty-rep tr.duty-a td.duty-c, .duty-rep tr.duty-a td.duty-d { background: #fbe4d6; } .duty-rep tr.duty-b td.duty-c, .duty-rep tr.duty-b td.duty-d { background: #f6cbb0; }
+table.imp-rep-duty thead th { background: #f5b800 !important; color: #1a1a1a !important; font-weight: 800; border: 1px solid #d9a400 !important; }
+table.imp-rep-duty thead th.duty-d { background: #c99700 !important; }
+table.imp-rep-duty td { text-align: center; border: 1px solid #e8d9cf; } table.imp-rep-duty td.left { text-align: left; }
+table.imp-rep-duty tr.duty-a td.duty-c, table.imp-rep-duty tr.duty-a td.duty-d { background: #fbe4d6; } table.imp-rep-duty tr.duty-b td.duty-c, table.imp-rep-duty tr.duty-b td.duty-d { background: #f6cbb0; }
+table.imp-rep-duty tr.duty-a td, table.imp-rep-duty tr.duty-b td { font-size: 0.92rem; }
 .duty-na { color: #1a1a1a; } .duty-aw { color: #98a2b3; font-weight: 600; }
 .asg-ico { width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -0.2em; display: inline-block; }
 .rem-tab .asg-ico { width: 26px; height: 26px; vertical-align: middle; }
@@ -1916,6 +1917,48 @@ button.rdm-c.on { outline: 2px solid var(--accent-color); outline-offset: 1px; }
 .case-chip:hover .chip-x { display: block; }
 @media (hover: none) { .chip-x { display: block; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.imp-row > select, .imp-row > .btn, .imp-row > button.btn, .imp-row .fbox, .imp-row > input { margin: 0; }
+.imp-row > select { width: auto; min-width: 150px; height: 38px; padding: 0 34px 0 12px; font-size: 0.88rem; font-weight: 600; border-radius: 10px; }
+.imp-row > .btn-small, .imp-row > button.btn-small { height: 38px; padding: 0 14px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; }
+.imp-row .fbox { padding: 3px; gap: 3px; border-radius: 12px; }
+.imp-row .fbox .phase-btn { height: 32px; padding: 0 14px; margin: 0; font-size: 0.82rem; border-radius: 9px; display: inline-flex; align-items: center; }
+.imp-search, .report-search.imp-search { height: 42px; border-radius: 12px; padding: 0 14px; font-size: 0.9rem; }
+.imp-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 8px; }
+.imp-chip { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; margin: 0; font-size: 0.8rem; line-height: 1; transition: background 0.12s, border-color 0.12s, box-shadow 0.12s; }
+.imp-chip:hover { border-color: var(--pine, #24533a); }
+.imp-chip b { font-variant-numeric: tabular-nums; }
+.hp-unsel { color: #b42318; border-color: #f2c4bf; background: #fff6f5; }
+.hp-unsel:not(.on) { color: var(--pine, #24533a); border-color: var(--border-strong); background: #fff; }
+.hp-unsel:hover { filter: brightness(0.97); }
+.inline-label input, .inline-label select, .clock-pick select { height: 38px; box-sizing: border-box; padding: 0 10px; font-size: 0.85rem; border-radius: 9px; }
+.inline-label input[type="date"] { min-width: 150px; }
+.clock-pick { gap: 4px; align-items: center; }
+.clock-pick select { min-width: 58px; padding: 0 6px; }
+.report-table td .clock-pick select { height: 30px; }
+.ra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 8px 0; align-items: end; }
+.ra-grid > label { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
+.ra-grid input, .ra-grid select { margin: 0; height: 38px; box-sizing: border-box; padding: 0 10px; font-size: 0.88rem; width: 100%; border-radius: 9px; text-transform: none; letter-spacing: normal; font-weight: 500; }
+.ra-grid .clock-pick { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.ra-grid .clock-pick select { min-width: 0; padding: 0 4px; }
+.ra-grid > label.ra-full { grid-column: 1 / -1; }
+.ra-myday { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
+#rem-asg-form textarea { margin-bottom: 8px; }
+#rem-asg-form > input[type="text"] { margin-bottom: 8px; }
+.report-table th.sortable { cursor: pointer; user-select: none; }
+.report-table th.sortable:hover { filter: brightness(0.96); }
+.report-table th .srt { margin-left: 5px; font-size: 0.7rem; opacity: 0.45; }
+.report-table th.sorted .srt { opacity: 1; }
+.imp-rep { border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; }
+.imp-rep th, .imp-rep td { padding: 8px 10px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.imp-rep tbody tr:not([class]):nth-child(even) td { background-color: #f8faf8; }
+.imp-rep tbody tr:not([class]):hover td { background-color: #eef6f0; }
+.imp-rep tfoot td { background: #eef3ef; font-weight: 700; }
+.shot-wrap .srt { display: none; }
+.shot-wrap .imp-rep { overflow: visible; }
+.shot-head { font-size: 1rem; margin-bottom: 10px; color: #24533a; }
+.hp-keys { margin: 6px 0 10px; }
+.imp-sup-head { min-height: 44px; }
 </style>
 </head>
 <body>
@@ -2499,7 +2542,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="hp-slips"></div>
 <div id="hp-chips" class="imp-chips"></div>
 <div id="hp-chips2" class="imp-chips"></div>
-<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-month" onclick="hpSetView('month')">By month</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><span class="report-meta" id="hp-count"></span></div>
+<div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-month" onclick="hpSetView('month')">By month</button><button class="phase-btn" id="hp-v-branch" onclick="hpSetView('branch')">By branch</button><button class="phase-btn" id="hp-v-sales" onclick="hpSetView('sales')">By salesman</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><button class="btn btn-small hp-unsel" id="hp-unsel" onclick="hpUnselectAll()">&#10005; Unselect all</button><span class="report-meta" id="hp-count"></span></div>
 <div class="hp-keys report-meta"><kbd>Tab</kbd> next case · <kbd>Shift</kbd>+<kbd>Tab</kbd> back · <kbd>&uarr;</kbd><kbd>&darr;</kbd> pick a comment · <kbd>Enter</kbd> save it · <kbd>Ctrl</kbd>+<kbd>C</kbd> copy the WhatsApp message</div>
 <div id="hp-body"></div>
 </div>
@@ -3288,7 +3331,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R63";
+const APP_VERSION = "R64";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -4363,6 +4406,24 @@ function hpInstCopy(cs, n) {
   navigator.clipboard.writeText(t).then(() => toast('Copied: ' + t)).catch(() => toast('Could not copy.', true));
 }
 
+function hpKeyGroups(all, field, none, color) {
+  const m = {};
+  all.forEach(c => { const k = String(c[field] || '').trim() || '\u0000'; (m[k] = m[k] || []).push(c); });
+  const due = l => l.reduce((a, c) => a + (c.overdueN ? c.overdueAmt : c.curAmt || 0), 0);
+  return Object.keys(m).sort((a, b) => due(m[b]) - due(m[a]) || a.localeCompare(b)).map(k => {
+    const l = m[k], late = l.filter(c => c.days !== null && c.days > 0).length;
+    return { id: field + ':' + k, name: k === '\u0000' ? none : k, color: color, fold: true, sub: late + ' late · ' + hpMoney(l.reduce((a, c) => a + c.balance, 0)) + ' balance', list: l };
+  });
+}
+
+function hpUnselectAll() {
+  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]);
+  if (anyOn) { hpChipOff = {}; hpPhases().forEach(p => { hpChipOff[p.id] = true; }); hpChipOff.ok = true; hpShowExempt = false; hpShowClosed = false; hpShowUp = false; hpDueF = {}; }
+  else { hpChipOff = {}; }
+  hpChipInit = true;
+  renderHp();
+}
+
 function hpMonthGroups(all) {
   const now = new Date();
   const m0 = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -4501,7 +4562,7 @@ function renderHp() {
   hpFill('hp-person', 'Everyone', people, hpPersonInit ? undefined : (people.indexOf(d.me) !== -1 ? d.me : people.indexOf('Sumaira') !== -1 ? 'Sumaira' : ''));
   hpPersonInit = true;
   if (!hpChipInit) { if (valOf('hp-person')) hpChipsForPerson(valOf('hp-person')); else { hpChipOff = {}; hpPhases().forEach(p => { if (Number(p.from) > 30) hpChipOff[p.id] = true; }); hpChipOff.ok = true; } hpChipInit = true; }
-  ['days', 'phase', 'month', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
+  ['days', 'phase', 'month', 'branch', 'sales', 'list'].forEach(v => document.getElementById('hp-v-' + v).classList.toggle('active', hpView === v));
   const msLbl = (sel, all, one) => sel.length === 0 ? all : sel[0] === '\u0000' ? 'No ' + one : sel.length === 1 ? sel[0] : sel.length + ' ' + one;
   document.getElementById('hp-br-btn').innerHTML = escapeHtml(msLbl(hpBrSel, 'All branches', 'branches')) + ' &#9662;';
   document.getElementById('hp-sa-btn').innerHTML = escapeHtml(msLbl(hpSaSel, 'All salesmen', 'salesmen')) + ' &#9662;';
@@ -4521,7 +4582,11 @@ function renderHp() {
   const nCl = d.cases.filter(c => c.closed).length;
   const nUp = base.filter(c => c.days !== null && c.days < -1 && c.days >= -7).length;
   const allOn = !hpPhases().some(p => hpChipOff[p.id]) && !hpChipOff.ok;
-  document.getElementById('hp-chips').innerHTML = `<button class="imp-chip hp-allchip" onclick="hpChipsAll(${allOn ? 'false' : 'true'})" title="${allOn ? 'Unselect every phase' : 'Select every phase'}">${allOn ? '&#9744; Unselect all' : '&#9745; Select all'}</button>` + chips
+  const anyOn = hpPhases().some(p => !hpChipOff[p.id]) || !hpChipOff.ok || hpShowExempt || hpShowClosed || hpShowUp || [1, 2, 3, 4].some(k => hpDueF[k]);
+  const ub = document.getElementById('hp-unsel');
+  if (ub) { ub.innerHTML = anyOn ? '&#10005; Unselect all' : '&#9745; Select all'; ub.title = anyOn ? 'Turn off every selected filter button' : 'Turn on every phase'; ub.classList.toggle('on', anyOn); }
+  void allOn;
+  document.getElementById('hp-chips').innerHTML = chips
     + `<button class="imp-chip${hpChipOff.ok ? '' : ' on'}" onclick="hpChipOff.ok = !hpChipOff.ok; renderHp()" title="Nothing due in the coming days">On track <b>${nOk}</b></button>`
     + (nEx ? `<button class="imp-chip${hpShowExempt ? ' on' : ''}" onclick="hpShowExempt = !hpShowExempt; renderHp()" title="Cases marked Exempt in HP Master">Exempt <b>${nEx}</b></button>` : '')
     + `<button class="imp-chip${hpShowClosed ? ' on' : ''}" onclick="hpShowClosed = !hpShowClosed; renderHp()" title="Fully paid">Fully paid <b>${nCl}</b></button>`;
@@ -4534,6 +4599,8 @@ function renderHp() {
   let groups;
   if (hpView === 'list') groups = [{ id: 'all', flat: true, list: all }];
   else if (hpView === 'month') groups = hpMonthGroups(all);
+  else if (hpView === 'branch') groups = hpKeyGroups(all, 'branch', 'No branch', '#24533a');
+  else if (hpView === 'sales') groups = hpKeyGroups(all, 'sales', 'No salesman', '#1d4ed8');
   else if (hpView === 'days') {
     const m = {};
     all.forEach(c => { const k = c.closed ? 'closed' : c.days === null ? 'none' : String(c.days); (m[k] = m[k] || []).push(c); });
@@ -4550,7 +4617,7 @@ function renderHp() {
   body.innerHTML = groups.map(g => {
     if (g.flat) { g.list.forEach(c => hpOrder.push(c.cs)); return g.list.map(hpCaseHtml).join(''); }
     const big = g.list.length > 40 && hpView === 'phase';
-    const open = hpPhOpen[g.id] !== undefined ? hpPhOpen[g.id] : (auto || (g.id !== 'ok' && g.id !== 'closed' && g.id !== 'dclosed' && g.id !== 'dnone' && !big));
+    const open = hpPhOpen[g.id] !== undefined ? hpPhOpen[g.id] : (auto || (!g.fold && g.id !== 'ok' && g.id !== 'closed' && g.id !== 'dclosed' && g.id !== 'dnone' && !big));
     if (open) g.list.forEach(c => hpOrder.push(c.cs));
     let title, sub = '', color;
     if (g.days !== undefined) {
@@ -4560,7 +4627,7 @@ function renderHp() {
       sub = (ph ? ph.name + (ph.person ? ' · ' + ph.person : '') : '');
     } else if (g.mon) { title = g.name; color = g.color; sub = g.sub || ''; }
     else if (g.p) { title = g.p.name; color = g.p.color; sub = [g.p.person, g.p.task].filter(Boolean).join(' · '); }
-    else { title = g.name; color = g.color; }
+    else { title = g.name; color = g.color; sub = g.sub || ''; }
     const due = g.list.reduce((a, c) => a + (c.overdueN ? c.overdueAmt : c.curAmt || 0), 0);
     return `<div class="imp-sup hp-grp${open ? ' open' : ''}"><div class="imp-sup-head" onclick="hpPhOpen['${hpJs(g.id)}'] = ${open ? 'false' : 'true'}; renderHp()"><span class="imp-arrow">${open ? '&#9662;' : '&#9656;'}</span><span class="hp-ph-pill" style="--hpc:${escapeHtml(color)}">${escapeHtml(title)}</span><span class="report-meta">${escapeHtml(sub)}</span><span class="nav-spacer"></span><b>${g.list.length}</b><span class="report-meta">${hpMoney(due)}</span></div>${open ? `<div class="imp-sup-body">${g.list.map(hpCaseHtml).join('')}</div>` : ''}</div>`;
   }).join('') || '<div class="report-meta">Nothing matches.</div>';
@@ -6185,7 +6252,7 @@ function impCostTask() {
   return list.filter(t => /costing/i.test(t))[0] || list.filter(t => /cost/i.test(t))[0] || '';
 }
 
-const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
 let impTblLast = {}, impTblSort = {}, impCostF = '', impRepData = null, impRepLoading = false, impShipOff = {};
 
 async function exportXlsx(title, head, rows) {
@@ -6200,7 +6267,7 @@ async function exportXlsx(title, head, rows) {
   } catch (e) { toast('Could not make the Excel file.', true); }
 }
 
-function impTblHtml(view, title, cols, rows, extraBar, foot) {
+function impTblHtml(view, title, cols, rows, extraBar, foot, tcls) {
   const S = impTblSort[view];
   if (S) {
     const c = cols.filter(x => x.k === S.k)[0];
@@ -6212,9 +6279,9 @@ function impTblHtml(view, title, cols, rows, extraBar, foot) {
     });
   }
   impTblLast[view] = { title: title, cols: cols, rows: rows };
-  const th = cols.map(c => `<th class="sortable${S && S.k === c.k ? ' sorted' : ''}" onclick="impTblSortBy('${view}', '${c.k}')" title="Sort">${escapeHtml(c.label)}${S && S.k === c.k ? (S.dir > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`).join('');
+  const th = cols.map(c => `<th class="sortable${S && S.k === c.k ? ' sorted' : ''}${c.cls ? ' ' + c.cls : ''}" onclick="impTblSortBy('${view}', '${c.k}')" title="Click to sort">${escapeHtml(c.label)}<span class="srt">${S && S.k === c.k ? (S.dir > 0 ? '&#9650;' : '&#9660;') : '&#8693;'}</span></th>`).join('');
   const body = rows.map(r => r._sep ? `<tr class="imp-sep" style="--sc:${r._color || '#e9eef3'}"><td colspan="${cols.length}"><b>${escapeHtml(r._sep)}</b> <small>${r._n || ''}</small></td></tr>` : `<tr${r._cls ? ` class="${r._cls}"` : ''}>${cols.map(c => `<td class="${c.left ? 'left' : ''}${c.cls ? ' ' + c.cls : ''}">${c.html ? c.html(r) : escapeHtml(r[c.k] === undefined || r[c.k] === null ? '' : String(r[c.k]))}</td>`).join('')}</tr>`).join('');
-  return `<div class="imp-rep-bar">${extraBar || ''}<span class="nav-spacer"></span><button class="btn btn-small" onclick="impTblExport('${view}')">&#11015; Excel</button><button class="btn btn-small" onclick="impTblPicture('${view}')">&#128247; Copy picture</button></div><div class="report-wrap" style="max-height:none;" id="imp-tbl-${view}"><table class="report-table imp-rep">${'<thead><tr>' + th + '</tr></thead>'}<tbody>${body || `<tr><td colspan="${cols.length}" class="report-meta">Nothing matches.</td></tr>`}</tbody>${foot || ''}</table></div>`;
+  return `<div class="imp-rep-bar">${extraBar || ''}<span class="nav-spacer"></span><button class="btn btn-small" onclick="impTblExport('${view}')">&#11015; Excel</button><button class="btn btn-small" onclick="impTblPicture('${view}')">&#128247; Copy picture</button></div><div class="report-wrap" style="max-height:none;" id="imp-tbl-${view}"><table class="report-table imp-rep imp-rep-${view}${tcls ? ' ' + tcls : ''}">${'<thead><tr>' + th + '</tr></thead>'}<tbody>${body || `<tr><td colspan="${cols.length}" class="report-meta">Nothing matches.</td></tr>`}</tbody>${foot || ''}</table></div>`;
 }
 
 function impTblSortBy(view, k) {
@@ -6223,10 +6290,59 @@ function impTblSortBy(view, k) {
   renderImports();
 }
 
+const XL_THEME = {
+  duty: { head: 'F5B800', headDark: 'C99700', headText: '1A1A1A', darkCols: ['d1', 'd2', 'eta'], band: { 'duty-a': 'FBE4D6', 'duty-b': 'F6CBB0' }, bandCols: ['cont', 'to', 'model', 'fr', 'bb', 'total', 'd1', 'd2', 'eta'], boldCols: ['d1', 'd2', 'eta'], border: 'D9C3B5' },
+  ship: { head: '24533A', headText: 'FFFFFF', border: 'D0D5DD' },
+  cost: { head: '24533A', headText: 'FFFFFF', border: 'D0D5DD' }
+};
+
 function impTblExport(view) {
   const L = impTblLast[view];
   if (!L) return;
-  exportXlsx(L.title, L.cols.map(c => c.label), L.rows.filter(r => !r._sep).map(r => L.cols.map(c => { const v = c.xv ? c.xv(r) : r[c.k]; return v === undefined || v === null ? '' : v; })));
+  exportXlsxStyled(L.title, L.cols, L.rows, XL_THEME[view] || XL_THEME.ship);
+}
+
+async function exportXlsxStyled(title, cols, rows, T) {
+  toast('Making the Excel file…');
+  try {
+    await loadScriptOnce(XLSX_URL);
+    const X = window.XLSX;
+    const val = (c, r) => { const v = c.xv ? c.xv(r) : r[c.k]; return v === undefined || v === null ? '' : v; };
+    const aoa = [cols.map(c => c.label)];
+    const meta = [];
+    rows.forEach(r => { if (r._sep) { aoa.push([r._sep + (r._n ? '  · ' + r._n : '')].concat(cols.slice(1).map(() => ''))); meta.push(r); } else { aoa.push(cols.map(c => val(c, r))); meta.push(r); } });
+    const ws = X.utils.aoa_to_sheet(aoa);
+    const bd = { style: 'thin', color: { rgb: T.border || 'D0D5DD' } };
+    const border = { top: bd, bottom: bd, left: bd, right: bd };
+    cols.forEach((c, j) => {
+      const a = X.utils.encode_cell({ r: 0, c: j });
+      if (!ws[a]) return;
+      ws[a].s = { font: { bold: true, color: { rgb: T.headText || 'FFFFFF' }, sz: 11 }, fill: { patternType: 'solid', fgColor: { rgb: (T.darkCols || []).indexOf(c.k) !== -1 ? T.headDark : T.head } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: border };
+    });
+    meta.forEach((r, i) => {
+      const ri = i + 1;
+      cols.forEach((c, j) => {
+        const a = X.utils.encode_cell({ r: ri, c: j });
+        if (!ws[a]) ws[a] = { t: 's', v: '' };
+        const st = { font: { sz: 11 }, alignment: { horizontal: c.left ? 'left' : 'center', vertical: 'center' }, border: border };
+        if (r._sep) { st.font.bold = true; st.alignment.horizontal = 'left'; st.fill = { patternType: 'solid', fgColor: { rgb: String(r._color || '#E9EEF3').replace('#', '').toUpperCase() } }; }
+        else {
+          const band = T.band && T.band[r._cls];
+          if (band && (T.bandCols || []).indexOf(c.k) !== -1) st.fill = { patternType: 'solid', fgColor: { rgb: band } };
+          if ((T.boldCols || []).indexOf(c.k) !== -1) st.font.bold = true;
+          if (!T.band && i % 2) st.fill = st.fill || { patternType: 'solid', fgColor: { rgb: 'F7F9F8' } };
+        }
+        ws[a].s = st;
+      });
+      if (r._sep) { ws['!merges'] = (ws['!merges'] || []).concat([{ s: { r: ri, c: 0 }, e: { r: ri, c: cols.length - 1 } }]); }
+    });
+    ws['!cols'] = cols.map((c, j) => ({ wch: Math.min(42, Math.max(String(c.label).length + 3, ...aoa.slice(1).map(r => String(r[j] === undefined ? '' : r[j]).length + 2))) }));
+    ws['!rows'] = [{ hpt: 24 }];
+    ws['!freeze'] = { xSplit: 0, ySplit: 1 };
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, String(title).slice(0, 30).replace(/[\\/?*\[\]:]/g, ' '));
+    X.writeFile(wb, title + ' ' + todayYmd() + '.xlsx');
+  } catch (e) { toast('Could not make the Excel file.', true); }
 }
 
 function impTblPicture(view) {
@@ -6268,14 +6384,14 @@ function impCostHtml(B) {
   const chip = (k, t) => `<button class="imp-chip${impCostF === k ? ' on' : ''}" onclick="impCostF = impCostF === '${k}' ? '' : '${k}'; renderImports()">${t} <b>${n(k)}</b></button>`;
   const cols = [
     { k: 'cons', label: 'Consignment', left: true, html: x => `<b>${escapeHtml(x.cons)}</b><br><small class="report-meta">costed ${escapeHtml(x.costed)}</small>` },
-    { k: 'product', label: 'Product', left: true }, { k: 'make', label: 'Make', left: true }, { k: 'model', label: 'Model', left: true }, { k: 'fac', label: 'Factory model', left: true },
+    { k: 'product', label: 'Product', left: true }, { k: 'make', label: 'Make', left: true }, { k: 'model', label: 'Model', left: true },
     { k: 'qty', label: qh, num: true, html: x => x.qty || '' },
     { k: 'p', label: 'Purchases', num: true, sv: x => x.p || 0, cls: 'imp-purch-c', html: x => impData.canPurchase ? `<input type="number" min="0" class="imp-purch" value="${x.p === null ? '' : x.p}" placeholder="0" data-k="${escapeHtml(x.k)}" onchange="impPurchSave(this)" onkeydown="if (event.key === 'Enter') this.blur()">` : (x.p === null ? '' : x.p), xv: x => x.p || 0 },
     { k: 'bal', label: 'Balance', num: true, html: x => `<b class="imp-bal${x.bal < 0 ? ' neg' : x.bal === 0 && x.qty ? ' zero' : ''}">${x.qty || x.p !== null ? x.bal : ''}</b>` }
   ];
   return `<div class="report-meta" style="margin-bottom:6px">${groups.length} consignments passed <b>${escapeHtml(task)}</b> · Balance = ${escapeHtml(qh)} (costing) − Purchases</div>` +
     impTblHtml('cost', 'Purchase Balance', cols, rows, chip('pend', 'Fully pending') + chip('part', 'Partial pending') + chip('recd', 'Fully received'),
-      `<tfoot><tr><td class="left"><b>Total</b></td><td colspan="4"></td><td><b>${tq}</b></td><td><b>${tp}</b></td><td><b>${tq - tp}</b></td></tr></tfoot>`);
+      `<tfoot><tr><td class="left"><b>Total</b></td><td colspan="3"></td><td><b>${tq}</b></td><td><b>${tp}</b></td><td><b>${tq - tp}</b></td></tr></tfoot>`);
 }
 
 async function impRepLoad(save) {
@@ -6292,6 +6408,7 @@ async function impRepLoad(save) {
 
 function impRepVal(g, ref) {
   if (!ref) return '';
+  if (ref.indexOf('||') !== -1) { for (const r1 of ref.split('||')) { const v1 = impRepVal(g, r1); if (v1) return v1; } return ''; }
   if (ref.indexOf('task:') === 0) { const t = ref.slice(5), DN = (impRepData && impRepData.done) || {}; return g.prog.done.some(x => x.task === t) || g.keys.some(k => (DN[k] || []).indexOf(t) !== -1) ? 'OK' : ''; }
   if (ref.indexOf('field:') === 0) {
     const fid = ref.slice(6), V = (impRepData && impRepData.values) || {};
@@ -6312,12 +6429,22 @@ function impRepMapBar(rep, labels) {
   if (!R || !R.canEdit) return '';
   const M = (R.map && R.map[rep]) || {};
   const opts = (cur, kind) => `<option value="">Not set</option>` + (kind !== 'field' ? `<optgroup label="Task done = OK">${(R.tasks || []).map(t => `<option value="task:${escapeHtml(t)}"${cur === 'task:' + t ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</optgroup>` : '') + `<optgroup label="Task field">${(R.fields || []).map(f => `<option value="field:${escapeHtml(f.id)}"${cur === 'field:' + f.id ? ' selected' : ''}>${escapeHtml(f.task + ' › ' + f.label)}</option>`).join('')}</optgroup>`;
-  return `<details class="imp-repmap"><summary>&#9881;&#65039; Where each column comes from</summary><div class="imp-repmap-grid">${labels.map(([k, lbl, kind]) => `<label>${escapeHtml(lbl)}<select data-rep="${rep}" data-k="${k}">${opts(M[k] || '', kind)}</select></label>`).join('')}</div><button class="btn btn-small btn-primary" onclick="impRepMapSave()">Save</button></details>`;
+  return `<details class="imp-repmap"><summary>&#9881;&#65039; Where each column comes from</summary><div class="imp-repmap-grid">${labels.map(([k, lbl, kind]) => {
+    if (kind === 'field2') { const pr = String(M[k] || '').split('||'); return `<label>${escapeHtml(lbl)} · first from<select data-rep="${rep}" data-k="${k}" data-i="0">${opts(pr[0] || '', 'field')}</select><small>else from</small><select data-rep="${rep}" data-k="${k}" data-i="1">${opts(pr[1] || '', 'field')}</select></label>`; }
+    return `<label>${escapeHtml(lbl)}<select data-rep="${rep}" data-k="${k}">${opts(M[k] || '', kind)}</select></label>`;
+  }).join('')}</div><button class="btn btn-small btn-primary" onclick="impRepMapSave()">Save</button></details>`;
 }
 
 function impRepMapSave() {
   const m = JSON.parse(JSON.stringify((impRepData && impRepData.map) || {}));
-  document.querySelectorAll('.imp-repmap select').forEach(el => { const r = el.getAttribute('data-rep'); m[r] = m[r] || {}; m[r][el.getAttribute('data-k')] = el.value; });
+  const two = {};
+  document.querySelectorAll('.imp-repmap select').forEach(el => {
+    const r = el.getAttribute('data-rep'), k = el.getAttribute('data-k'), i = el.getAttribute('data-i');
+    m[r] = m[r] || {};
+    if (i === null) m[r][k] = el.value;
+    else { const key = r + '|' + k; (two[key] = two[key] || [])[Number(i)] = el.value; }
+  });
+  Object.keys(two).forEach(key => { const [r, k] = key.split('|'); m[r][k] = two[key].filter(Boolean).join('||'); });
   impRepLoad(m);
 }
 
@@ -6359,7 +6486,7 @@ function impShipHtml(B) {
     { k: 'cont', label: 'Container', left: true }, { k: 'bm', label: 'Manager' }, { k: 'st', label: 'Status', sv: x => x.rk, html: x => `<span class="imp-pill ${impStatusClass(x.st)}">${escapeHtml(x.st)}</span>`, xv: x => x.st }
   ];
   const tot = rows.filter(x => !x._sep);
-  return impRepMapBar('ship', [['adv', 'Adv (OK when this task is done)', 'any'], ['final', 'Final (OK when this task is done)', 'any'], ['etd', 'ETD', 'field'], ['eta', 'ETA', 'field']]) +
+  return impRepMapBar('ship', [['adv', 'Adv (OK when this task is done)', 'any'], ['final', 'Final (OK when this task is done)', 'any'], ['etd', 'ETD', 'field2'], ['eta', 'ETA', 'field2']]) +
     impTblHtml('ship', 'Shipment Status', cols, rows, chips, `<tfoot><tr><td></td><td class="left"><b>Total</b></td><td colspan="3"></td><td><b>${tot.reduce((a, x) => a + x.fr, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.bb, 0)}</b></td><td><b>${tot.reduce((a, x) => a + x.total, 0)}</b></td><td colspan="7"></td></tr></tfoot>`);
 }
 
@@ -7167,12 +7294,13 @@ function renderRemAsgForm() {
   box.innerHTML = `<b>&#128228; New assignment</b>
     <input type="text" id="ra-title" placeholder="What needs doing? Type / for people, priority, day" value="${escapeHtml(d.title)}" oninput="remAsgDraft.title = this.value">
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
-    <div class="report-bar" style="margin:4px 0"><label class="inline-label">Due <input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><input type="text" value="${escapeHtml(d.time)}" style="width:90px" title="Time, e.g. 6:00 PM" onchange="remAsgDraft.time = this.value"><select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
+    <div class="ra-grid"><label>Due date<input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><label>Time${clockPicker('ra_t', d.time, "remAsgDraft.time = readClock('ra_t')")}</label><label>Priority<select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
+    ${(() => { const PL = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT && !/^__/.test(p.id)); if (!d.project) { const cp = PL.filter(p => p.id === currentProject)[0]; d.project = (cp || PL[0] || {}).id || ''; } return PL.length ? `<label>Project<select onchange="remAsgDraft.project = this.value">${PL.map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select></label>` : ''; })()}</div>
     <textarea rows="2" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>
     <textarea rows="2" class="steps-in" placeholder="Steps (optional, one per line)" oninput="remAsgDraft.steps = this.value">${escapeHtml(d.steps || '')}</textarea>
-    ${(() => { const PL = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT && !/^__/.test(p.id)); if (!d.project) { const cp = PL.filter(p => p.id === currentProject)[0]; d.project = (cp || PL[0] || {}).id || ''; } return PL.length > 1 ? `<div class="report-bar" style="margin:4px 0"><label class="inline-label">Project <select onchange="remAsgDraft.project = this.value">${PL.map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select></label></div>` : ''; })()}
-    <div class="report-bar" style="margin:4px 0"><label class="inline-label" title="The principal sees this task and its chat, and gets its notifications">Principal <select onchange="remAsgDraft.principal = this.value"><option value="">None</option>${people.map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label><label class="field-req-pick" title="Also put it in your My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked"> &#9728;&#65039; My Day</label></div>
-    ${user && user.level <= 1 ? `<div class="report-bar" style="margin:4px 0"><span class="report-meta">&#11088; Points (optional)</span><input type="number" placeholder="On time" style="width:90px" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"><input type="number" placeholder="Late" style="width:80px" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></div>` : ''}
+    <div class="ra-grid"><label class="ra-full" title="The principal sees this task and its chat, and gets its notifications">Principal<select onchange="remAsgDraft.principal = this.value"><option value="">None</option>${people.map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>
+    ${user && user.level <= 1 ? `<label>&#11088; Points on time<input type="number" placeholder="0" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"></label><label>Points if late<input type="number" placeholder="0" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></label>` : ''}</div>
+    <label class="field-req-pick ra-myday" title="Also put it in your My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked"> &#9728;&#65039; Add to my My Day</label>
     <div class="report-bar" style="margin:4px 0"><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>`;
 }
 
@@ -8489,7 +8617,7 @@ function clockPicker(prefix, value, onchange) {
   const opt = (vals, cur) => vals.map(v => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${v}</option>`).join('');
   return `<span class="clock-pick">
     <select id="${prefix}_h" onchange="${onchange}">${opt([1,2,3,4,5,6,7,8,9,10,11,12], p.h)}</select>
-    <select id="${prefix}_m" onchange="${onchange}">${opt(['00','15','30','45'], p.m)}</select>
+    <select id="${prefix}_m" onchange="${onchange}">${opt(['00','15','30','45'].concat(['00','15','30','45'].indexOf(String(p.m)) === -1 && p.m !== undefined && p.m !== '' ? [String(p.m)] : []), p.m)}</select>
     <select id="${prefix}_ap" onchange="${onchange}">${opt(['AM','PM'], p.ap)}</select>
   </span>`;
 }
@@ -13173,7 +13301,7 @@ function renderAssignForm() {
       <option value="shared"${d.mode === 'shared' ? ' selected' : ''}>One person finishing closes it for everyone</option>
     </select></div>` : ''}
     <div class="report-bar"><label class="inline-label">Priority <select onchange="asSet('priority', this.value)">${ASSIGN_PRIORITIES.map(p => `<option${d.priority === p ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
-      ${PROJECTS.length > 1 ? `<label class="inline-label">Project <select onchange="asSet('project', this.value)"><option value=""${d.project ? '' : ' selected'}>Pick a project</option>${PROJECTS.filter(p => p.active !== false || p.id === d.project).map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select></label>` : ''}</div>
+      ${PROJECTS.length > 0 ? `<label class="inline-label">Project <select onchange="asSet('project', this.value)"><option value=""${d.project ? '' : ' selected'}>Pick a project</option>${PROJECTS.filter(p => p.active !== false || p.id === d.project).map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select></label>` : ''}</div>
     <div class="owner-grid" style="margin-top:6px;"><label class="owner-pick${d.repeat ? ' on' : ''}"><input type="checkbox"${d.repeat ? ' checked' : ''} onchange="assignDraft.repeat = this.checked; renderAssignForm()"> Repeat on a schedule</label></div>
     ${d.repeat ? `<div class="schedule-box">
       <div class="report-bar">
