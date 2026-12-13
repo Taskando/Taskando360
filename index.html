@@ -1818,6 +1818,10 @@ body.fab-open .fab-lbl, body.fab-open .fab-rem-lbl { opacity: 1; transform: none
 .duty-na { color: #1a1a1a; } .duty-aw { color: #98a2b3; font-weight: 600; }
 .asg-ico { width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -0.2em; display: inline-block; }
 .rem-tab .asg-ico { width: 26px; height: 26px; vertical-align: middle; }
+.pend-selbtn { margin-left: 8px; } .pend-selbtn.on { background: #eef6f2; border-color: #9ccbb8; }
+.pend-selbar { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-left: 8px; font-size: 0.85rem; font-weight: 700; }
+.pend-selbar .btn.arm { background: #b42318; border-color: #b42318; color: #fff; }
+.case-chip.picked { position: relative; padding-right: 22px; outline: 3px solid var(--pine, #24533a); outline-offset: 1px; background: #e7f3ec; } .case-chip.picked::after { content: "\2713"; position: absolute; top: 2px; right: 6px; font-weight: 900; color: var(--pine, #24533a); }
 .chip-ic { display: inline-block; margin-left: 4px; cursor: pointer; opacity: 0.55; font-size: 0.85rem; } .chip-ic:hover, .chip-ic.on { opacity: 1; }
 .rem-eye { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; } .rem-eye.on { background: #eef6f2; border-color: #9ccbb8; }
 .rem-ic.sun { color: #b54708; } .rem-ic.sun.on { background: #fffaeb; border-radius: 6px; }
@@ -9327,14 +9331,76 @@ function renderPendingStrip() {
 
   section.classList.remove('hidden');
   strip.classList.remove('hidden');
-  head.innerText = items.length === 1
-    ? '1 case waiting on ' + currentTask
-    : items.length + ' cases waiting on ' + currentTask;
+  const canSel = items.length > 1 && items.some(p => p.pendingId && !p.recurring);
+  if (!canSel) pendSelMode = false;
+  Object.keys(pendSel).forEach(k => { if (!items.some(p => p.pendingId === k)) delete pendSel[k]; });
+  const nSel = Object.keys(pendSel).length;
+  head.innerHTML = escapeHtml(items.length === 1 ? '1 case waiting on ' + currentTask : items.length + ' cases waiting on ' + currentTask)
+    + (canSel ? ` <button class="btn btn-small pend-selbtn${pendSelMode ? ' on' : ''}" onclick="pendSelToggle()">${pendSelMode ? 'Cancel select' : '&#9745; Select'}</button>` : '')
+    + (pendSelMode ? `<span class="pend-selbar"><span>${nSel} selected</span><button class="btn btn-small" onclick="pendSelAll()">${nSel === items.filter(p => p.pendingId && !p.recurring).length ? 'Unselect all' : 'Select all'}</button>${nSel ? `<button class="btn btn-small btn-primary" id="pend-done-btn" onclick="pendBulk('done', this)">&#10003; Done ${nSel}</button>${user && user.level === 0 ? `<button class="btn btn-small" id="pend-close-btn" onclick="pendBulk('close', this)" title="Take them off this task without saving an entry">&#10005; Close ${nSel}</button>` : ''}` : '<span class="report-meta">Tap the tiles to pick them</span>'}</span>` : '');
 
   list.innerHTML = items.map((p, i) => `
-    <span class="case-chip${caseTagClass(p)}${p.important ? ' imp' : ''}${p.mandatory ? ' must' : ''}${p.hold ? ' hold' : ''}" onclick="fillKeysFromPendingId('${escapeHtml(p.pendingId || '')}', ${i})" data-tip="${escapeHtml(pendingTip(p))}">
+    <span class="case-chip${caseTagClass(p)}${p.important ? ' imp' : ''}${p.mandatory ? ' must' : ''}${p.hold ? ' hold' : ''}${pendSelMode && pendSel[p.pendingId] ? ' picked' : ''}" onclick="${pendSelMode ? `pendSelPick('${escapeHtml(p.pendingId || '')}')` : `fillKeysFromPendingId('${escapeHtml(p.pendingId || '')}', ${i})`}" data-tip="${escapeHtml(pendingTip(p))}">
       ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${(p.info || []).length ? '<span class="chip-ic" title="' + escapeHtml((p.info || []).map(x => x[0] + ': ' + x[1]).join(' · ')) + ' (click the tile to see it)">&#8505;</span>' : ''}${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
     </span>`).join('');
+}
+
+let pendSelMode = false, pendSel = {}, pendBulkArm = '', pendBulkT = null;
+
+function pendSelToggle() { pendSelMode = !pendSelMode; pendSel = {}; pendBulkArm = ''; renderPendingStrip(); }
+
+function pendSelPick(id) {
+  const p = pendingItems.filter(x => x.pendingId === id)[0];
+  if (!id || !p || p.recurring) return;
+  if (pendSel[id]) delete pendSel[id]; else pendSel[id] = true;
+  pendBulkArm = '';
+  renderPendingStrip();
+}
+
+function pendSelAll() {
+  const items = pendingForTask(currentTask).filter(p => p.pendingId && !p.recurring);
+  const all = items.every(p => pendSel[p.pendingId]);
+  pendSel = {};
+  if (!all) items.forEach(p => { pendSel[p.pendingId] = true; });
+  renderPendingStrip();
+}
+
+async function pendBulk(kind, btn) {
+  const sel = pendingForTask(currentTask).filter(p => pendSel[p.pendingId]);
+  if (!sel.length) return;
+  if (pendBulkArm !== kind) {
+    pendBulkArm = kind;
+    btn.innerHTML = 'Press again to ' + (kind === 'done' ? 'mark ' + sel.length + ' done' : 'close ' + sel.length);
+    btn.classList.add('arm');
+    clearTimeout(pendBulkT);
+    pendBulkT = setTimeout(() => { pendBulkArm = ''; renderPendingStrip(); }, 4000);
+    return;
+  }
+  clearTimeout(pendBulkT);
+  pendBulkArm = '';
+  btn.disabled = true;
+  btn.innerHTML = 'Working…';
+  let ok = 0;
+  const errs = [];
+  try {
+    if (kind === 'done') {
+      for (let i = 0; i < sel.length; i += 25) {
+        const chunk = sel.slice(i, i + 25);
+        const r = await apiCall('finalAddBulk', { targetStaffName: profile.name, taskName: currentTask, rows: chunk.map(p => ({ refNo: p.refNo || '', caseNo: p.caseNo || '', comment: 'Done together (selected ' + sel.length + ')' })) });
+        if (!r.ok) { errs.push(r.error || 'Could not save'); break; }
+        (r.results || []).forEach(x => { if (x.ok) ok++; else errs.push(keyLabel(chunk[x.i]) + ': ' + x.error); });
+      }
+    } else {
+      for (const p of sel) {
+        const r = await apiCall('pendingRemove', { pendingId: p.pendingId, mode: 'one' });
+        if (r.ok) ok++; else errs.push(keyLabel(p) + ': ' + (r.error || 'Could not close'));
+      }
+    }
+  } catch (e) { errs.push('Network error'); }
+  pendSel = {};
+  pendSelMode = false;
+  toast((kind === 'done' ? ok + ' marked done' : ok + ' closed') + (errs.length ? ' · ' + errs.length + ' could not: ' + errs.slice(0, 2).join('; ') : '.'), !!errs.length);
+  loadPending();
 }
 
 let rmCaseId = null;
