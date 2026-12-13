@@ -3345,7 +3345,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R66";
+const APP_VERSION = "R67";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -6559,7 +6559,8 @@ function impDutyHtml(B) {
   B.shown.forEach(g => {
     if (g.st.length && g.st.every(st => /already\s*rec|cancel/i.test(st))) return;
     const amt = impRepVal(g, M.amt), n = Number(String(amt).replace(/[^0-9.\-]/g, ''));
-    const bl = impRepVal(g, M.bl), payto = impRepVal(g, M.payto), to = impRepVal(g, M.to);
+    const bl = impRepVal(g, M.bl), to = impRepVal(g, M.to);
+    const payto = impRepVal(g, M.payto) || impRepVal(g, (impRepData.payerIds || []).map(x => 'field:' + x).join('||'));
     const d1 = pd(impRepVal(g, M.d1)), d2 = pd(impRepVal(g, M.d2)), eta = pd(impRepVal(g, M.eta));
     if (!amt && !bl && !d1 && !d2) return;
     const arrived = eta ? eta <= today : true;
@@ -6571,8 +6572,8 @@ function impDutyHtml(B) {
       rows.push({
         head: (bl ? bl4(bl) + ' | ' : '') + (g.title || g.name), duty: (amt ? (isNaN(n) || !n ? amt : impDutyM(n)) : '') + (payto ? ' | ' + payto : ''), dutyN: isNaN(n) ? 0 : n,
         cont: v(r, C.each) || v(r, C.main), to: to, model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
-        d1: d1 ? dm(d1) : (arrived ? 'Awaited' : 'Not Arrived'), d1s: d1 ? d1.getTime() : 9e15, d1ok: !!d1,
-        d2: d2 ? dm(d2) : (d1 ? 'Awaited' : ''), d2s: d2 ? d2.getTime() : 9e15, d2ok: !!d2,
+        d1: d1 ? dm(d1) : (arrived ? 'Awaited' : 'Not Arrived'), d1s: d1 ? d1.getTime() : 9e15, d1ok: !!d1, d1Days: d1 ? Math.round((today - d1) / 86400000) : null,
+        d2: d2 ? dm(d2) : (d1 ? 'Awaited' : ''), d2s: d2 ? d2.getTime() : 9e15, d2ok: !!d2, d2Days: d2 ? Math.round((today - d2) / 86400000) : null,
         eta: eta ? dm(eta) : '', etas: eta ? eta.getTime() : 9e15, etaDays: eta ? Math.round((today - eta) / 86400000) : null,
         next: next ? next.getTime() : 9e15, gk: g.name
       });
@@ -6581,14 +6582,15 @@ function impDutyHtml(B) {
   if (!impTblSort.duty) rows.sort((a, b) => a.next - b.next || a.etas - b.etas || a.head.localeCompare(b.head) || a.cont.localeCompare(b.cont));
   let lastC = null, band = 0;
   rows.forEach(x => { const k = x.gk + '|' + x.cont; if (k !== lastC) { band++; lastC = k; } x._cls = band % 2 ? 'duty-a' : 'duty-b'; });
-  const dt = (x, k) => x[k + 'ok'] ? `<b>${escapeHtml(x[k])}</b>` : x[k] ? `<b class="${x[k] === 'Not Arrived' ? 'duty-na' : 'duty-aw'}">${escapeHtml(x[k])}</b>` : '';
+  const dt = (x, k) => x[k + 'ok'] ? `<b>${escapeHtml(x[k])}</b>${x[k + 'Days'] > 0 ? ` <small class="band-late">(${x[k + 'Days']}d)</small>` : ''}` : x[k] ? `<b class="${x[k] === 'Not Arrived' ? 'duty-na' : 'duty-aw'}">${escapeHtml(x[k])}</b>` : '';
+  const dx = (x, k) => x[k] + (x[k + 'ok'] && x[k + 'Days'] > 0 ? ' (' + x[k + 'Days'] + 'd)' : '');
   const cols = [
     { k: 'head', label: 'BL No | Consign', left: true },
     { k: 'duty', label: 'Duty | Payer', sv: x => x.dutyN },
     { k: 'cont', label: 'Container', cls: 'duty-c' }, { k: 'to', label: 'Towards', cls: 'duty-c' }, { k: 'model', label: 'Model No', cls: 'duty-c' },
     { k: 'fr', label: 'FR', num: true, cls: 'duty-c' }, { k: 'bb', label: 'BB', num: true, cls: 'duty-c' }, { k: 'total', label: 'Total', num: true, cls: 'duty-c' },
-    { k: 'd1', label: '1st', sv: x => x.d1s, html: x => dt(x, 'd1'), cls: 'duty-d' },
-    { k: 'd2', label: '2nd', sv: x => x.d2s, html: x => dt(x, 'd2'), cls: 'duty-d' },
+    { k: 'd1', label: '1st', sv: x => x.d1s, html: x => dt(x, 'd1'), xv: x => dx(x, 'd1'), cls: 'duty-d' },
+    { k: 'd2', label: '2nd', sv: x => x.d2s, html: x => dt(x, 'd2'), xv: x => dx(x, 'd2'), cls: 'duty-d' },
     { k: 'eta', label: 'ETA', sv: x => x.etas, html: x => x.eta ? `<b>${escapeHtml(x.eta)}</b>${x.etaDays > 0 ? ` <small class="band-late">(${x.etaDays}d)</small>` : ''}` : '', xv: x => x.eta + (x.etaDays > 0 ? ' (' + x.etaDays + 'd)' : ''), cls: 'duty-d' }
   ];
   const nCons = new Set(rows.map(x => x.gk)).size;
