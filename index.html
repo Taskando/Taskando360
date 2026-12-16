@@ -3345,7 +3345,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R67";
+const APP_VERSION = "R68";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -3600,7 +3600,9 @@ function dashStartTimer() {
   }, 120000);
 }
 
+let pendLastLoad = 0;
 document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && user && !finalQ.length && Date.now() - pendLastLoad > 30000) { pendLastLoad = Date.now(); loadPending(); }
   if (document.hidden || dashScreenMode) return;
   const el = document.getElementById('form-dash');
   if (!el || el.classList.contains('hidden') || dashLoading) return;
@@ -9340,6 +9342,7 @@ function writePendingCache() {
 async function loadPending() {
   if (!user) return;
   try {
+    pendLastLoad = Date.now();
     const result = await apiCall('pendingList', { taskNames: visibleTaskNames() });
     if (result.ok) applyPendingResult(result);
   } catch (e) {
@@ -9350,7 +9353,11 @@ async function loadPending() {
 function applyPendingResult(result) {
   {
     {
-      pendingItems = (result.items || []).filter(x => !finalInflight[[x.taskName, String(x.refNo || '').trim().toLowerCase(), String(x.caseNo || '').trim().toLowerCase()].join('|')]);
+      const kOf = x => [x.taskName, String(x.refNo || '').trim().toLowerCase(), String(x.caseNo || '').trim().toLowerCase()].join('|');
+      pendingItems = (result.items || []).filter(x => !finalInflight[kOf(x)]);
+      const realK = {};
+      pendingItems.forEach(x => { realK[kOf(x)] = true; });
+      pendingItems = pendingItems.concat(finalOptAll().filter(x => !realK[kOf(x)] && !finalInflight[kOf(x)]));
       if (wantPendingId && currentTask) {
         const wp = pendingItems.filter(x => x.pendingId === wantPendingId)[0];
         wantPendingId = '';
@@ -11509,7 +11516,30 @@ function savedMessage(result) {
 }
 
 let savingEntry = false;
-let finalQ = [], finalQBusy = false, finalInflight = {};
+let finalQ = [], finalQBusy = false, finalInflight = {}, finalOpt = {};
+
+function chainGuessNext(taskName) {
+  const out = [];
+  for (const c of allChains) {
+    const steps = c.steps || [];
+    let s = -1, me = null;
+    for (let k = 0; k < steps.length; k++) { const m = (steps[k] || []).filter(x => x.task === taskName)[0]; if (m) { s = k; me = m; break; } }
+    if (s < 0) continue;
+    const key = c.key || {};
+    if ((key.jumps || []).some(j => j.after === taskName) || (key.offRules || []).length) return [];
+    if (me.optional || s + 1 >= steps.length) return [];
+    if (steps[s].some(x => x.task !== taskName && !x.optional)) return [];
+    steps[s + 1].forEach(x => { const t = taskByName(x.task); if (t && t.active !== false && out.indexOf(x.task) === -1) out.push(x.task); });
+    return out;
+  }
+  return out;
+}
+
+function finalOptAll() {
+  let out = [];
+  Object.keys(finalOpt).forEach(k => { out = out.concat(finalOpt[k]); });
+  return out;
+}
 
 function finalQBadge() {
   let b = document.getElementById('save-q');
@@ -11532,6 +11562,9 @@ async function finalQRun() {
         catch (e) { tries++; if (tries >= 3) { result = { ok: false, error: 'No internet connection' }; break; } await new Promise(r => setTimeout(r, 1500 * tries)); }
       }
       finalQ.shift();
+      const optMine = finalOpt[job.id] || [];
+      delete finalOpt[job.id];
+      if (!result || result.cancelled || !result.ok) pendingItems = pendingItems.filter(x => optMine.indexOf(x) === -1);
       finalInflight[job.k] = (finalInflight[job.k] || 1) - 1;
       if (finalInflight[job.k] <= 0) delete finalInflight[job.k];
       if (!result || result.cancelled || !result.ok) {
@@ -11598,7 +11631,12 @@ async function saveDynamicEntry(type) {
       const was = pendingItems.filter(x => x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]);
       pendingItems = pendingItems.filter(x => was.indexOf(x) === -1);
       finalInflight[kStr] = (finalInflight[kStr] || 0) + 1;
-      finalQ.push({ payload: payload, was: was, k: kStr, label: values.refNo || values.caseNo || currentTask, usedPartial: usedPartial, task: currentTask });
+      const jobId = 'j' + Date.now() + Math.random().toString(36).slice(2, 6);
+      const base = was[0] || {};
+      const opt = chainGuessNext(currentTask).map((t, i) => ({ pendingId: 'opt_' + jobId + '_' + i, taskName: t, refNo: values.refNo || '', caseNo: values.caseNo || '', createdAt: '', createdBy: user.staffName, customerName: base.customerName || '', customerMobile: base.customerMobile || '', inputs: base.inputs || '', corporate: base.corporate || '', important: !!base.important, assignedTo: values.assignNext || '', arrivedMs: Date.now(), optimistic: true }));
+      finalOpt[jobId] = opt;
+      pendingItems = pendingItems.concat(opt);
+      finalQ.push({ id: jobId, payload: payload, was: was, k: kStr, label: values.refNo || values.caseNo || currentTask, usedPartial: usedPartial, task: currentTask });
       clearDynamicForm(task);
       showCaseInfo(null);
       setPartialEditing(null);
