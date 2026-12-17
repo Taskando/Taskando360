@@ -1973,6 +1973,31 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 .save-q { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9000; background: #24533a; color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
 .save-q-dot { width: 8px; height: 8px; border-radius: 50%; background: #f5d68a; animation: saveq 0.9s ease-in-out infinite alternate; }
 @keyframes saveq { from { opacity: 0.3; } to { opacity: 1; } }
+
+.hp-ids-bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
+.hp-ids-tick { width: 18px; height: 18px; margin: 0 4px 0 0; flex: none; accent-color: #24533a; }
+.hp-slip.sel { background: #eef6f0; }
+
+.asg-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.asg-actf { background: #f7faf8; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 6px 0; display: flex; flex-direction: column; gap: 8px; }
+.asg-actf input[type="text"], .asg-actf textarea { margin: 0; }
+.asg-actf .report-bar { margin: 0; }
+.asg-req { background: #fff7e0; border: 1px solid #f2d27a; border-radius: 10px; padding: 8px 10px; margin: 8px 0 4px; font-size: 0.86rem; }
+.asg-req-b { display: inline-flex; gap: 6px; margin-left: 6px; }
+.asg-req-pill { background: #fff1c2; color: #8a5a00; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; }
+
+.field-list-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; flex-wrap: wrap; }
+.field-grip { cursor: grab; user-select: none; font-size: 1.1rem; line-height: 1; color: #8a96a3; padding: 4px 4px; border-radius: 6px; flex: none; }
+.field-grip:hover { background: #eef2f6; color: #24533a; }
+.field-grip:active { cursor: grabbing; }
+.field-row.dragging { opacity: 0.45; }
+.field-row.drop-before { box-shadow: inset 0 3px 0 #2563eb; }
+.field-row.drop-after { box-shadow: inset 0 -3px 0 #2563eb; }
+.field-row.divider-row { background: #eaf1ff; border-left: 4px solid #2563eb; }
+.field-row.divider-row input { background: #fff; font-weight: 700; }
+.field-row.folded { padding-top: 6px; padding-bottom: 6px; }
+.shownext-ed { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.shownext-ed .owner-grid { flex-basis: 100%; }
 </style>
 </head>
 <body>
@@ -2547,9 +2572,9 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <input type="text" id="hp-q" class="report-search imp-search" placeholder="Search anything: name, ref, case, mobile, area, salesman, partner, comments" oninput="hpSearchSoon()" autocomplete="off">
 <div class="imp-row">
 <select id="hp-person" onchange="hpPersonPick()" title="Whose cases"></select>
-<button type="button" class="btn btn-small hp-ms" id="hp-br-btn" onclick="hpMsOpen('br', this)" title="Pick one or more branches">All branches &#9662;</button>
-<button type="button" class="btn btn-small hp-ms" id="hp-sa-btn" onclick="hpMsOpen('sa', this)" title="Pick one or more salesmen">All salesmen &#9662;</button>
-<select id="hp-city" onchange="renderHp()" title="City"></select>
+<button type="button" class="btn btn-small hp-ms" id="hp-br-btn" style="display:none" onclick="hpMsOpen('br', this)">All branches &#9662;</button>
+<button type="button" class="btn btn-small hp-ms" id="hp-sa-btn" style="display:none" onclick="hpMsOpen('sa', this)">All salesmen &#9662;</button>
+<select id="hp-city" style="display:none" onchange="renderHp()"></select>
 <select id="hp-sort" onchange="hpPrefsSave(); renderHp()" title="Sort"><option value="duev">Biggest due now</option><option value="bal">Biggest balance</option><option value="late">Most late first</option><option value="due">Next due first</option><option value="name">Name A-Z</option></select>
 <button class="btn btn-small" onclick="hpClear()">Clear</button>
 </div>
@@ -2615,6 +2640,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <select id="rem-show" class="report-search" style="width:auto" onchange="renderReminders()"><option value="todo">To do</option><option value="done">Done</option><option value="open">All</option></select>
 <select id="rem-group" class="report-search" style="width:auto" onchange="renderReminders()"></select>
 <select id="rem-tag" class="report-search" style="width:auto" onchange="renderReminders()"></select>
+<select id="rem-person" class="report-search" style="width:auto" title="Assignee" onchange="renderReminders()"></select>
 </div>
 <div id="rem-stagebar" class="asg-stagebar hidden"></div>
 <div id="rem-list"></div>
@@ -3345,7 +3371,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R68";
+const APP_VERSION = "R69";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -4569,7 +4595,7 @@ function renderHp() {
     hpPrefsApplied = true;
     if (pf.view && pf.view !== hpView) { hpView = pf.view; try { localStorage.setItem('tk_hpView2', hpView); } catch (e) {} }
     hpChipOff = pf.chipOff || {}; hpChipInit = true; hpShowUp = !!pf.up; hpDueF = pf.dueF || {}; hpShowClosed = !!pf.closed; hpShowExempt = !!pf.exempt;
-    hpBrSel = Array.isArray(pf.branch) ? pf.branch : pf.branch ? [pf.branch] : []; hpSaSel = Array.isArray(pf.sales) ? pf.sales : pf.sales ? [pf.sales] : []; hpFill('hp-city', 'All cities', uniq(c => c.city), pf.city || '');
+    hpBrSel = []; hpSaSel = []; hpFill('hp-city', 'All cities', uniq(c => c.city), '');
     const so = document.getElementById('hp-sort'); if (so && pf.sort) so.value = pf.sort;
     hpFill('hp-person', 'Everyone', people, pf.person !== undefined ? pf.person : (people.indexOf(d.me) !== -1 ? d.me : ''));
     hpPersonInit = true;
@@ -5056,6 +5082,35 @@ function hpSlipList() {
   return out.sort((a, b) => (b.over - a.over) || (b.days - a.days));
 }
 
+let hpIdsSel = {}, hpIdsBusy = false;
+
+function hpIdsTick(k, on) { if (on) hpIdsSel[k] = true; else delete hpIdsSel[k]; renderHpSlips(); }
+
+function hpIdsAll(on) {
+  hpIdsSel = {};
+  if (on) hpSlipList().filter(x => x.stage === 'ids').forEach(x => { hpIdsSel[x.c.cs + '|' + x.n] = true; });
+  renderHpSlips();
+}
+
+async function hpIdsMark() {
+  const keys = Object.keys(hpIdsSel);
+  if (!keys.length || hpIdsBusy) return;
+  hpIdsBusy = true;
+  const items = keys.map(k => { const i = k.lastIndexOf('|'); return { cs: k.slice(0, i), inst: k.slice(i + 1) }; });
+  toast('Marking ' + items.length + ' slip' + (items.length === 1 ? '' : 's') + '…');
+  try {
+    const r = await apiCall('hpIdsMany', { items: items });
+    if (!r.ok) { toast(r.error || 'Could not save', true); return; }
+    (r.items || []).forEach(c => { const i = hpData.cases.findIndex(x => x.cs === c.cs); if (i !== -1) hpData.cases[i] = c; });
+    if (r.ver) hpData.ver = r.ver;
+    hpIdsSel = {};
+    hpSave();
+    renderHp();
+    toast(r.n + ' marked entered in IDS.');
+  } catch (e) { toast('Network error. Not saved.', true); }
+  finally { hpIdsBusy = false; }
+}
+
 function hpCanIds() { const d = hpData; return !!(d && (d.isAdmin || d.canIds || (((d.setup || {}).slip || {}).ids || []).indexOf(d.me) !== -1)); }
 
 function renderHpSlips() {
@@ -5067,8 +5122,14 @@ function renderHpSlips() {
   const nI = L.filter(x => x.stage === 'ids').length, nF = L.filter(x => x.stage === 'file').length, nR = L.filter(x => x.over).length;
   const show = L.filter(x => hpSlipF ? x.stage === hpSlipF : x.over);
   const ci = hpCanIds();
-  const row = x => `<div class="hp-slip${x.over ? ' over' : ''}"><span class="hp-slip-k" onclick="hpSlipGo('${hpJs(x.c.cs)}')" title="Open this case"><b>${escapeHtml(x.c.ref || x.c.cs)}</b> ${escapeHtml(x.c.name || '')}</span><span>Inst ${x.n} · ${hpMoney(x.amt)}</span><span class="report-meta">recd ${escapeHtml(hpDay(x.recd))} by ${escapeHtml(x.by)}${x.idsBy ? ' · IDS ' + escapeHtml(x.idsBy) : ''}</span><span class="hp-slip-st">${x.stage === 'ids' ? '&#128190; Enter to IDS' : '&#128193; Update File'}</span><span class="hp-slip-d">${x.days} day${x.days === 1 ? '' : 's'}${x.over ? ' · minus' : ''}</span>${ci ? (x.stage === 'ids' ? `<button class="btn btn-small btn-primary" onclick="hpAct('${hpJs(x.c.cs)}', 'ids', ${x.n})">&#10003; Entered in IDS</button>` : `<button class="btn btn-small" title="Not entered after all" onclick="hpAct('${hpJs(x.c.cs)}', 'unids', ${x.n})">&#8617;</button>`) : ''}</div>`;
-  box.innerHTML = `<div class="hp-slips-box"><div class="imp-chips" style="margin:0"><b style="margin-right:6px">&#129534; Received slips</b><button class="imp-chip${hpSlipF === 'ids' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'ids' ? '' : 'ids'; renderHpSlips()">&#128190; Enter to IDS <b>${nI}</b></button><button class="imp-chip${hpSlipF === 'file' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'file' ? '' : 'file'; renderHpSlips()">&#128193; Update File <b>${nF}</b></button>${nR ? `<span class="late-badge">${nR} past ${S.grace} days</span>` : ''}</div>${show.length ? show.map(row).join('') : ''}</div>`;
+  const sk = x => x.c.cs + '|' + x.n;
+  const canTick = ci && hpSlipF === 'ids';
+  const row = x => `<div class="hp-slip${x.over ? ' over' : ''}${hpIdsSel[sk(x)] ? ' sel' : ''}">${canTick && x.stage === 'ids' ? `<input type="checkbox" class="hp-ids-tick"${hpIdsSel[sk(x)] ? ' checked' : ''} onchange="hpIdsTick('${hpJs(sk(x))}', this.checked)">` : ''}<span class="hp-slip-k" onclick="hpSlipGo('${hpJs(x.c.cs)}')" title="Open this case"><b>${escapeHtml(x.c.ref || x.c.cs)}</b> ${escapeHtml(x.c.name || '')}</span><span>Inst ${x.n} · ${hpMoney(x.amt)}</span><span class="report-meta">recd ${escapeHtml(hpDay(x.recd))} by ${escapeHtml(x.by)}${x.idsBy ? ' · IDS ' + escapeHtml(x.idsBy) : ''}</span><span class="hp-slip-st">${x.stage === 'ids' ? '&#128190; Enter to IDS' : '&#128193; Update File'}</span><span class="hp-slip-d">${x.days} day${x.days === 1 ? '' : 's'}${x.over ? ' · minus' : ''}</span>${ci ? (x.stage === 'ids' ? `<button class="btn btn-small btn-primary" onclick="hpAct('${hpJs(x.c.cs)}', 'ids', ${x.n})">&#10003; Entered in IDS</button>` : `<button class="btn btn-small" title="Not entered after all" onclick="hpAct('${hpJs(x.c.cs)}', 'unids', ${x.n})">&#8617;</button>`) : ''}</div>`;
+  Object.keys(hpIdsSel).forEach(k => { if (!L.some(x => x.stage === 'ids' && sk(x) === k)) delete hpIdsSel[k]; });
+  const idsShown = show.filter(x => x.stage === 'ids');
+  const nSel = Object.keys(hpIdsSel).length;
+  const bulk = canTick && idsShown.length ? `<div class="hp-ids-bulk"><label class="field-req-pick"><input type="checkbox"${nSel && nSel === idsShown.length ? ' checked' : ''} onchange="hpIdsAll(this.checked)"> Select all</label><button class="btn btn-small btn-primary" ${nSel ? '' : 'disabled'} onclick="hpIdsMark()">&#10003; Mark ${nSel || ''} entered in IDS</button>${ci && !canTick ? '' : ''}</div>` : (ci && nI && hpSlipF !== 'ids' ? `<div class="hp-ids-bulk"><button class="btn btn-small" onclick="hpSlipF = 'ids'; renderHpSlips()">&#9745; Tick many to mark entered in IDS</button></div>` : '');
+  box.innerHTML = `<div class="hp-slips-box"><div class="imp-chips" style="margin:0"><b style="margin-right:6px">&#129534; Received slips</b><button class="imp-chip${hpSlipF === 'ids' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'ids' ? '' : 'ids'; renderHpSlips()">&#128190; Enter to IDS <b>${nI}</b></button><button class="imp-chip${hpSlipF === 'file' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'file' ? '' : 'file'; renderHpSlips()">&#128193; Update File <b>${nF}</b></button>${nR ? `<span class="late-badge">${nR} past ${S.grace} days</span>` : ''}</div>${bulk}${show.length ? show.map(row).join('') : ''}</div>`;
 }
 
 function hpSlipGo(cs) {
@@ -6392,8 +6453,9 @@ function impCostHtml(B) {
     });
   });
   if (!all.length) return `<div class="report-meta">No consignment has passed <b>${escapeHtml(task)}</b> yet (with these filters).</div>`;
-  const n = k => all.filter(x => x.st === k).length;
-  const rows = all.filter(x => !impCostF || x.st === impCostF);
+  const inF = (x, k) => k === 'any' ? x.bal > 0 : x.st === k;
+  const n = k => all.filter(x => inF(x, k)).length;
+  const rows = all.filter(x => !impCostF || inF(x, impCostF));
   rows.forEach(x => { x._tint = x.st === 'pend' ? '#fdecec' : x.st === 'part' ? '#fff4d6' : '#e6f6ec'; });
   const qh = oc >= 0 ? impData.headers[oc] : 'Qty';
   const seen = {};
@@ -6408,7 +6470,7 @@ function impCostHtml(B) {
     { k: 'bal', label: 'Balance', num: true, html: x => `<b class="imp-bal${x.bal < 0 ? ' neg' : x.bal === 0 && x.qty ? ' zero' : ''}">${x.qty || x.p !== null ? x.bal : ''}</b>` }
   ];
   return `<div class="report-meta" style="margin-bottom:6px">${groups.length} consignments passed <b>${escapeHtml(task)}</b> · Balance = ${escapeHtml(qh)} (costing) − Purchases</div>` +
-    impTblHtml('cost', 'Purchase Balance', cols, rows, chip('pend', 'Fully pending') + chip('part', 'Partial pending') + chip('recd', 'Fully received'),
+    impTblHtml('cost', 'Purchase Balance', cols, rows, chip('any', '&#9203; Pending') + chip('pend', 'Fully pending') + chip('part', 'Partial pending') + chip('recd', 'Fully received'),
       `<tfoot><tr><td class="left"><b>Total</b></td><td colspan="3"></td><td><b>${tq}</b></td><td><b>${tp}</b></td><td><b>${tq - tp}</b></td></tr></tfoot>`);
 }
 
@@ -6475,6 +6537,9 @@ function impShipHtml(B) {
   const H = (impData.headers || []).map(x => String(x).trim().toLowerCase());
   const yc = H.findIndex(x => /^\s*yasir/.test(x));
   const M = impRepData.map.ship || {};
+  const sc = re => H.findIndex(x => re.test(x));
+  const sEtd = sc(/^etd$/), sEta = sc(/^eta$/), sAdv = sc(/^adv(ance)?$/), sFin = sc(/^final$/);
+  const sd = (r, j) => { if (j < 0) return ''; const x = r[j]; if (x === undefined || x === null || x === '' || x === 0 || x === '0') return ''; if (typeof x === 'number' && x > 30000 && x < 80000) { const d = new Date(Math.round((x - 25569) * 86400000)); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); } const d2 = impAnyDate(x); return d2 ? d2.getFullYear() + '-' + String(d2.getMonth() + 1).padStart(2, '0') + '-' + String(d2.getDate()).padStart(2, '0') : String(x).trim(); };
   const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
   const rank = st => { const i = IMP_SHIP_ORDER.indexOf(st.toLowerCase()); return i === -1 ? 50 + impStatusRank(st) : i; };
   const lines = [];
@@ -6483,7 +6548,7 @@ function impShipHtml(B) {
     if (!st || /already\s*rec|cancel/i.test(st)) return;
     const fr = oc >= 0 ? Number(r[oc]) || 0 : 0, bb = yc >= 0 ? Number(r[yc]) || 0 : 0;
     lines.push({ st: st, rk: rank(st), cons: v(r, C.group) || g.title || g.name, sup: v(r, C.supplier), product: v(r, C.product), model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
-      adv: impRepVal(g, M.adv), fin: impRepVal(g, M.final), etd: impRepDate(impRepVal(g, M.etd)), eta: impRepDate(impRepVal(g, M.eta)), etaRaw: impRepVal(g, M.eta), etdRaw: impRepVal(g, M.etd), cont: v(r, C.each) || v(r, C.main), bm: v(r, C.bm) });
+      adv: impRepVal(g, M.adv) || impRepDate(sd(r, sAdv)), fin: impRepVal(g, M.final) || impRepDate(sd(r, sFin)), etd: impRepDate(impRepVal(g, M.etd) || sd(r, sEtd)), eta: impRepDate(impRepVal(g, M.eta) || sd(r, sEta)), etaRaw: impRepVal(g, M.eta) || sd(r, sEta), etdRaw: impRepVal(g, M.etd) || sd(r, sEtd), cont: v(r, C.each) || v(r, C.main), bm: v(r, C.bm) });
   }));
   const sts = Array.from(new Set(lines.map(x => x.st))).sort((a, b) => rank(a) - rank(b));
   const chips = sts.map(st => `<button class="imp-chip ${impStatusClass(st)}${impShipOff[st] ? '' : ' on'}" onclick="impShipOff['${hpJs(st)}'] = !impShipOff['${hpJs(st)}']; renderImports()">${escapeHtml(st)} <b>${lines.filter(x => x.st === st).length}</b></button>`).join('');
@@ -6540,6 +6605,7 @@ function impAnyDate(x) {
   m = t.match(/^([a-z]{3})[a-z]*[\s\-]+(\d{1,2})[\s,]+(\d{4})/i);
   if (m && MON[m[1].toLowerCase()] !== undefined) return new Date(+m[3], MON[m[1].toLowerCase()], +m[2]);
   if (/^\d{12,14}$/.test(t)) { const d = new Date(+t); d.setHours(0, 0, 0, 0); return d; }
+  if (!/\b(19|20)\d{2}\b/.test(t) || /^[a-z]+\s*\d{1,3}$/i.test(t)) return null;
   const g = new Date(t);
   if (!isNaN(g.getTime()) && g.getFullYear() > 2000) { g.setHours(0, 0, 0, 0); return g; }
   return null;
@@ -6745,14 +6811,14 @@ async function loadReminders() {
 }
 
 function newRemDraft() {
-  return { id: '', title: '', notes: '', group: '', tags: '', priority: 'Normal', date: '', time: '', allDay: true, repeatOn: false, repeat: { freq: 'weekly', every: 1, days: [new Date().getDay()], until: '' }, remind: '' };
+  return { id: '', title: '', notes: '', group: '', tags: '', priority: 'Normal', date: '', time: '', allDay: true, repeatOn: false, repeat: { freq: 'weekly', every: 1, days: [new Date().getDay()], until: '' }, remind: '', nag: '' };
 }
 
 function remEdit(id) {
   const x = id ? (remData.items || []).filter(i => i.id === id)[0] : null;
   const d = newRemDraft();
   if (x) {
-    Object.assign(d, { id: x.id, title: x.title, notes: x.notes, group: x.group, tags: x.tags.join(', '), priority: x.priority, allDay: x.allDay, remind: x.remindMins === null ? '' : String(x.remindMins) });
+    Object.assign(d, { id: x.id, title: x.title, notes: x.notes, group: x.group, tags: x.tags.join(', '), priority: x.priority, allDay: x.allDay, remind: x.remindMins === null ? '' : String(x.remindMins), nag: x.nagMins ? String(x.nagMins) : '' });
     if (x.dueMs) {
       const t = new Date(x.dueMs);
       d.date = ymdLocal(t);
@@ -7047,6 +7113,7 @@ function renderRemEditor() {
       ${d.allDay ? '' : `<label class="inline-label">Time ${clockPicker('rem_t', d.time || '10:00 AM', "remSet('time', readClock('rem_t'))")}</label>`}` : '<span class="report-meta">No date: it stays on your list until you tick it.</span>'}
     </div>
     ${d.date ? `<div class="report-bar">
+      ${nagSelect(d.nag, "remSet('nag', this.value)")}
       <label class="inline-label">Phone reminder <select onchange="remSet('remind', this.value)">${[['', 'None'], ['0', d.allDay ? 'In the morning (9 AM)' : 'At the time'], ['15', '15 minutes before'], ['60', '1 hour before'], ['1440', '1 day before'], ['10080', '1 week before']].map(o => `<option value="${o[0]}"${d.remind === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <label class="field-req-pick"><input type="checkbox"${d.repeatOn ? ' checked' : ''} onchange="remSet('repeatOn', this.checked, true)"> Repeat</label>
       ${d.repeatOn ? `<select style="width:auto;margin:0" onchange="remRepSet('freq', this.value, true)">${[['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly']].map(o => `<option value="${o[0]}"${rp.freq === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>
@@ -7078,7 +7145,7 @@ async function saveRem() {
   const btn = document.getElementById('btn-rem-save');
   btn.disabled = true;
   try {
-    const r = await apiCall('remSave', { steps: d.id ? undefined : String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), id: d.id, title: d.title.trim(), notes: d.notes, group: d.group, tags: d.tags, priority: d.priority, dueMs: dueMs, allDay: !!(d.date && d.allDay), repeat: d.date && d.repeatOn ? d.repeat : null, remindMins: d.date ? d.remind : '' });
+    const r = await apiCall('remSave', { steps: d.id ? undefined : String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), id: d.id, title: d.title.trim(), notes: d.notes, group: d.group, tags: d.tags, priority: d.priority, dueMs: dueMs, allDay: !!(d.date && d.allDay), repeat: d.date && d.repeatOn ? d.repeat : null, remindMins: d.date ? d.remind : '', nagMins: d.date ? d.nag || '' : '' });
     if (!r.ok) { btn.disabled = false; return toast(r.error || 'Could not save', true); }
     toast(d.id ? 'Saved.' : 'Reminder added.');
     if (!d.id && d.myDay && r.item && remData) myDayToggle('r:' + r.item.id);
@@ -7259,7 +7326,7 @@ function asgRemHtml(a, byMe, ro) {
   const open = !!asgOpenMap[a.id];
   const who = 'Executor ' + (a.by || 'Jawad') + ' · Performer ' + (a.people || []).join(', ') + (a.principal ? ' · Principal ' + a.principal : '');
   const pn = a.projectName || ((typeof PROJECTS !== 'undefined' ? PROJECTS : []).filter(p => p.id === a.project)[0] || {}).name || '';
-  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${pn ? `<span class="asg-proj" title="Project">${escapeHtml(pn)}</span> ` : ''}${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${pn ? `<span class="asg-proj" title="Project">${escapeHtml(pn)}</span> ` : ''}${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}${a.req ? ' <span class="asg-req-pill" title="Asks for more time">&#9203; more time?</span>' : ''}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div class="asg-actbox" id="asg-actbox-${id}">${asgActsHtml(a, false)}</div><div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
 }
 
 async function asgStage(id, stage, reason) {
@@ -7273,7 +7340,7 @@ async function asgStage(id, stage, reason) {
 }
 
 function asgPatch(id, item, gone) {
-  [remData && remData.assigned, remData && remData.byMe, assignData && assignData.items].forEach(L => {
+  [remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone, assignData && assignData.items].forEach(L => {
     if (!L) return;
     const i = L.findIndex(x => x.id === id);
     if (i === -1) return;
@@ -7346,6 +7413,7 @@ function renderRemAsgForm() {
     <textarea rows="2" class="steps-in" placeholder="Steps (optional, one per line)" oninput="remAsgDraft.steps = this.value">${escapeHtml(d.steps || '')}</textarea>
     <div class="ra-grid"><label class="ra-full" title="The principal sees this task and its chat, and gets its notifications">Principal<select onchange="remAsgDraft.principal = this.value"><option value="">None</option>${people.map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>
     ${user && user.level <= 1 ? `<label>&#11088; Points on time<input type="number" placeholder="0" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"></label><label>Points if late<input type="number" placeholder="0" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></label>` : ''}</div>
+    ${nagSelect(d.nag, "remAsgDraft.nag = this.value")}
     <label class="field-req-pick ra-myday" title="Also put it in your My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked"> &#9728;&#65039; Add to my My Day</label>
     <div class="report-bar" style="margin:4px 0"><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>`;
 }
@@ -7374,7 +7442,7 @@ async function remAsgSave() {
   const cp = currentProject && currentProject !== ADMIN_PROJECT && PROJECTS.some(p => p.id === currentProject) ? currentProject : '';
   const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
   const payload = { id: '', title: d.title.trim(), notes: d.notes, people: d.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: d.priority || 'Normal',
-    project: d.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null,
+    project: d.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: d.nag ? { mode: 'before', mins: 0, every: Number(d.nag) } : null,
     points: (on || late) && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: on, ad: 0, ah: 0, ap: 0, lp: late } : null,
     steps: String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), principal: d.principal || '', myDay: !!d.myDay };
   const b = document.getElementById('ra-save'); if (b) b.disabled = true;
@@ -7458,6 +7526,8 @@ async function subAct(key, what, sid, input) {
     const r = await apiCall('subAct', { key: key, what: what, sid: sid, text: text });
     if (!r.ok) return toast(r.error || 'Could not save', true);
     subsMem[key] = r.items || [];
+    const ma0 = /^asg:(.+)$/.exec(key);
+    if (ma0 && r.comments) { [remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone, assignData && assignData.items, asgMineCache].forEach(L => (L || []).forEach(y => { if (y.id === ma0[1]) { y.comments = r.comments; y.subs = subsMem[key]; } })); try { asgCmtsRefresh(ma0[1]); } catch (e) {} }
     const el = document.getElementById(subsKeyId(key));
     if (el) el.outerHTML = subsHtml(key, subsMem[key], true);
     const m = /^rem:(.+)$/.exec(key);
@@ -7568,18 +7638,22 @@ function renderReminders() {
   fillSelect('rem-tag', remData.tags, 'All tags');
   const list = remFiltered();
   const box = document.getElementById('rem-list');
+  const ppl = uniqueSorted([].concat.apply([], [].concat(remData.assigned || [], remData.byMe || [], remData.watch || [], remData.myDone || []).map(a => a.people || [])));
+  fillSelect('rem-person', ppl, 'All assignees');
+  const pf = valOf('rem-person');
+  const pOk = a => !pf || (a.people || []).indexOf(pf) !== -1;
   asgHiddenMap = remData.asgHidden || asgHiddenMap || {};
   const assAll = (remData.assigned || []).filter(a => !valOf('rem-group') && !valOf('rem-tag') && valOf('rem-show') !== 'done' && (!remDayPick || (a.dueMs && (a.occurrence || ymdLocal(new Date(a.dueMs))) === remDayPick)));
   const rq0 = String(valOf('rem-q') || '').toLowerCase();
-  const ass = (remShowHidden ? assAll : assAll.filter(a => !(asgHiddenMap[a.id] > Date.now()))).filter(a => !rq0 || (a.title + ' ' + (a.by || '') + ' ' + (a.notes || '')).toLowerCase().indexOf(rq0) !== -1);
+  const ass = (remShowHidden ? assAll : assAll.filter(a => !(asgHiddenMap[a.id] > Date.now()))).filter(a => !rq0 || (a.title + ' ' + (a.by || '') + ' ' + (a.notes || '')).toLowerCase().indexOf(rq0) !== -1).filter(pOk);
   const nHid = remFilteredAll().filter(remIsHidden).length + assAll.filter(a => asgHiddenMap[a.id] > Date.now()).length;
   const order = ['Overdue', 'Today', 'Tomorrow', 'This week', 'Later', 'No date', 'Done'];
   const groups = {};
   list.forEach(x => { const b = remBucket(x); (groups[b] = groups[b] || []).push(x); });
   const rq2 = String(valOf('rem-q') || '').toLowerCase(), rq2x = rq2;
-  const myDone = (remData.myDone || []).filter(a => !rq2x || (a.title + ' ' + (a.by || '')).toLowerCase().indexOf(rq2x) !== -1);
+  const myDone = (remData.myDone || []).filter(a => !rq2x || (a.title + ' ' + (a.by || '')).toLowerCase().indexOf(rq2x) !== -1).filter(pOk);
   const assHtml = asgGroupedHtml('Assigned to me', ass.concat(myDone), false);
-  const byMe = (remData.byMe || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1);
+  const byMe = (remData.byMe || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1).filter(pOk);
   const byMeHtml = asgGroupedHtml('I assigned', byMe, true);
   const ab = document.getElementById('rem-asg-btn'); if (ab) ab.classList.toggle('hidden', !remData.canAssign);
   const fl = document.getElementById('rem-filters'); if (fl) fl.classList.toggle('hidden', !remGear);
@@ -7612,7 +7686,7 @@ function renderReminders() {
     const allA = ass.concat(myDone, byMe, remData.watch || []);
     const cnt = k => allA.filter(a => asgStageKey(a) === k).length;
     if (sb) sb.innerHTML = `<button class="${!asgStageF ? 'on' : ''}" onclick="asgStageF = ''; renderReminders()">All <b>${allA.length}</b></button>` + ASG_ORDER.map(([k, n]) => cnt(k) ? `<button class="${asgStageF === k ? 'on' : ''} st-${k === 'closed' ? 'done' : k}" onclick="asgStageF = asgStageF === '${k}' ? '' : '${k}'; renderReminders()">${escapeHtml(n.replace(' · waiting to close', ''))} <b>${cnt(k)}</b></button>` : '').join('');
-    const watchHtml = asgGroupedHtml('I am principal (watching)', (remData.watch || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1), 'watch');
+    const watchHtml = asgGroupedHtml('I am principal (watching)', (remData.watch || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1).filter(pOk), 'watch');
     box.innerHTML = hidBar + assHtml + byMeHtml + watchHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
@@ -8333,6 +8407,7 @@ function normaliseField(f) {
       values: Array.isArray(f.pointsIf.values) ? f.pointsIf.values.map(String) : []
     } : null,
     showNext: !!f.showNext,
+    showNextTo: Array.isArray(f.showNextTo) ? f.showNextTo.map(String) : [],
     startsNext: !!f.startsNext,
     startsNextTime: String(f.startsNextTime || '')
   };
@@ -8756,19 +8831,50 @@ function toggleScheduleDay(i) {
   renderBuilderForm();
 }
 
+let builderFold = false, fieldDragId = '';
+
+function fieldDragStart(e, id) { fieldDragId = id; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } catch (x) {} const r = e.target.closest('.field-row'); if (r) r.classList.add('dragging'); }
+function fieldDragEnd() { fieldDragId = ''; document.querySelectorAll('.field-row.dragging, .field-row.drop-before, .field-row.drop-after').forEach(el => el.classList.remove('dragging', 'drop-before', 'drop-after')); }
+function fieldDragOver(e, id) {
+  if (!fieldDragId || fieldDragId === id) return;
+  e.preventDefault();
+  const r = e.currentTarget, b = r.getBoundingClientRect(), after = e.clientY > b.top + b.height / 2;
+  document.querySelectorAll('.field-row.drop-before, .field-row.drop-after').forEach(el => { if (el !== r) el.classList.remove('drop-before', 'drop-after'); });
+  r.classList.toggle('drop-after', after); r.classList.toggle('drop-before', !after);
+}
+function fieldDrop(e, id) {
+  e.preventDefault();
+  const from = fieldDragId;
+  const after = e.currentTarget.classList.contains('drop-after');
+  fieldDragEnd();
+  if (!from || from === id || builderIndex < 0) return;
+  const arr = builderTasks[builderIndex].fields;
+  const i = arr.findIndex(x => x.id === from);
+  if (i < 0) return;
+  const moved = arr.splice(i, 1)[0];
+  let j = arr.findIndex(x => x.id === id);
+  if (j < 0) { arr.splice(i, 0, moved); return; }
+  if (after) j++;
+  arr.splice(j, 0, moved);
+  markBuilderDirty();
+  renderBuilderForm();
+}
+function fieldDragAttrs(f) { return `ondragover="fieldDragOver(event, '${f.id}')" ondrop="fieldDrop(event, '${f.id}')" ondragleave="this.classList.remove('drop-before', 'drop-after')"`; }
+function fieldHandle(f) { return `<span class="field-grip" draggable="true" ondragstart="fieldDragStart(event, '${f.id}')" ondragend="fieldDragEnd()" title="Drag to move">&#10303;</span>`; }
+
 function renderFieldEditorList(t) {
   if (!t.fields.length) {
     return `<div class="chain-empty">No fields yet. Add Reference Number, Case Number, or anything else below.</div>`;
   }
-  return t.fields.map((f, i) => {
+  return `<div class="field-list-bar"><button type="button" class="btn btn-small" onclick="builderFold = !builderFold; renderBuilderForm()">${builderFold ? '&#8862; Expand all' : '&#8863; Collapse all'}</button><span class="report-meta">Drag &#10303; to move a field up or down.</span></div>` + t.fields.map((f, i) => {
     const nameBlock = f.locked
       ? `${escapeHtml(f.label)} <span class="search-kind">Locked</span>`
       : `<input type="text" value="${escapeHtml(f.label)}" style="margin:0; padding:6px 8px; font-size:0.85rem; width:auto; min-width:120px;"
           onblur="renameField('${f.id}', this.value)">`;
 
     if (f.type === 'divider') {
-      return `<div class="field-row divider-row">
-        <span class="field-name"><input type="text" value="${escapeHtml(f.label === 'Divider' ? '' : f.label)}" placeholder="Divider (optional heading)" style="margin:0; padding:6px 8px; font-size:0.85rem; width:auto; min-width:160px;" onblur="renameField('${f.id}', this.value || 'Divider')"></span>
+      return `<div class="field-row divider-row" ${fieldDragAttrs(f)}>
+        ${fieldHandle(f)}<span class="field-name"><input type="text" value="${escapeHtml(f.label === 'Divider' ? '' : f.label)}" placeholder="Divider (optional heading)" style="margin:0; padding:6px 8px; font-size:0.85rem; width:auto; min-width:160px;" onblur="renameField('${f.id}', this.value || 'Divider')"></span>
         <span class="search-kind">New line</span>
         <span class="chain-btns">
           <button class="chain-btn" onclick="moveBuilderField('${f.id}',-1)" title="Move up">&#9650;</button>
@@ -8780,9 +8886,9 @@ function renderFieldEditorList(t) {
     const optionsUI = (f.type === 'select' || f.type === 'checkbox')
       ? renderOptionEditor(f) : '';
 
-    return `<div class="field-row" style="flex-direction:column; align-items:stretch;">
+    return `<div class="field-row${builderFold ? ' folded' : ''}" style="flex-direction:column; align-items:stretch;" ${fieldDragAttrs(f)}>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="field-name">${nameBlock}</span>
+        ${fieldHandle(f)}<span class="field-name">${nameBlock}</span>
         <span class="search-kind">${escapeHtml(fieldTypeLabel(f.type))}</span>
         <label class="field-req-pick">
           <input type="checkbox"${f.required ? ' checked' : ''} onchange="toggleFieldRequired('${f.id}', this.checked)">
@@ -8794,9 +8900,9 @@ function renderFieldEditorList(t) {
           <button class="chain-btn" onclick="removeBuilderField('${f.id}')" title="Remove">&times;</button>
         </span>
       </div>
-      ${optionsUI}
-      ${f.key === 'assignNext' ? `<div class="builder-hint" style="margin:6px 0 0;">Shows the people who do the next task in the chain. The one picked is the only one who gets that task and its points.</div>` : ''}
-      ${(f.key === 'ref' || f.key === 'case' || f.key === 'assignNext') ? '' : renderFieldOptions(f)}
+      ${builderFold ? '' : optionsUI}
+      ${!builderFold && f.key === 'assignNext' ? `<div class="builder-hint" style="margin:6px 0 0;">Shows the people who do the next task in the chain. The one picked is the only one who gets that task and its points.</div>` : ''}
+      ${builderFold || f.key === 'ref' || f.key === 'case' || f.key === 'assignNext' ? '' : renderFieldOptions(f)}
     </div>`;
   }).join('');
 }
@@ -8886,6 +8992,7 @@ function renderFieldOptions(f) {
     ${chip(pr, `togglePointsRule('${f.id}', ${!pr})`, '&#9733;', 'Points rule', 'Give points only when this answer passes')}
     ${f.type === 'date' ? chip(f.startsNext, `toggleStartsNext('${f.id}')`, '&#9201;', 'Next task starts from this', 'The next task in the chain counts its time from this date (and the time field on this task)') : ''}
   </div>
+  ${f.showNext ? renderShowNextEditor(f) : ''}
   ${ex ? renderExitEditor(f) : ''}
   ${pr ? renderPointsRuleEditor(f) : ''}
   ${f.startsNext ? renderStartsNextEditor(f) : ''}`;
@@ -8914,10 +9021,56 @@ function setStartsNextTime(fieldId, col) {
   markBuilderDirty();
 }
 
+function tasksAheadOf(name) {
+  const out = [];
+  (allChains || []).forEach(c => {
+    const steps = c.steps || [];
+    let s0 = -1;
+    steps.forEach((st, k) => { if (s0 === -1 && (st || []).some(x => x.task === name)) s0 = k; });
+    if (s0 === -1) return;
+    steps.slice(s0 + 1).forEach(st => (st || []).forEach(x => { if (out.indexOf(x.task) === -1) out.push(x.task); }));
+  });
+  if (!out.length) builderTasks.forEach(x => { if (x.name && x.name !== name && !x.panel && out.indexOf(x.name) === -1) out.push(x.name); });
+  return out;
+}
+
+function renderShowNextEditor(f) {
+  const t = builderTasks[builderIndex];
+  const ahead = tasksAheadOf(t ? t.name : '');
+  const to = f.showNextTo || [];
+  const sel = to.length > 0;
+  return `<div class="opt-detail shownext-ed"><span class="report-meta">Show this answer on</span>
+    <label class="field-req-pick"><input type="radio" name="sn-${f.id}"${sel ? '' : ' checked'} onchange="setShowNextMode('${f.id}', false)"> All tasks ahead</label>
+    <label class="field-req-pick"><input type="radio" name="sn-${f.id}"${sel ? ' checked' : ''} onchange="setShowNextMode('${f.id}', true)"> Only the tasks I pick</label>
+    ${sel ? `<div class="owner-grid" style="margin:8px 0 0;">${ahead.map(n => `<label class="owner-pick${to.indexOf(n) !== -1 ? ' on' : ''}"><input type="checkbox"${to.indexOf(n) !== -1 ? ' checked' : ''} onchange="toggleShowNextTo('${f.id}', '${escapeHtml(n).replace(/'/g, "\\'")}', this.checked)"> ${escapeHtml(n)}</label>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function setShowNextMode(fieldId, pick) {
+  const f = builderField(fieldId);
+  if (!f) return;
+  if (!pick) f.showNextTo = [];
+  else if (!(f.showNextTo || []).length) { const t = builderTasks[builderIndex]; const a = tasksAheadOf(t ? t.name : ''); f.showNextTo = a.slice(0, 1); }
+  markBuilderDirty();
+  renderBuilderForm();
+}
+
+function toggleShowNextTo(fieldId, name, on) {
+  const f = builderField(fieldId);
+  if (!f) return;
+  const L = (f.showNextTo || []).filter(x => x !== name);
+  if (on) L.push(name);
+  if (!L.length) return toast('Pick at least one task, or choose All tasks ahead.', true);
+  f.showNextTo = L;
+  markBuilderDirty();
+  renderBuilderForm();
+}
+
 function toggleShowNext(fieldId, on) {
   const f = builderField(fieldId);
   if (!f) return;
   f.showNext = !!on;
+  if (!on) f.showNextTo = [];
   markBuilderDirty();
   renderBuilderForm();
 }
@@ -13486,6 +13639,7 @@ function renderAssignForm() {
       <label class="inline-label">by ${clockPicker('as_due', d.dueTime, "asSet('dueTime', readClock('as_due'))")}</label>`}
     </div>`}
     <div class="report-bar">
+      ${nagSelect(d.nag, "asSet('nag', this.value)")}
       <label class="inline-label">Phone reminder <select onchange="asSet('remind', this.value); renderAssignForm()">${ASSIGN_REMINDS.filter(r => !(d.repeat && r[0] === 'at')).map(r => `<option value="${r[0]}"${String(d.remind) === r[0] ? ' selected' : ''}>${r[1]}</option>`).join('')}</select></label>
       ${d.remind === 'at' && !d.repeat ? `<label class="inline-label">on <input type="date" value="${escapeHtml(d.remindDate)}" onchange="asSet('remindDate', this.value)"></label><label class="inline-label">at ${clockPicker('as_rem', d.remindTime, "asSet('remindTime', readClock('as_rem'))")}</label>` : ''}
     </div>
@@ -13698,7 +13852,7 @@ async function saveAssign() {
     priority: d.priority || 'Normal',
     project: d.project || DEFAULT_PROJECT,
     allow: !d.repeat && d.dueKind === 'allow' ? { d: asNum(d.allowD), h: asNum(d.allowH) } : null,
-    remind: d.remind === '' ? null : d.remind === 'at' ? { mode: 'at', ms: localMs(d.remindDate, d.remindTime) } : { mode: 'before', mins: Number(d.remind) },
+    remind: Object.assign(d.remind === '' ? (d.nag ? { mode: 'before', mins: 0 } : {}) : d.remind === 'at' ? { mode: 'at', ms: localMs(d.remindDate, d.remindTime) } : { mode: 'before', mins: Number(d.remind) }, d.nag ? { every: Number(d.nag) } : {}),
     principal: d.principal || '', myDay: !d.id && !!d.myDay
   };
   if (payload.allow) {
@@ -13753,6 +13907,89 @@ function chatBubble(c) {
   if (/^→ /.test(t)) return `<div class="chat-sys" title="${escapeHtml(fmtWhen(c.ms))}">${escapeHtml(c.by)} ${escapeHtml(t)}</div>`;
   const me = user && c.by === user.name;
   return `<div class="chat-b${me ? ' me' : ''}">${me ? '' : `<span class="chat-who">${escapeHtml(c.by)}</span>`}${escapeHtml(t)}<small>${escapeHtml(fmtWhen(c.ms))}</small></div>`;
+}
+
+const NAG_OPTS = [['', 'No'], ['15', 'Every 15 min'], ['30', 'Every 30 min'], ['60', 'Every hour'], ['120', 'Every 2 hours'], ['240', 'Every 4 hours'], ['1440', 'Every day']];
+function nagSelect(cur, onchange) { return `<label class="inline-label" title="Keep sending the phone alert until it is done (not between 10 PM and 8 AM)">Repeat alert <select onchange="${onchange}">${NAG_OPTS.map(o => `<option value="${o[0]}"${String(cur || '') === o[0] ? ' selected' : ''}>${o[1]}${o[0] ? ' till done' : ''}</option>`).join('')}</select></label>`; }
+
+let asgAct = {};
+
+function asgRoles(a) {
+  const me = user ? user.name : '';
+  const admin = !!(user && user.level === 0);
+  return { doer: (a.people || []).indexOf(me) !== -1, exec: a.by === me || (admin && !a.by), principal: !!a.principal && a.principal === me, admin: admin };
+}
+
+function asgActsHtml(a, ro) {
+  if (ro) return '';
+  const R = asgRoles(a), id = escapeHtml(a.id), canBoss = R.exec || R.principal || R.admin;
+  const btn = (k, t, show) => show ? `<button class="btn btn-small${asgAct[a.id] === k ? ' btn-primary' : ''}" onclick="asgActOpen('${id}', '${k}')">${t}</button>` : '';
+  let html = '';
+  if (a.req) html += `<div class="asg-req">&#9203; <b>${escapeHtml(a.req.by)}</b> asks for more time till <b>${escapeHtml(a.req.due)}</b>: ${escapeHtml(a.req.why)}${canBoss ? ` <span class="asg-req-b"><button class="btn btn-small btn-primary" onclick="asgTimeDecide('${id}', true)">&#10003; Give the time</button><button class="btn btn-small" onclick="asgTimeDecide('${id}', false)">&#10005; Refuse</button></span>` : ' <span class="report-meta">(waiting for approval)</span>'}</div>`;
+  const open = a.status === 'Open';
+  html += `<div class="asg-acts">${btn('edit', '&#9999;&#65039; Edit', canBoss && open)}${btn('time', '&#9203; Ask more time', R.doer && open && !a.req)}${btn('rem', '&#9200; Remind me', open && (R.doer || canBoss))}${btn('remall', '&#9200; Remind everyone', canBoss && open)}</div>`;
+  const k = asgAct[a.id];
+  if (k === 'edit') {
+    const dd = a.dueMs ? new Date(a.dueMs) : null;
+    html += `<div class="asg-actf"><input type="text" id="ae-t-${id}" value="${escapeHtml(a.title)}" placeholder="Title"><textarea id="ae-n-${id}" rows="2" placeholder="Notes">${escapeHtml(a.notes || '')}</textarea><div class="ra-grid">${a.recurring ? '' : `<label>Due date<input type="date" id="ae-d-${id}" value="${dd ? ymdLocal(dd) : ''}"></label><label>Time${clockPicker('ae_c_' + a.id.replace(/[^a-z0-9]/gi, ''), dd ? clockOf(dd) : '6:00 PM', '')}</label>`}<label>Priority<select id="ae-p-${id}">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === (a.priority || 'Normal') ? ' selected' : ''}>${p}</option>`).join('')}</select></label></div><div class="report-bar"><button class="btn btn-small btn-primary" onclick="asgEditSave('${id}')">Save changes</button><button class="btn btn-small" onclick="asgActOpen('${id}', '')">Cancel</button></div></div>`;
+  } else if (k === 'time') {
+    const base = new Date(Math.max(Date.now(), a.dueMs || 0) + 86400000);
+    html += `<div class="asg-actf"><div class="ra-grid"><label>New due date<input type="date" id="at-d-${id}" value="${ymdLocal(base)}"></label><label>Time${clockPicker('at_c_' + a.id.replace(/[^a-z0-9]/gi, ''), a.dueMs ? clockOf(new Date(a.dueMs)) : '6:00 PM', '')}</label></div><input type="text" id="at-w-${id}" placeholder="Why do you need more time?"><div class="report-bar"><button class="btn btn-small btn-primary" onclick="asgTimeAsk('${id}')">Send request</button><button class="btn btn-small" onclick="asgActOpen('${id}', '')">Cancel</button></div></div>`;
+  } else if (k === 'rem' || k === 'remall') {
+    const base = new Date(Date.now() + 3600000);
+    html += `<div class="asg-actf"><div class="report-meta">${k === 'remall' ? 'Every person on this task gets this reminder in their Reminders, with a phone alert.' : 'Only you get this reminder, with a phone alert.'}</div><div class="ra-grid"><label>Date<input type="date" id="ar-d-${id}" value="${ymdLocal(base)}"></label><label>Time${clockPicker('ar_c_' + a.id.replace(/[^a-z0-9]/gi, ''), clockOf(base), '')}</label></div>${nagSelect('', '')}<div class="report-bar"><button class="btn btn-small btn-primary" onclick="asgRemindSave('${id}', ${k === 'remall'})">Set reminder</button><button class="btn btn-small" onclick="asgActOpen('${id}', '')">Cancel</button></div></div>`;
+  }
+  return html;
+}
+
+function clockOf(d) { let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + String(Math.round(d.getMinutes() / 15) * 15 % 60).padStart(2, '0') + ' ' + ap; }
+
+function asgActOpen(id, k) { asgAct[id] = asgAct[id] === k ? '' : k; renderReminders(); const ma = document.getElementById('form-myassigned'); if (ma && !ma.classList.contains('hidden')) { try { renderMyAssigned(); } catch (e) {} } }
+
+function asgFindAny(id) {
+  let x = null;
+  [remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone, assignData && assignData.items, asgMineCache].forEach(L => (L || []).forEach(y => { if (y.id === id && !x) x = y; }));
+  return x;
+}
+
+async function asgActCall(action, body, okMsg) {
+  try {
+    const r = await apiCall(action, body);
+    if (!r.ok) { toast(r.error || 'Could not save', true); return false; }
+    asgAct[body.id] = '';
+    if (r.item) asgPatch(body.id, r.item, false); else if (remData) renderReminders();
+    toast(typeof okMsg === 'function' ? okMsg(r) : okMsg);
+    return true;
+  } catch (e) { toast('Network error. Not saved.', true); return false; }
+}
+
+function asgEditSave(id) {
+  const a = asgFindAny(id);
+  const cid = id.replace(/[^a-z0-9]/gi, '');
+  const d = valOf('ae-d-' + id);
+  const dueMs = a && !a.recurring && d ? localMs(d, readClock('ae_c_' + cid)) : 0;
+  if (a && !a.recurring && !dueMs) return toast('Pick the due date and time.', true);
+  if (!valOf('ae-t-' + id).trim()) return toast('Give the task a title.', true);
+  asgActCall('asgEdit', { id: id, title: valOf('ae-t-' + id).trim(), notes: valOf('ae-n-' + id), priority: valOf('ae-p-' + id), dueMs: dueMs }, r => r.changed ? 'Saved. Everyone on the task is told.' : 'Nothing changed.');
+}
+
+function asgTimeAsk(id) {
+  const cid = id.replace(/[^a-z0-9]/gi, '');
+  const dueMs = localMs(valOf('at-d-' + id), readClock('at_c_' + cid));
+  if (!dueMs) return toast('Pick the new date and time.', true);
+  if (!valOf('at-w-' + id).trim()) return toast('Write why you need more time.', true);
+  asgActCall('asgTimeReq', { id: id, dueMs: dueMs, why: valOf('at-w-' + id).trim() }, 'Sent. The executor and principal can approve it.');
+}
+
+function asgTimeDecide(id, ok) { asgActCall('asgTimeDecide', { id: id, ok: !!ok }, ok ? 'Time given. The due date is changed.' : 'Refused. They are told.'); }
+
+function asgRemindSave(id, all) {
+  const cid = id.replace(/[^a-z0-9]/gi, '');
+  const dueMs = localMs(valOf('ar-d-' + id), readClock('ar_c_' + cid));
+  if (!dueMs) return toast('Pick the date and time.', true);
+  const box = document.getElementById('asg-actbox-' + id);
+  const sel = box ? box.querySelector('.inline-label select') : null;
+  asgActCall('asgRemind', { id: id, dueMs: dueMs, forAll: !!all, nagMins: sel ? sel.value : '' }, r => 'Reminder set' + (r.n > 1 ? ' for ' + r.n + ' people' : '') + '.');
 }
 
 function asgCmtsHtml(x) {
@@ -13890,6 +14127,7 @@ function editAssign(id) {
   d.important = !!a.important;
   d.priority = a.priority || 'Normal';
   d.project = a.project || DEFAULT_PROJECT;
+  d.nag = a.remind && a.remind.every ? String(a.remind.every) : '';
   if (a.remind && a.remind.mode === 'before') d.remind = String(a.remind.mins);
   else if (a.remind && a.remind.mode === 'at') {
     d.remind = 'at';
