@@ -1998,6 +1998,61 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 .field-row.folded { padding-top: 6px; padding-bottom: 6px; }
 .shownext-ed { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .shownext-ed .owner-grid { flex-basis: 100%; }
+
+.hp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.hp-tab { border: 1px solid var(--border-strong); background: #fff; border-radius: 12px; height: 40px; padding: 0 16px; font-weight: 700; font-size: 0.86rem; color: var(--text); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.hp-tab b { background: #eef3ef; color: #24533a; border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; }
+.hp-tab.on { background: #24533a; color: #fff; border-color: #24533a; }
+.hp-tab.on b { background: #f5d68a; color: #24533a; }
+.hp-slips-ban { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.hp-grp { border: 1px solid var(--border); border-radius: 12px; margin: 8px 0; overflow: hidden; background: #fff; }
+.hp-grp-h { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #f6f9f7; cursor: pointer; }
+.hp-grp .hp-slip { margin: 0; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
+.hp-cal-strip { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.hp-cal-m { flex: none; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 4px 9px; font-size: 0.78rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.hp-cal-m small { font-weight: 500; color: var(--text-dim); }
+.hp-cal-m.now { border-color: #b7791f; }
+.hp-cal-m.on { background: #24533a; color: #fff; border-color: #24533a; } .hp-cal-m.on small { color: #f5d68a; }
+.hp-cal-head { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; flex-wrap: wrap; }
+.hp-cal-head b { font-size: 1.05rem; min-width: 150px; text-align: center; }
+.hp-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.hp-cal-w { text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; padding: 4px 0; }
+.hp-cal-c { min-height: 78px; border: 1px solid var(--border); border-radius: 10px; padding: 5px 6px; background: #fff; display: flex; flex-direction: column; gap: 1px; cursor: pointer; font-size: 0.78rem; }
+.hp-cal-c.empty { background: transparent; border: 0; cursor: default; }
+.hp-cal-c.has { background: #f3f8f4; }
+.hp-cal-c.late { background: #fff1f0; border-color: #f4c2bd; }
+.hp-cal-c.today { box-shadow: inset 0 0 0 2px #b7791f; }
+.hp-cal-c.sel { box-shadow: inset 0 0 0 2px #2563eb; }
+.hp-cal-d { font-size: 0.72rem; color: var(--text-dim); font-weight: 700; }
+.hp-cal-c b { font-size: 1.05rem; color: #24533a; line-height: 1.1; }
+.hp-cal-c small { color: var(--text-dim); }
+.hp-cal-c i { font-style: normal; font-size: 0.68rem; font-weight: 700; }
+.hp-cal-c i.bad { color: #b42318; } .hp-cal-c i.up { color: #1d4ed8; } .hp-cal-c i.ok { color: #15803d; }
+.hp-cal-list { margin-top: 10px; }
+.hp-pct { display: inline-block; min-width: 64px; padding: 2px 6px; border-radius: 6px; background: linear-gradient(90deg, #cfe9d6 var(--p), #f1f4f2 var(--p)); font-weight: 700; }
+.hp-tr { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; padding: 1px 4px; margin: 1px; font-size: 0.74rem; font-weight: 800; }
+.hp-tr.e { background: #dcfce7; color: #166534; } .hp-tr.o { background: #e0f2fe; color: #075985; } .hp-tr.l { background: #fef3c7; color: #92400e; } .hp-tr.b { background: #fee2e2; color: #991b1b; }
+.hp-good { color: #15803d; } .hp-warn { color: #b45309; } .hp-bad { color: #b42318; }
+.rem-ic.sun.locked { cursor: default; opacity: 1; }
+
+.np-wrap { display: flex; gap: 8px; align-items: center; }
+.np-box { position: relative; }
+.np-in { width: 230px; height: 34px; margin: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; padding: 0 10px; font-size: 0.8rem; }
+.np-in::placeholder { color: rgba(255,255,255,0.7); }
+.np-in:focus { background: #fff; color: #1f2937; outline: none; border-color: #f5d68a; box-shadow: 0 0 0 3px rgba(245,214,138,0.35); }
+.np-in:focus::placeholder { color: #9aa4af; }
+.np-pop { position: absolute; right: 0; top: 40px; width: 320px; max-height: 60vh; overflow: auto; background: #fff; color: #1f2937; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,0.2); padding: 10px 12px; z-index: 9500; font-size: 0.85rem; }
+.np-pop-h { font-weight: 800; color: #24533a; margin-bottom: 6px; }
+.np-pop ol { margin: 0; padding-left: 0; list-style: none; } .np-n { color: #24533a; margin-right: 4px; } .np-pop li { padding: 3px 0; display: flex; gap: 6px; justify-content: space-between; align-items: flex-start; }
+.np-pop li::marker { font-weight: 800; color: #24533a; }
+.np-pop li button { border: 0; background: transparent; color: #9aa4af; cursor: pointer; font-size: 0.8rem; }
+#np-btn { display: none; }
+@media (max-width: 1100px) {
+  #np-btn:not(.hidden) { display: inline-flex; }
+  .np-wrap { display: none; position: absolute; right: 0; top: 52px; z-index: 9400; background: var(--pine, #24533a); padding: 10px; border-radius: 14px; flex-direction: column; box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+  .np-wrap.open:not(.hidden) { display: flex; }
+  .np-in { width: min(84vw, 320px); }
+}
 </style>
 </head>
 <body>
@@ -2012,6 +2067,8 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 <span class="site-title">Taskando</span>
 </div>
 <div class="header-right">
+<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Jobs: type, Enter (a- assignment · r- reminder · /when /group)" title="Jobs canvas: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today: type, Enter" title="Performance canvas: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
+<button id="np-btn" class="icon-action hidden" onclick="npToggle()" title="Note pad: jobs and done today" aria-label="Note pad"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></button>
 <span id="active-user-display" class="user-meta hidden"></span>
 <button id="btn-search" class="icon-action hidden" onclick="openUniSearch()" title="Search any Ref No, Case No, consignment, name or mobile" aria-label="Search">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -2552,24 +2609,14 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 </div>
 
 <div id="form-hp" class="hidden">
-<div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small btn-primary hidden" id="hp-up-btn" onclick="document.getElementById('hp-up-file').click()" title="Pick or drop the HP Master Excel file">&#128194; Load HP Master file</button><input type="file" id="hp-up-file" accept=".xlsx,.xlsm" class="hidden" onchange="if (this.files[0]) hpUploadFile(this.files[0]); this.value = ''"><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()">Sync now</button></div>
+<div class="imp-head"><div><b>HP Recovery</b> <small class="report-meta" id="hp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="hp-up-btn" style="display:none"></button><button class="btn btn-small hidden" id="hp-sync-btn" onclick="hpSyncNow()" title="Read the latest HP Master now">&#128260; Sync now</button></div>
 <div id="hp-drop" class="hp-drop hidden">&#128194; Drop the HP Master file here</div>
 <div id="hp-error" class="imp-error hidden"></div>
-<details id="hp-admin" class="imp-setup hidden"><summary>Phases, messages and ready comments</summary>
-<p class="report-meta">Load the HP Master with the <b>&#128194; Load HP Master file</b> button above, or drop the file anywhere on this screen.</p>
-<label style="margin-top:12px;">Phases</label>
-<p class="report-meta">Days late of the oldest unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
-<div id="hp-phases-ed"></div>
-<label style="margin-top:12px;">Ready comments for the comment list</label>
-<p class="report-meta">One per line. Sumaira picks them with the arrow keys or from the list. Her own most-used comments show at the top by themselves.</p>
-<textarea id="hp-cm-ed" rows="6" style="width:100%"></textarea>
-<label style="margin-top:12px;">Received slips</label>
-<p class="report-meta">When a payment is ticked received, the slip goes to <b>Enter to IDS</b>. The IDS person ticks it after entering, then it waits in <b>Update File</b> until the HP Master shows it paid (then it goes away by itself). After the grace days each waiting slip takes minus points every day from the person on that step and turns red at the top.</p>
-<div id="hp-slip-ed"></div>
-<div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases and comments</button></div>
-<p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
-</details>
-<input type="text" id="hp-q" class="report-search imp-search" placeholder="Search anything: name, ref, case, mobile, area, salesman, partner, comments" oninput="hpSearchSoon()" autocomplete="off">
+<div id="hp-admin" class="hidden"></div>
+<div class="hp-tabs" id="hp-tabs"></div>
+<input type="text" id="hp-q" class="report-search imp-search" placeholder="Search all cases in every tab: name, ref, case, mobile, area, salesman, partner, comments (filters are ignored while you search)" oninput="hpSearchSoon()" autocomplete="off">
+<div id="hp-tabview" class="hidden"></div>
+<div id="hp-follow">
 <div class="imp-row">
 <select id="hp-person" onchange="hpPersonPick()" title="Whose cases"></select>
 <button type="button" class="btn btn-small hp-ms" id="hp-br-btn" style="display:none" onclick="hpMsOpen('br', this)">All branches &#9662;</button>
@@ -2584,6 +2631,26 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div class="imp-row"><div class="fbox"><button class="phase-btn" id="hp-v-days" onclick="hpSetView('days')">By days</button><button class="phase-btn" id="hp-v-phase" onclick="hpSetView('phase')">By phase</button><button class="phase-btn" id="hp-v-month" onclick="hpSetView('month')">By month</button><button class="phase-btn" id="hp-v-branch" onclick="hpSetView('branch')">By branch</button><button class="phase-btn" id="hp-v-sales" onclick="hpSetView('sales')">By salesman</button><button class="phase-btn" id="hp-v-list" onclick="hpSetView('list')">All cases</button></div><button class="btn btn-small" id="hp-collapse" onclick="hpCollapseAll()" title="Close or open every group">&#8863; Collapse all</button><button class="btn btn-small hp-unsel" id="hp-unsel" onclick="hpUnselectAll()">&#10005; Unselect all</button><span class="report-meta" id="hp-count"></span></div>
 <div class="hp-keys report-meta"><kbd>Tab</kbd> next case · <kbd>Shift</kbd>+<kbd>Tab</kbd> back · <kbd>&uarr;</kbd><kbd>&darr;</kbd> pick a comment · <kbd>Enter</kbd> save it · <kbd>Ctrl</kbd>+<kbd>C</kbd> copy the WhatsApp message</div>
 <div id="hp-body"></div>
+</div>
+</div>
+<div id="form-hpsetup" class="hidden">
+<h2>HP Recovery setup</h2>
+<p class="report-meta">Phases, phase messages, ready comments and received-slip rules for HP Recovery. Only you see this.</p>
+<div id="hp-setup-box"><div class="report-meta">Loading...</div></div>
+<div id="hp-setup-inner" class="hidden">
+<p class="report-meta">The HP Master file and its link are in <b>Admin &rarr; Data links</b>.</p>
+<label style="margin-top:12px;">Phases</label>
+<p class="report-meta">Days late of the oldest unpaid instalment decide the phase (paid ones are finished). Use minus days for instalments still to come (e.g. -7 to -1 = due in the next 7 days). Messages can use {Name} {Case} {Ref} {Amount} {Due} {Days} {Inst} {Balance}.</p>
+<div id="hp-phases-ed"></div>
+<label style="margin-top:12px;">Ready comments for the comment list</label>
+<p class="report-meta">One per line. Sumaira picks them with the arrow keys or from the list. Her own most-used comments show at the top by themselves.</p>
+<textarea id="hp-cm-ed" rows="6" style="width:100%"></textarea>
+<label style="margin-top:12px;">Received slips</label>
+<p class="report-meta">When a payment is ticked received, the slip goes to <b>Enter to IDS</b>. The IDS person ticks it after entering, then it waits in <b>Update File</b> until the HP Master shows it paid (then it goes away by itself). After the grace days each waiting slip takes minus points every day from the person on that step and turns red at the top.</p>
+<div id="hp-slip-ed"></div>
+<div class="report-bar"><button class="btn btn-small" onclick="hpPhaseAdd()">+ Add phase</button><button class="btn btn-small btn-primary" onclick="hpSaveSetup()">Save phases and comments</button></div>
+<p class="report-meta" style="margin-top:10px;">Who can see HP Recovery and who can tick payments as received is set in <b>Admin &rarr; Who sees what</b>.</p>
+</div>
 </div>
 <div id="form-imports" class="hidden">
 <div class="imp-head"><div><b>Import Data</b> <small class="report-meta" id="imp-sync-info"></small></div><div class="nav-spacer"></div><button class="btn btn-small hidden" id="imp-sync-btn" onclick="importSyncNow()">Sync now</button></div>
@@ -3064,6 +3131,8 @@ const ADMIN_TASKS = [
     temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
   { name: "Phases", phase: "Admin", panel: "phases", description: "Rename phases, change their order, move tasks and set the most days allowed",
     temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
+  { name: "HP Recovery setup", phase: "Admin", panel: "hpsetup", description: "HP phases, phase messages, ready comments and slip rules",
+    temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
   { name: "Old Salesman / Branch", phase: "Admin", panel: "hpold", description: "Load salesman and branch of old cases from the HP Master Excel file",
     temp: false, fields: [], owners: [], slots: [], active: true, admin: true },
   { name: "Remove a case", phase: "Admin", panel: "removeref", description: "Remove a test case or consignment (like 9999) from everywhere",
@@ -3371,7 +3440,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R69";
+const APP_VERSION = "R70";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -4571,22 +4640,13 @@ function renderHp() {
   const d = hpData;
   if (!d) return;
   document.getElementById('hp-sync-info').innerText = (d.syncedMs ? '· from ' + (d.source || 'HP Master') + ', updated ' + d.syncedAt : '· not loaded yet') + (d.nextSync && d.linkSet2 ? ' · next auto sync ' + d.nextSync : '');
-  document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.canSync || !d.linkSet2);
-  document.getElementById('hp-up-btn').classList.toggle('hidden', !d.canSync);
-  hpDropWire(!!d.canSync);
+  document.getElementById('hp-sync-btn').classList.toggle('hidden', !d.linkSet2);
+  hpDropWire(false);
   const err = document.getElementById('hp-error');
   err.classList.toggle('hidden', !d.error);
   err.innerText = d.error ? 'Last sync problem: ' + d.error : '';
-  const adm = document.getElementById('hp-admin');
-  adm.classList.toggle('hidden', !d.isAdmin);
-  if (d.isAdmin) {
-    document.getElementById('hp-link-status').innerText = d.linkSet ? 'A link is saved. Paste a new one only if the file moved.' : 'No link saved yet.';
-    if (!d.linkSet && !hpAdmOpened) { adm.open = true; hpAdmOpened = true; }
-    if (!hpSetupDraft) hpSetupDraft = JSON.parse(JSON.stringify(d.setup.phases));
-    if (!hpSlipDraft) hpSlipDraft = JSON.parse(JSON.stringify(d.setup.slip || { grace: 3, minus: 1, ids: [], file: [] }));
-    renderHpSetup();
-  }
-  if (d.isAdmin) { const ce = document.getElementById('hp-cm-ed'); if (ce && hpCmDraft === null) { hpCmDraft = (d.setup.comments || []).join('\n'); ce.value = hpCmDraft; } }
+  if (d.isAdmin) { const ls = document.getElementById('hp-link-status'); if (ls) ls.innerText = d.linkSet ? 'A link is saved. Paste a new one only if the file moved.' : 'No link saved yet.'; }
+  hpTabsPaint();
   const uniq = f => Array.from(new Set(d.cases.map(f).filter(v => v && v !== '0'))).sort();
   hpFill('hp-city', 'All cities', uniq(c => c.city));
   const people = Array.from(new Set(hpPhases().map(p => p.person).filter(Boolean))).sort();
@@ -4613,6 +4673,7 @@ function renderHp() {
   const body = document.getElementById('hp-body');
   if (!d.cases.length) { body.innerHTML = `<div class="report-meta">${d.isAdmin ? 'No data yet. Add the HP Master link in Admin → Data links.' : 'No data yet. Jawad needs to add the HP Master link.'}</div>`; document.getElementById('hp-chips').innerHTML = ''; document.getElementById('hp-chips2').innerHTML = ''; return; }
   renderHpSlips();
+  if (hpTab !== 'follow') { renderHpTab(); }
   const all = hpFiltered();
   const base = d.cases.filter(c => !c.closed && (hpShowExempt || !c.exempt));
   const chips = hpPhases().map(p => {
@@ -5084,12 +5145,14 @@ function hpSlipList() {
 
 let hpIdsSel = {}, hpIdsBusy = false;
 
-function hpIdsTick(k, on) { if (on) hpIdsSel[k] = true; else delete hpIdsSel[k]; renderHpSlips(); }
+function hpIdsTick(k, on) { if (on) hpIdsSel[k] = true; else delete hpIdsSel[k]; renderHpSlips(); if (hpTab !== 'follow') renderHpTab(); }
 
 function hpIdsAll(on) {
   hpIdsSel = {};
-  if (on) hpSlipList().filter(x => x.stage === 'ids').forEach(x => { hpIdsSel[x.c.cs + '|' + x.n] = true; });
+  const q = hpQ();
+  if (on) hpSlipList().filter(x => x.stage === 'ids' && (!q || hpMatch(x.c, q))).forEach(x => { hpIdsSel[x.c.cs + '|' + x.n] = true; });
   renderHpSlips();
+  if (hpTab !== 'follow') renderHpTab();
 }
 
 async function hpIdsMark() {
@@ -5120,6 +5183,10 @@ function renderHpSlips() {
   if (!L.length) { box.innerHTML = ''; return; }
   const S = hpData.setup.slip || { grace: 3 };
   const nI = L.filter(x => x.stage === 'ids').length, nF = L.filter(x => x.stage === 'file').length, nR = L.filter(x => x.over).length;
+  if (true) {
+    box.innerHTML = nR ? `<div class="hp-slips-box hp-slips-ban"><b>&#129534; ${nR} received slip${nR === 1 ? '' : 's'} waiting more than ${S.grace} days</b><button class="btn btn-small" onclick="hpTabSet('${L.some(x => x.over && x.stage === 'ids') ? 'ids' : 'file'}')">Open</button></div>` : '';
+    return;
+  }
   const show = L.filter(x => hpSlipF ? x.stage === hpSlipF : x.over);
   const ci = hpCanIds();
   const sk = x => x.c.cs + '|' + x.n;
@@ -5132,7 +5199,199 @@ function renderHpSlips() {
   box.innerHTML = `<div class="hp-slips-box"><div class="imp-chips" style="margin:0"><b style="margin-right:6px">&#129534; Received slips</b><button class="imp-chip${hpSlipF === 'ids' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'ids' ? '' : 'ids'; renderHpSlips()">&#128190; Enter to IDS <b>${nI}</b></button><button class="imp-chip${hpSlipF === 'file' ? ' on' : ''}" onclick="hpSlipF = hpSlipF === 'file' ? '' : 'file'; renderHpSlips()">&#128193; Update File <b>${nF}</b></button>${nR ? `<span class="late-badge">${nR} past ${S.grace} days</span>` : ''}</div>${bulk}${show.length ? show.map(row).join('') : ''}</div>`;
 }
 
+let hpTab = (() => { try { return localStorage.getItem('tk_hpTab') || 'follow'; } catch (e) { return 'follow'; } })();
+let hpGrpOpen = {}, hpGrpAll = null, hpCalM = '', hpCalDay = '', hpSumBy = 'all', hpTSort = {};
+
+function hpTabSet(t) {
+  hpTab = t;
+  try { localStorage.setItem('tk_hpTab', t); } catch (e) {}
+  hpCalDay = '';
+  renderHp();
+}
+
+function hpTabsPaint() {
+  const el = document.getElementById('hp-tabs');
+  if (!el || !hpData) return;
+  const L = hpSlipList();
+  const q = String(valOf('hp-q') || '').trim().toLowerCase();
+  const m = x => !q || hpMatch(x.c, q);
+  const nI = L.filter(x => x.stage === 'ids' && m(x)).length, nF = L.filter(x => x.stage === 'file' && m(x)).length;
+  const nC = q ? hpData.cases.filter(c => hpMatch(c, q)).length : 0;
+  const T = [['follow', '&#128222; Follow-up', q ? nC : ''], ['ids', '&#128190; Enter to IDS', nI], ['file', '&#128193; Update file', nF], ['cal', '&#128197; Due calendar', ''], ['sum', '&#128202; Summary', ''], ['trend', '&#128200; Payment trend', '']];
+  el.innerHTML = T.map(t => `<button class="hp-tab${hpTab === t[0] ? ' on' : ''}" onclick="hpTabSet('${t[0]}')">${t[1]}${t[2] !== '' ? ` <b>${t[2]}</b>` : ''}</button>`).join('');
+  document.getElementById('hp-follow').classList.toggle('hidden', hpTab !== 'follow');
+  document.getElementById('hp-tabview').classList.toggle('hidden', hpTab === 'follow');
+}
+
+function hpQ() { return String(valOf('hp-q') || '').trim().toLowerCase(); }
+
+function renderHpTab() {
+  const box = document.getElementById('hp-tabview');
+  if (!box || !hpData) return;
+  if (hpTab === 'ids' || hpTab === 'file') box.innerHTML = hpSlipTabHtml(hpTab);
+  else if (hpTab === 'cal') box.innerHTML = hpCalHtml();
+  else if (hpTab === 'sum') box.innerHTML = hpSumHtml();
+  else if (hpTab === 'trend') box.innerHTML = hpTrendHtml();
+}
+
+function hpSlipTabHtml(stage) {
+  const S = hpData.setup.slip || { grace: 3 };
+  const q = hpQ();
+  const L = hpSlipList().filter(x => x.stage === stage && (!q || hpMatch(x.c, q)));
+  const ci = hpCanIds();
+  const sk = x => x.c.cs + '|' + x.n;
+  const canTick = ci && stage === 'ids';
+  Object.keys(hpIdsSel).forEach(k => { if (!L.some(x => sk(x) === k)) delete hpIdsSel[k]; });
+  if (!L.length) return `<div class="empty-tile" style="padding:26px">${q ? 'No slips match the search.' : stage === 'ids' ? 'Nothing waiting to be entered in IDS.' : 'Nothing waiting for the HP Master update.'}</div>`;
+  const groups = {};
+  L.forEach(x => { const k = x.recd || '—'; (groups[k] = groups[k] || []).push(x); });
+  const keys = Object.keys(groups).sort().reverse();
+  const row = x => `<div class="hp-slip${x.over ? ' over' : ''}${hpIdsSel[sk(x)] ? ' sel' : ''}">${canTick ? `<input type="checkbox" class="hp-ids-tick"${hpIdsSel[sk(x)] ? ' checked' : ''} onchange="hpIdsTick('${hpJs(sk(x))}', this.checked)">` : ''}<span class="hp-slip-k" onclick="hpSlipGo('${hpJs(x.c.cs)}')" title="Open this case"><b>${escapeHtml(x.c.ref || x.c.cs)}</b> ${escapeHtml(x.c.name || '')}</span><span>Inst ${x.n} · ${hpMoney(x.amt)}</span><span class="report-meta">by ${escapeHtml(x.by)}${x.idsBy ? ' · IDS ' + escapeHtml(x.idsBy) : ''}</span><span class="hp-slip-d">${x.days} day${x.days === 1 ? '' : 's'}${x.over ? ' · minus' : ''}</span>${ci ? (stage === 'ids' ? `<button class="btn btn-small btn-primary" onclick="hpAct('${hpJs(x.c.cs)}', 'ids', ${x.n})">&#10003; Entered in IDS</button>` : `<button class="btn btn-small" title="Not entered after all" onclick="hpAct('${hpJs(x.c.cs)}', 'unids', ${x.n})">&#8617;</button>`) : ''}</div>`;
+  const open = k => hpGrpOpen[stage + k] !== undefined ? hpGrpOpen[stage + k] : (hpGrpAll === null ? true : hpGrpAll);
+  const nSel = Object.keys(hpIdsSel).length;
+  const allOpen = keys.every(open);
+  const bar = `<div class="hp-ids-bulk"><button class="btn btn-small" onclick="hpGrpAll = ${allOpen ? 'false' : 'true'}; hpGrpOpen = {}; renderHpTab()">${allOpen ? '&#8863; Collapse all' : '&#8862; Expand all'}</button>${canTick ? `<label class="field-req-pick"><input type="checkbox"${nSel && nSel === L.length ? ' checked' : ''} onchange="hpIdsAll(this.checked)"> Select all</label><button class="btn btn-small btn-primary" ${nSel ? '' : 'disabled'} onclick="hpIdsMark()">&#10003; Mark ${nSel || ''} entered in IDS</button>` : ''}<span class="report-meta">${L.length} slip${L.length === 1 ? '' : 's'} · ${hpMoney(L.reduce((a, x) => a + (Number(x.amt) || 0), 0))}${L.some(x => x.over) ? ` · <b class="late-badge">${L.filter(x => x.over).length} past ${S.grace} days</b>` : ''}</span></div>`;
+  return bar + keys.map(k => { const g = groups[k], o = open(k); return `<div class="hp-grp"><div class="hp-grp-h" onclick="hpGrpOpen['${stage}${hpJs(k)}'] = ${o ? 'false' : 'true'}; renderHpTab()"><span class="imp-arrow">${o ? '&#9662;' : '&#9656;'}</span><b>Received ${escapeHtml(k === '—' ? 'date not set' : hpDay(k))}</b><span class="sidebar-count">${g.length}</span><span class="report-meta">${hpMoney(g.reduce((a, x) => a + (Number(x.amt) || 0), 0))}</span></div>${o ? g.map(row).join('') : ''}</div>`; }).join('');
+}
+
+function hpInstAll() {
+  const q = hpQ();
+  const out = [];
+  hpData.cases.forEach(c => { if (q && !hpMatch(c, q)) return; (c.inst || []).forEach(it => { if (it.due) out.push({ c: c, it: it, due: it.effDue || it.due }); }); });
+  return out;
+}
+
+function hpCalHtml() {
+  const L = hpInstAll();
+  if (!L.length) return '<div class="empty-tile" style="padding:26px">No instalments.</div>';
+  const byDay = {};
+  L.forEach(x => { (byDay[x.due] = byDay[x.due] || []).push(x); });
+  const months = Array.from(new Set(L.map(x => x.due.slice(0, 7)))).sort();
+  const today = ymdLocal(new Date());
+  if (!hpCalM || months.indexOf(hpCalM) === -1) hpCalM = months.indexOf(today.slice(0, 7)) !== -1 ? today.slice(0, 7) : months[months.length - 1];
+  const mi = months.indexOf(hpCalM);
+  const [yy, mm] = hpCalM.split('-').map(Number);
+  const first = new Date(yy, mm - 1, 1), days = new Date(yy, mm, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const mName = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const sumOf = arr => arr.reduce((a, x) => a + (Number(x.it.amt) || 0), 0);
+  const mList = L.filter(x => x.due.slice(0, 7) === hpCalM);
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push('<div class="hp-cal-c empty"></div>');
+  for (let d = 1; d <= days; d++) {
+    const k = hpCalM + '-' + String(d).padStart(2, '0');
+    const arr = byDay[k] || [];
+    const paid = arr.filter(x => x.it.recd).length, open = arr.length - paid;
+    const late = open && k < today;
+    cells.push(`<div class="hp-cal-c${arr.length ? ' has' : ''}${k === today ? ' today' : ''}${late ? ' late' : ''}${hpCalDay === k ? ' sel' : ''}" onclick="hpCalDay = hpCalDay === '${k}' ? '' : '${k}'; renderHpTab()"><span class="hp-cal-d">${d}</span>${arr.length ? `<b>${arr.length}</b><small>${hpMoney(sumOf(arr)).replace('Rs ', '')}</small>${open ? `<i class="${late ? 'bad' : 'up'}">${open} ${late ? 'unpaid' : 'to come'}</i>` : '<i class="ok">all paid</i>'}` : ''}</div>`);
+  }
+  const strip = months.map(m => { const n = L.filter(x => x.due.slice(0, 7) === m).length; const [y2, m2] = m.split('-').map(Number); return `<button class="hp-cal-m${m === hpCalM ? ' on' : ''}${m === today.slice(0, 7) ? ' now' : ''}" onclick="hpCalM = '${m}'; hpCalDay = ''; renderHpTab()">${new Date(y2, m2 - 1, 1).toLocaleDateString('en-GB', { month: 'short' })} ${String(y2).slice(2)}<small>${n}</small></button>`; }).join('');
+  const sel = hpCalDay ? (byDay[hpCalDay] || []) : [];
+  const dayList = hpCalDay ? `<div class="hp-cal-list"><div class="rem-sec-head">${escapeHtml(hpDay(hpCalDay))} · ${sel.length} instalment${sel.length === 1 ? '' : 's'} · ${hpMoney(sumOf(sel))}</div>${sel.length ? sel.map(x => `<div class="hp-slip"><span class="hp-slip-k" onclick="hpSlipGo('${hpJs(x.c.cs)}')"><b>${escapeHtml(x.c.ref || x.c.cs)}</b> ${escapeHtml(x.c.name)}</span><span>Inst ${x.it.n} · ${hpMoney(x.it.amt)}</span><span class="report-meta">${escapeHtml(x.c.sales || '')} · ${escapeHtml(x.c.branch || '')}</span><span class="hp-slip-d">${x.it.recd ? '&#10003; paid ' + escapeHtml(hpDay(x.it.recd)) : (hpCalDay < today ? 'not paid' : 'to come')}</span></div>`).join('') : '<div class="report-meta">Nothing due that day.</div>'}</div>` : '';
+  const mPaid = mList.filter(x => x.it.recd);
+  return `<div class="hp-cal-strip">${strip}</div>
+  <div class="hp-cal-head"><button class="btn btn-small" ${mi > 0 ? '' : 'disabled'} onclick="hpCalM = '${months[Math.max(0, mi - 1)]}'; hpCalDay = ''; renderHpTab()">&#9664;</button><b>${escapeHtml(mName)}</b><button class="btn btn-small" ${mi < months.length - 1 ? '' : 'disabled'} onclick="hpCalM = '${months[Math.min(months.length - 1, mi + 1)]}'; hpCalDay = ''; renderHpTab()">&#9654;</button><span class="report-meta">${mList.length} due · ${hpMoney(sumOf(mList))} · paid ${mPaid.length} (${hpMoney(sumOf(mPaid))})</span></div>
+  <div class="hp-cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<div class="hp-cal-w">${w}</div>`).join('')}${cells.join('')}</div>${dayList}`;
+}
+
+function hpTblHtml(view, cols, rows, foot) {
+  const S = hpTSort[view];
+  if (S) { const c = cols.filter(x => x.k === S.k)[0]; if (c) { const sv = c.sv || (r => r[c.k]); rows = rows.slice().sort((a, b) => { const x = sv(a), y = sv(b); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * S.dir; }); } }
+  hpTblLast[view] = { cols: cols, rows: rows };
+  return `<div class="report-wrap" style="max-height:none;"><table class="report-table imp-rep hp-rep"><thead><tr>${cols.map(c => `<th class="sortable${S && S.k === c.k ? ' sorted' : ''}" onclick="hpTSortBy('${view}', '${c.k}')">${escapeHtml(c.label)}<span class="srt">${S && S.k === c.k ? (S.dir > 0 ? '&#9650;' : '&#9660;') : '&#8693;'}</span></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.left ? 'left' : ''}">${c.html ? c.html(r) : escapeHtml(String(r[c.k] === undefined ? '' : r[c.k]))}</td>`).join('')}</tr>`).join('')}</tbody>${foot || ''}</table></div>`;
+}
+const hpTblLast = {};
+function hpTSortBy(view, k) { const S = hpTSort[view]; hpTSort[view] = S && S.k === k ? { k: k, dir: -S.dir } : { k: k, dir: 1 }; renderHpTab(); }
+function hpTblExport(view, title) { const L = hpTblLast[view]; if (L) exportXlsxStyled(title, L.cols, L.rows, XL_THEME.ship); }
+
+const HP_SUM_BY = [['all', 'Full round'], ['month', 'Monthly (sale month)'], ['sales', 'By salesman'], ['branch', 'By branch'], ['nature', 'By nature'], ['sat', 'Satisfied'], ['city', 'By city'], ['plan', 'By plan'], ['phase', 'By phase'], ['status', 'Running / paid off']];
+
+function hpSumKey(c, by) {
+  if (by === 'all') return 'All cases';
+  if (by === 'month') return c.date ? c.date.slice(0, 7) : 'No date';
+  if (by === 'sales') return c.sales || 'No salesman';
+  if (by === 'branch') return c.branch || 'No branch';
+  if (by === 'nature') return c.partner ? 'Corporate · ' + c.partner : c.satisfied ? 'Satisfied' : 'Individual';
+  if (by === 'sat') return c.satisfied ? 'Satisfied' : 'Not satisfied';
+  if (by === 'city') return c.city || 'No city';
+  if (by === 'plan') return c.plan ? c.plan + ' months' : 'No plan';
+  if (by === 'phase') { if (c.closed) return 'Paid off'; const p = hpPhaseById(c.phase); return p ? p.name : (c.phase === 'ok' ? 'On track' : c.phase || 'Other'); }
+  if (by === 'status') return c.closed ? 'Paid off' : c.exempt ? 'Exempt' : 'Running';
+  return '';
+}
+
+function hpSumHtml() {
+  const q = hpQ();
+  const L = hpData.cases.filter(c => !q || hpMatch(c, q));
+  const by = hpSumBy;
+  const G = {};
+  L.forEach(c => {
+    const k = hpSumKey(c, by);
+    const g = G[k] = G[k] || { name: k, n: 0, total: 0, adv: 0, paid: 0, bal: 0, odN: 0, odAmt: 0, closed: 0 };
+    g.n++; g.total += Number(c.total) || 0; g.adv += Number(c.adv) || 0; g.paid += Number(c.paid) || 0; g.bal += Number(c.balance) || 0;
+    if (!c.closed && c.overdueN) { g.odN++; g.odAmt += Number(c.overdueAmt) || 0; }
+    if (c.closed) g.closed++;
+  });
+  const rows = Object.keys(G).map(k => Object.assign(G[k], { pct: G[k].total ? Math.round(G[k].paid / G[k].total * 1000) / 10 : 0 }));
+  if (!hpTSort.sum) rows.sort((a, b) => by === 'month' ? b.name.localeCompare(a.name) : b.total - a.total);
+  const mon = n => hpMoney(n).replace('Rs ', '');
+  const monthName = k => /^\d{4}-\d{2}$/.test(k) ? new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : k;
+  const cols = [
+    { k: 'name', label: HP_SUM_BY.filter(x => x[0] === by)[0][1], left: true, html: r => `<b>${escapeHtml(monthName(r.name))}</b>`, xv: r => monthName(r.name) },
+    { k: 'n', label: 'Cases' }, { k: 'closed', label: 'Paid off' },
+    { k: 'total', label: 'Total value', html: r => mon(r.total), xv: r => r.total }, { k: 'adv', label: 'Advance', html: r => mon(r.adv), xv: r => r.adv },
+    { k: 'paid', label: 'Recovered', html: r => `<b>${mon(r.paid)}</b>`, xv: r => r.paid }, { k: 'bal', label: 'Balance', html: r => mon(r.bal), xv: r => r.bal },
+    { k: 'pct', label: 'Recovery %', html: r => `<span class="hp-pct" style="--p:${Math.min(100, r.pct)}%">${r.pct}%</span>`, xv: r => r.pct },
+    { k: 'odN', label: 'Late cases' }, { k: 'odAmt', label: 'Late amount', html: r => mon(r.odAmt), xv: r => r.odAmt }
+  ];
+  const T = rows.reduce((a, r) => { ['n', 'closed', 'total', 'adv', 'paid', 'bal', 'odN', 'odAmt'].forEach(k => a[k] += r[k]); return a; }, { n: 0, closed: 0, total: 0, adv: 0, paid: 0, bal: 0, odN: 0, odAmt: 0 });
+  const foot = by === 'all' ? '' : `<tfoot><tr><td class="left"><b>Total</b></td><td>${T.n}</td><td>${T.closed}</td><td>${mon(T.total)}</td><td>${mon(T.adv)}</td><td><b>${mon(T.paid)}</b></td><td>${mon(T.bal)}</td><td>${T.total ? Math.round(T.paid / T.total * 1000) / 10 : 0}%</td><td>${T.odN}</td><td>${mon(T.odAmt)}</td></tr></tfoot>`;
+  return `<div class="imp-chips hp-sum-by">${HP_SUM_BY.map(b => `<button class="imp-chip${by === b[0] ? ' on' : ''}" onclick="hpSumBy = '${b[0]}'; delete hpTSort.sum; renderHpTab()">${b[1]}</button>`).join('')}<span class="nav-spacer"></span><button class="btn btn-small" onclick="hpTblExport('sum', 'HP Summary')">&#11015; Excel</button></div>
+  <div class="report-meta" style="margin:0 0 8px">${L.length} cases${q ? ' matching the search' : ''} · Recovered = advance + instalments paid. Click a heading to sort.</div>` + hpTblHtml('sum', cols, rows, foot);
+}
+
+function hpTrendHtml() {
+  const q = hpQ();
+  const L = hpData.cases.filter(c => !q || hpMatch(c, q));
+  const rows = L.map(c => {
+    const t = (c.trend || []).map(Number).filter(x => !isNaN(x));
+    const paidN = (c.inst || []).filter(it => it.recd).length;
+    return { c: c, cs: c.cs, ref: c.ref, name: c.name, sales: c.sales || '', branch: c.branch || '', plan: (c.inst || []).length, paidN: paidN, early: t.filter(x => x < 0).length, ontime: t.filter(x => x === 0).length, late: t.filter(x => x > 0).length, avg: t.length ? Math.round(t.reduce((a, x) => a + x, 0) / t.length * 10) / 10 : 0, worst: t.length ? Math.max.apply(null, t) : 0, t: t, bal: Number(c.balance) || 0, phase: c.closed ? 'Paid off' : ((hpPhaseById(c.phase) || {}).name || (c.phase === 'ok' ? 'On track' : c.phase)) };
+  });
+  if (!hpTSort.trend) rows.sort((a, b) => b.avg - a.avg || b.late - a.late);
+  const chip = x => `<span class="hp-tr ${x < 0 ? 'e' : x === 0 ? 'o' : x <= 5 ? 'l' : 'b'}">${x > 0 ? '+' : ''}${x}</span>`;
+  const cols = [
+    { k: 'ref', label: 'Ref', html: r => `<a href="javascript:void(0)" onclick="hpSlipGo('${hpJs(r.cs)}')"><b>${escapeHtml(r.ref || r.cs)}</b></a>`, sv: r => Number(r.ref) || r.ref },
+    { k: 'name', label: 'Name', left: true }, { k: 'sales', label: 'Salesman', left: true }, { k: 'branch', label: 'Branch' },
+    { k: 'paidN', label: 'Paid', html: r => r.paidN + '/' + r.plan, xv: r => r.paidN + '/' + r.plan },
+    { k: 'early', label: 'Early' }, { k: 'ontime', label: 'On time' }, { k: 'late', label: 'Late' },
+    { k: 'avg', label: 'Avg days', html: r => `<b class="${r.avg > 5 ? 'hp-bad' : r.avg > 0 ? 'hp-warn' : 'hp-good'}">${r.avg > 0 ? '+' : ''}${r.avg}</b>`, xv: r => r.avg },
+    { k: 'worst', label: 'Worst', html: r => r.t.length ? chip(r.worst) : '', xv: r => r.worst },
+    { k: 'tr', label: 'Each payment (days early - / late +)', left: true, html: r => r.t.length ? r.t.map(chip).join('') : '<span class="report-meta">no payment yet</span>', xv: r => r.t.join(', '), sv: r => r.t.length },
+    { k: 'bal', label: 'Balance', html: r => hpMoney(r.bal).replace('Rs ', ''), xv: r => r.bal },
+    { k: 'phase', label: 'Now', left: true }
+  ];
+  const all = rows.reduce((a, r) => a.concat(r.t), []);
+  const avgAll = all.length ? Math.round(all.reduce((a, x) => a + x, 0) / all.length * 10) / 10 : 0;
+  return `<div class="imp-chips"><span class="report-meta">${rows.length} cases · ${all.length} payments · ${all.filter(x => x <= 0).length} on time or early · ${all.filter(x => x > 0).length} late · average ${avgAll > 0 ? '+' : ''}${avgAll} days</span><span class="nav-spacer"></span><button class="btn btn-small" onclick="hpTblExport('trend', 'HP Payment trend')">&#11015; Excel</button></div>` + hpTblHtml('trend', cols, rows);
+}
+
+async function hpSetupPanel() {
+  const box = document.getElementById('hp-setup-box');
+  const inner = document.getElementById('hp-setup-inner');
+  if (!hpData) { box.innerHTML = '<div class="report-meta">Loading...</div>'; const x = await hpFetch(); if (x && x.err && !hpData) { box.innerHTML = `<div class="report-meta">${escapeHtml(x.err)}</div>`; return; } }
+  box.innerHTML = '';
+  inner.classList.remove('hidden');
+  const d = hpData;
+  if (!hpSetupDraft) hpSetupDraft = JSON.parse(JSON.stringify(d.setup.phases));
+  if (!hpSlipDraft) hpSlipDraft = JSON.parse(JSON.stringify(d.setup.slip || { grace: 3, minus: 1, ids: [], file: [] }));
+  renderHpSetup();
+  const ce = document.getElementById('hp-cm-ed');
+  if (ce && hpCmDraft === null) { hpCmDraft = (d.setup.comments || []).join('\n'); ce.value = hpCmDraft; }
+}
+
 function hpSlipGo(cs) {
+  if (hpTab !== 'follow') { hpTab = 'follow'; try { localStorage.setItem('tk_hpTab', 'follow'); } catch (e) {} }
   const q = document.getElementById('hp-q');
   if (q) q.value = cs;
   hpOpen[cs] = true;
@@ -5326,7 +5585,7 @@ function rdTipLines(rd) {
   const lines = [];
   if (rd.phase) lines.push('Phase: ' + rd.phase + (rd.finished ? ' (finished)' : rd.waiting ? ' (no open task, still counting)' : ''));
   if (rd.noRule) lines.push('✔ No R-DAYS check in this phase · ' + pl(rd.days || 0, 'day') + ' here');
-  (rd.checks || []).forEach(c => lines.push((c.over ? '✖ ' : '✔ ') + name(c) + ': ' + (c.kind === 'date' ? (c.days >= 0 ? pl(c.days, unit(c)) + ' since ' + shortWhen(c.since) : pl(-c.days, unit(c)) + ' before ' + shortWhen(c.since)) : pl(c.days, unit(c)) + ' of ' + c.limit) + (c.kind === 'cum' && c.parts && c.parts.length ? ' (' + c.parts.map(x => x.days).join(' + ') + ')' : '') + (c.over ? ' · over by ' + pl(c.by, unit(c)) : ' · ' + pl(c.left, unit(c)) + ' left')));
+  (rd.checks || []).forEach(c => lines.push((c.over ? '✖ ' : '✔ ') + name(c) + ': ' + (c.kind === 'date' ? (c.days >= 0 ? pl(c.days, unit(c)) + ' since ' + shortWhen(c.since) : pl(-c.days, unit(c)) + ' before ' + shortWhen(c.since)) : pl(c.days, unit(c)) + ' of ' + c.limit) + (c.kind === 'cum' && c.parts && c.parts.length ? ' (' + c.parts.map(x => x.days).join(' + ') + ')' : '') + (c.over ? ' · over by ' + pl(c.by, unit(c)) : ' · ' + pl(c.left, unit(c)) + ' left') + (c.stopped ? ' · stopped on ' + c.stopped + ' (' + (c.stopWhy || 'moved ahead') + ')' : '')));
   (rd.missing || []).forEach(m => lines.push('? ' + m + ' not filled yet'));
   if (rd.frozen && !rd.finished) lines.push('Counted until it left this phase on ' + rd.until);
   return lines;
@@ -6498,7 +6757,9 @@ function impRepVal(g, ref) {
 }
 
 function impRepDate(v) {
-  const s0 = String(v || '').trim();
+  let s0 = String(v === undefined || v === null ? '' : v).trim();
+  if (/^\d{5}(\.\d+)?$/.test(s0) && Number(s0) > 30000 && Number(s0) < 80000) { const d0 = new Date(Math.round((Number(s0) - 25569) * 86400000)); s0 = d0.getUTCFullYear() + '-' + String(d0.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d0.getUTCDate()).padStart(2, '0'); }
+  else if (/^\d{12,14}$/.test(s0)) { const d1 = new Date(Number(s0)); s0 = d1.getFullYear() + '-' + String(d1.getMonth() + 1).padStart(2, '0') + '-' + String(d1.getDate()).padStart(2, '0'); }
   if (!/^\d{4}-\d{2}-\d{2}/.test(s0)) return s0;
   const d = new Date(s0.slice(0, 10) + 'T00:00:00');
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/ /g, '');
@@ -6539,7 +6800,7 @@ function impShipHtml(B) {
   const M = impRepData.map.ship || {};
   const sc = re => H.findIndex(x => re.test(x));
   const sEtd = sc(/^etd$/), sEta = sc(/^eta$/), sAdv = sc(/^adv(ance)?$/), sFin = sc(/^final$/);
-  const sd = (r, j) => { if (j < 0) return ''; const x = r[j]; if (x === undefined || x === null || x === '' || x === 0 || x === '0') return ''; if (typeof x === 'number' && x > 30000 && x < 80000) { const d = new Date(Math.round((x - 25569) * 86400000)); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); } const d2 = impAnyDate(x); return d2 ? d2.getFullYear() + '-' + String(d2.getMonth() + 1).padStart(2, '0') + '-' + String(d2.getDate()).padStart(2, '0') : String(x).trim(); };
+  const sd = (r, j) => { if (j < 0) return ''; let x = r[j]; if (x === undefined || x === null || x === '' || x === 0 || x === '0') return ''; if (typeof x === 'string' && /^\d{5}(\.\d+)?$/.test(x.trim())) x = Number(x); if (typeof x === 'number' && x > 30000 && x < 80000) { const d = new Date(Math.round((x - 25569) * 86400000)); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); } const d2 = impAnyDate(x); return d2 ? d2.getFullYear() + '-' + String(d2.getMonth() + 1).padStart(2, '0') + '-' + String(d2.getDate()).padStart(2, '0') : String(x).trim(); };
   const v = (r, j) => { const x = j >= 0 ? String(r[j] === undefined || r[j] === null ? '' : r[j]).trim() : ''; return x === '0' ? '' : x; };
   const rank = st => { const i = IMP_SHIP_ORDER.indexOf(st.toLowerCase()); return i === -1 ? 50 + impStatusRank(st) : i; };
   const lines = [];
@@ -7220,7 +7481,8 @@ function myDaySunsPaint() {
   if (currentTask) { try { renderPendingStrip(); } catch (e) {} }
 }
 
-function myDaySun(id) {
+function myDaySun(id, pri) {
+  if (pri === 'Urgent') return `<span class="rem-ic sun on locked" title="Urgent: always in My Day">&#9728;&#65039;</span>`;
   const on = remData && (remData.myDay || []).indexOf(id) !== -1;
   return `<button data-md="${escapeHtml(id)}" class="rem-ic sun${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day (today only)'}" onclick="event.stopPropagation(); myDayToggle('${escapeHtml(id)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</button>`;
 }
@@ -7326,7 +7588,7 @@ function asgRemHtml(a, byMe, ro) {
   const open = !!asgOpenMap[a.id];
   const who = 'Executor ' + (a.by || 'Jawad') + ' · Performer ' + (a.people || []).join(', ') + (a.principal ? ' · Principal ' + a.principal : '');
   const pn = a.projectName || ((typeof PROJECTS !== 'undefined' ? PROJECTS : []).filter(p => p.id === a.project)[0] || {}).name || '';
-  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${pn ? `<span class="asg-proj" title="Project">${escapeHtml(pn)}</span> ` : ''}${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}${a.req ? ' <span class="asg-req-pill" title="Asks for more time">&#9203; more time?</span>' : ''}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div class="asg-actbox" id="asg-actbox-${id}">${asgActsHtml(a, false)}</div><div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
+  return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id, a.priority)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${pn ? `<span class="asg-proj" title="Project">${escapeHtml(pn)}</span> ` : ''}${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}${a.req ? ' <span class="asg-req-pill" title="Asks for more time">&#9203; more time?</span>' : ''}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div class="asg-actbox" id="asg-actbox-${id}">${asgActsHtml(a, false)}</div><div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
 }
 
 async function asgStage(id, stage, reason) {
@@ -7580,7 +7842,7 @@ function remItemHtml(x) {
     <button class="rem-check" title="${x.status === 'Open' ? 'Mark done' : 'Open again'}" onclick="remAct('${id}', '${x.status === 'Open' ? 'done' : 'undo'}')">${x.status === 'Open' ? '' : '&#10003;'}</button>
     <button class="rem-del${remDelArm === x.id ? ' arm' : ''}" title="Delete for good" onclick="remDelete('${id}')">${remDelArm === x.id ? 'Delete?' : '&#128465;'}</button>
     <span class="rem-icons">
-      ${x.status === 'Open' ? myDaySun('r:' + x.id) : ''}
+      ${x.status === 'Open' ? myDaySun('r:' + x.id, x.priority) : ''}
       <button class="rem-ic" title="Edit" onclick="remEdit('${id}')">&#9998;</button>
       <button class="rem-ic" title="Add a comment" onclick="remOpenFocus('${id}', 'rc-${id}')">&#128172;</button>
       <label class="rem-ic rem-cal-ic" title="Change the date">&#128197;<input type="date" value="${escapeHtml(x.dueDay || '')}" onchange="remAct('${id}', 'move', { date: this.value })"></label>
@@ -8285,6 +8547,8 @@ async function completeLogin() {
     document.querySelectorAll('#plus-menu .lvl1').forEach(b => b.classList.toggle('hidden', user.level > 1));
     document.getElementById('btn-notifications').classList.remove('hidden');
     document.getElementById('btn-search').classList.remove('hidden');
+    document.getElementById('np-wrap').classList.remove('hidden');
+    document.getElementById('np-btn').classList.remove('hidden');
     if (!can('fab:rem')) document.getElementById('btn-rem').classList.remove('hidden');
     if (localStorage.getItem('tk_rem_open') === '1') setTimeout(() => remPanelToggle(true), 300);
     else setTimeout(() => { if (!remData) apiCallRaw('remList', {}).then(r => { if (r && r.ok && !remData) { remData = r; remCountUpdate(); } }).catch(() => {}); }, 2500);
@@ -8326,6 +8590,8 @@ function doLogout() {
   document.getElementById('btn-daily').classList.add('hidden'); closeDaily();
   remPanelToggle(false, true);
   document.getElementById('btn-rem').classList.add('hidden');
+  ['np-wrap', 'np-btn'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('hidden'); });
+  npDone = null;
   ['fab-stack', 'fab-rem'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('hidden'); });
   user = null; profile = null; currentTask = null; currentPhase = null;
   templates = {}; templatesLoaded = false;
@@ -11295,7 +11561,7 @@ function hideAllForms() {
   document.querySelectorAll('.fs-on').forEach(x => x.classList.remove('fs-on'));
   document.body.classList.remove('fs-mode');
   closeColFilter();
-  ['form-dynamic', 'form-templates', 'form-chain', 'form-tasks', 'form-reports', 'form-cheques', 'form-work', 'form-open', 'form-points', 'form-assign', 'form-myassigned', 'form-projects', 'form-approvals', 'form-push', 'form-reminders', 'form-devices', 'form-phases', 'form-rola', 'form-hpold', 'form-removeref', 'form-links', 'form-tempadmin', 'form-access', 'form-board', 'partial-section', 'recent-section']
+  ['form-dynamic', 'form-templates', 'form-chain', 'form-tasks', 'form-reports', 'form-cheques', 'form-work', 'form-open', 'form-points', 'form-assign', 'form-myassigned', 'form-projects', 'form-approvals', 'form-push', 'form-reminders', 'form-devices', 'form-phases', 'form-rola', 'form-hpold', 'form-hpsetup', 'form-removeref', 'form-links', 'form-tempadmin', 'form-access', 'form-board', 'partial-section', 'recent-section']
     .forEach(id => { const el = document.getElementById(id); if (el && !(id === 'form-reminders' && remDrawerOpen) && !(el.closest && el.closest('#fab-win'))) el.classList.add('hidden'); });
   document.querySelectorAll('#scr-entry [id^="form-"]').forEach(el => { if (!(el.closest && el.closest('#fab-win'))) el.classList.add('hidden'); });
 }
@@ -11412,6 +11678,7 @@ function renderFormInterface() {
   if (t.panel === "phases") { document.getElementById('form-phases').classList.remove('hidden'); loadPhases(); return; }
   if (t.panel === "rola") { document.getElementById('form-rola').classList.remove('hidden'); loadRola(); return; }
   if (t.panel === "hpold") { document.getElementById('form-hpold').classList.remove('hidden'); hpInfo(); return; }
+  if (t.panel === "hpsetup") { document.getElementById('form-hpsetup').classList.remove('hidden'); hpSetupPanel(); return; }
   if (t.panel === "removeref") { document.getElementById('form-removeref').classList.remove('hidden'); rrFind(true); return; }
   if (t.panel === "links") { document.getElementById('form-links').classList.remove('hidden'); linksInfo(); return; }
   if (t.panel === "tempadmin") { document.getElementById('form-tempadmin').classList.remove('hidden'); taLoad(); return; }
@@ -13685,7 +13952,7 @@ function localMs(ymd, clock) {
   return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, Number(c[2])).getTime();
 }
 
-const SLASH_FIELDS = { 'rem-title': 'rem', 'tr-text': 'rem', 'as-title': 'asg', 'ra-title': 'asg' };
+const SLASH_FIELDS = { 'rem-title': 'rem', 'tr-text': 'rem', 'as-title': 'asg', 'ra-title': 'asg', 'np-jobs': 'np' };
 let slashSt = null;
 
 function slashOpts(kind) {
@@ -13712,7 +13979,8 @@ function slashBox() {
 function slashHide() { slashSt = null; const b = document.getElementById('slash-sug'); if (b) b.classList.add('hidden'); }
 
 function slashInput(el, ev) {
-  const kind = SLASH_FIELDS[el.id];
+  let kind = SLASH_FIELDS[el.id];
+  if (kind === 'np') kind = /^\s*a\s*-/i.test(el.value) ? 'asg' : 'rem';
   if (!kind) return;
   const v = el.value, pos = el.selectionStart === null ? v.length : el.selectionStart;
   const m = v.slice(0, pos).match(/(?:^|\s)\/([^\/]*)$/);
@@ -13761,6 +14029,88 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') { e.stopPropagation(); slashHide(); }
 }, true);
 document.addEventListener('focusout', e => { if (slashSt && e.target === slashSt.el) setTimeout(() => { if (slashSt && document.activeElement !== slashSt.el) slashHide(); }, 150); }, true);
+
+let npDone = null, npBusy = false;
+
+function npToggle() { document.getElementById('np-wrap').classList.toggle('open'); const i = document.getElementById('np-jobs'); if (document.getElementById('np-wrap').classList.contains('open') && i) i.focus(); }
+
+function npKey(e, which) {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (slashSt && slashSt.el === e.target) return;
+  e.preventDefault();
+  if (which === 'jobs') npJobAdd(); else npDoneAdd();
+}
+
+async function npJobAdd() {
+  const el = document.getElementById('np-jobs');
+  const raw = String(el.value || '').trim();
+  if (!raw || npBusy) return;
+  const m = raw.match(/^\s*([ar])\s*-\s*/i);
+  const kind = m && m[1].toLowerCase() === 'a' ? 'a' : 'r';
+  const text = m ? raw.slice(m[0].length) : raw;
+  if (!text.trim()) return toast('Write the job after ' + (kind === 'a' ? 'a-' : 'r-'), true);
+  npBusy = true;
+  try {
+    if (kind === 'a') {
+      const sp = parseSlashes(text) || { title: text, people: [], when: null, priority: '', project: '' };
+      if (!sp.people.length) { npBusy = false; return toast('Add who does it with /Name, like: a-Check stock /Waqas /tmr', true); }
+      const date = sp.when ? sp.when.date : ymdLocal(new Date());
+      const dueMs = endOfDayMs(date, sp.when && sp.when.time ? sp.when.time : '6:00 PM');
+      const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
+      const cp = currentProject && currentProject !== ADMIN_PROJECT && PROJECTS.some(p => p.id === currentProject) ? currentProject : '';
+      const r = await apiCall('assignSave', { id: '', title: (sp.title || text).trim(), notes: '', people: sp.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: sp.priority || 'Normal', project: sp.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null, principal: '', myDay: true });
+      if (!r.ok) { npBusy = false; return toast(r.error || 'Could not save', true); }
+      toast('Assignment given to ' + sp.people.join(', ') + ' and put in your My Day.');
+    } else {
+      const all = remParseAll(text);
+      const p1 = all ? null : parseRemWhen(text);
+      const title = (all ? all.title : p1 ? p1.title : text).trim() || text;
+      const when = all ? all.when : p1;
+      const dueMs = when ? localMs(when.date, when.time || '12:00 AM') : 0;
+      const r = await apiCall('remSave', { id: '', title: title, notes: '', group: all ? all.group : '', tags: all ? all.tags.join(', ') : '', priority: 'Normal', dueMs: dueMs, allDay: !!(when && !when.time), repeat: null, remindMins: when ? '0' : '' });
+      if (!r.ok) { npBusy = false; return toast(r.error || 'Could not save', true); }
+      if (r.item) { await apiCall('myDay', { id: 'r:' + r.item.id, on: true }).then(m2 => { if (remData && m2 && m2.ok) remData.myDay = m2.myDay; }).catch(() => {}); if (remData) remData.items.push(r.item); }
+      toast('Reminder added to your My Day' + (when ? ' · ' + when.label : '') + '.');
+    }
+    el.value = '';
+    slashHide();
+    if (remData) { apiCallRaw('remList', {}).then(x => { if (x && x.ok) { remData = x; remCountUpdate(); try { renderReminders(); } catch (e) {} } }).catch(() => {}); }
+  } catch (e) { toast('Network error. Not saved.', true); }
+  npBusy = false;
+}
+
+function npDonePaint() {
+  const pop = document.getElementById('np-done-pop');
+  if (!pop) return;
+  const L = (npDone && npDone.notes) || [];
+  pop.innerHTML = `<div class="np-pop-h">&#10003; Done today · ${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))}</div>` + (L.length ? '<ol>' + L.map((n, i) => `<li><span><b class="np-n">${i + 1}.</b> ${escapeHtml(n.text)}</span><button type="button" title="Remove" onmousedown="event.preventDefault(); npDoneDel('${escapeHtml(n.id)}')">&#10005;</button></li>`).join('') + '</ol>' : '<div class="report-meta">Nothing yet. Type what you did and press Enter.</div>');
+}
+
+async function npDoneShow(on) {
+  const pop = document.getElementById('np-done-pop');
+  if (!pop) return;
+  pop.classList.toggle('hidden', !on);
+  if (!on) return;
+  npDonePaint();
+  if (!npDone || npDone.day !== ymdLocal(new Date())) { try { const r = await apiCallRaw('perfNote', { what: 'list' }); if (r && r.ok) { npDone = r; npDonePaint(); } } catch (e) {} }
+}
+
+async function npDoneAdd() {
+  const el = document.getElementById('np-done');
+  const text = String(el.value || '').trim();
+  if (!text) return;
+  el.value = '';
+  npDone = npDone || { day: ymdLocal(new Date()), notes: [] };
+  npDone.notes.push({ id: 'tmp', text: text });
+  npDonePaint();
+  try { const r = await apiCall('perfNote', { what: 'add', text: text }); if (r && r.ok) { npDone = r; npDonePaint(); } else { toast((r && r.error) || 'Could not save', true); el.value = text; } }
+  catch (e) { toast('Network error. Not saved.', true); el.value = text; }
+}
+
+async function npDoneDel(id) {
+  if (!id || id === 'tmp') return;
+  try { const r = await apiCall('perfNote', { what: 'del', id: id }); if (r && r.ok) { npDone = r; npDonePaint(); } } catch (e) {}
+}
 
 function asStaffList() {
   return Object.keys(STAFF).filter(n => !(user && user.level === 1 && n === 'Jawad'));
@@ -14296,7 +14646,7 @@ async function loadMyAssigned() {
     const cancelled = items.filter(x => x.status === 'Cancelled');
     list.innerHTML = cancelled.map(x => `<div class="assign-card cancelled"><h3>${escapeHtml(x.title)} <span class="status-pill status-cancel">Cancelled</span></h3><div class="report-meta">Cancelled${x.cancelledBy ? ' by <b>' + escapeHtml(x.cancelledBy) + '</b>' : ''}${x.cancelledAt ? ' · ' + escapeHtml(x.cancelledAt) : ''}. Nothing to do. It goes away by itself.</div></div>`).join('') + open.map(x => `
       <div class="assign-card${x.late ? ' late' : ''}">
-        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? myDaySun('a:' + x.id) : ''}${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${x.projectName ? `<span class="asg-proj" title="Project">${escapeHtml(x.projectName)}</span> ` : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${asgStagePill(x)} ${priorityBadge(x.priority)}${asgPtsPill(x)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
+        <h3 class="clicky" title="Click for details" onclick="document.getElementById('am-${escapeHtml(x.id)}').classList.toggle('hidden')">${user.name === profile.name ? myDaySun('a:' + x.id, x.priority) : ''}${user.name === profile.name ? `<span class="card-rem" title="Remind me about this one" data-t="${escapeHtml(x.title)}" onclick="event.stopPropagation(); taskRemStart(this.getAttribute('data-t'), 'From My Assigned', '', this)">&#128276;</span>` : ''}${x.important ? '<span class="imp-star">&#9733;</span> ' : ''}${x.projectName ? `<span class="asg-proj" title="Project">${escapeHtml(x.projectName)}</span> ` : ''}${escapeHtml(x.title)}${x.important ? '<span class="imp-badge">Important</span>' : ''} ${asgStagePill(x)} ${priorityBadge(x.priority)}${asgPtsPill(x)}${x.late ? '<span class="late-badge">Late' + (x.lateBy ? ' ' + escapeHtml(x.lateBy) : '') + '</span>' : ''}</h3>
         <div class="as-more hidden" id="am-${escapeHtml(x.id)}">${x.created ? '<span><b>Live since:</b> ' + escapeHtml(x.created) + '</span>' : ''}<span><b>Due:</b> ${escapeHtml(x.due)}</span>${x.late ? '<span class="band-late"><b>Late by ' + escapeHtml(x.lateBy || '') + '</b></span>' : x.left ? '<span><b>Working time left:</b> ' + escapeHtml(x.left) + '</span>' : ''}${x.by ? '<span><b>Given by:</b> ' + escapeHtml(x.by) + '</span>' : ''}${x.notes ? '<span style="flex-basis:100%"><b>Details:</b> ' + escapeHtml(x.notes) + '</span>' : ''}</div>
         <div class="report-meta">${x.by ? 'Assigned by <b>' + escapeHtml(x.by) + '</b> to <b>' + escapeHtml((x.people || []).join(', ')) + '</b> · ' : ''}${x.repeat ? '&#8635; ' + escapeHtml(scheduleSummary(x.repeat)) + ' · ' : ''}Due ${escapeHtml(x.due)}${x.next ? ' · Next: ' + escapeHtml(x.next) : ''}${x.shared ? ' · shared with ' + escapeHtml(x.people.filter(p => p !== profile.name).join(', ')) + ' (one Done closes it for all)' : ''}</div>
         ${x.notes ? `<div class="assign-notes">${escapeHtml(x.notes)}</div>` : '<div style="height:8px;"></div>'}
