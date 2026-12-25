@@ -2157,6 +2157,8 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 .np-md { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 0 6px; color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer; text-transform: none; letter-spacing: 0; }
 .np-md input { width: auto; margin: 0; accent-color: #f5d68a; }
 .np-box:first-child { display: flex; align-items: center; }
+#rem-drawer .remx-opts { gap: 5px; }
+#rem-drawer .remx-pill { padding: 4px 9px; font-size: 0.76rem; gap: 4px; }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
@@ -7491,7 +7493,7 @@ function renderRemEditor() {
   ed.innerHTML = `<div class="report-bar remx-formbar"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}<button class="btn btn-primary btn-small" id="btn-rem-save" onclick="saveRem()">${d.id ? 'Save' : 'Add reminder'}</button><button class="btn btn-small" onclick="remDraft = null; renderRemEditor()">Cancel</button></div>
     <input type="text" id="rem-title" class="remx-quick" value="${escapeHtml(d.title)}" placeholder="What to remember? Type / for day, priority or a date" autocomplete="off" oninput="remTitleTyped(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); saveRem(true);}">
     <div id="rem-parse" class="rem-parse"></div>
-    <div class="remx-opts">${`<label class="remx-pill remx-sunpill" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}</div>
+    <div class="remx-opts">${`<label class="remx-pill remx-sunpill" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}${d.id ? '' : remStepsPill('rem')}</div>
     ${d.notes || d.notesOpen ? `<textarea id="rem-notes" placeholder="Notes (optional)" oninput="remSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>` : ''}
     ${d.id ? '' : remStepsHtml('rem')}
     <div class="report-bar">
@@ -7799,7 +7801,7 @@ function renderRemAsgForm() {
   box.innerHTML = `<div class="report-bar remx-formbar"><b>&#128228; New assignment</b><span style="flex:1"></span><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>
     <input type="text" id="ra-title" class="remx-quick" placeholder="What needs doing? Type / for people, day, priority, points or a date" value="${escapeHtml(d.title)}" autocomplete="off" oninput="remAsgDraft.title = this.value; remAsgTyped(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); remAsgSave(true);}">
     <div id="ra-parse" class="rem-parse"></div>
-    <div class="remx-opts"><label class="remx-pill remx-sunpill" title="Also put it in your My Day"><input type="checkbox" id="ra-md-chk"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked; remAsgDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remAsgDraft.notesOpen = true; renderRemAsgForm(); setTimeout(() => { const n = document.getElementById('ra-notes'); if (n) n.focus(); }, 30)">+ Add details</button>`}</div>
+    <div class="remx-opts"><label class="remx-pill remx-sunpill" title="Also put it in your My Day"><input type="checkbox" id="ra-md-chk"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked; remAsgDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remAsgDraft.notesOpen = true; renderRemAsgForm(); setTimeout(() => { const n = document.getElementById('ra-notes'); if (n) n.focus(); }, 30)">+ Add details</button>`}${remStepsPill('ra')}</div>
     ${d.notes || d.notesOpen ? `<textarea rows="2" id="ra-notes" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>` : ''}
     ${remStepsHtml('ra')}
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
@@ -7821,7 +7823,18 @@ function remStepsList(kind) {
   return L.length ? L : [''];
 }
 
+function remStepsOpen(kind) {
+  const d = remStepsDraft(kind);
+  return !!(d && (d.stepsOpen || String(d.steps || '').trim()));
+}
+
+function remStepsPill(kind) {
+  if (remStepsOpen(kind)) return '';
+  return `<button type="button" class="remx-pill" onclick="remStepsDraft('${kind}').stepsOpen = true; ${kind === 'ra' ? 'renderRemAsgForm()' : 'renderRemEditor()'}; const s0 = document.getElementById('${kind}-step-0'); if (s0) s0.focus();">+ Add steps</button>`;
+}
+
 function remStepsHtml(kind) {
+  if (!remStepsOpen(kind)) return '';
   const L = remStepsList(kind);
   return `<div class="remx-steps" id="${kind}-steps"><div class="remx-steps-h">Steps <small>Enter adds the next step</small></div>${L.map((t, i) => `<div class="remx-step"><span class="remx-step-n">${i + 1}.</span><input type="text" id="${kind}-step-${i}" value="${escapeHtml(t)}" placeholder="${i === 0 ? 'First step (optional)' : 'Next step'}" autocomplete="off" oninput="remStepSet('${kind}', ${i}, this.value)" onkeydown="remStepKey(event, '${kind}', ${i})">${L.length > 1 ? `<button type="button" class="remx-step-x" title="Remove this step" onclick="remStepDel('${kind}', ${i})">&times;</button>` : ''}</div>`).join('')}</div>`;
 }
