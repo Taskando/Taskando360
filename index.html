@@ -2112,8 +2112,16 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 #form-reminders .rem-section .rem-icons { margin-left: auto; }
 #form-reminders .rem-sec-head .sidebar-count:not(.late) { background: #dde4d6; color: #3b4a3f; }
 #rem-drawer .remx-tabs .rem-tab { font-size: 0.82rem; padding: 8px 2px; gap: 3px; }
-#rem-drawer .remx-tabs .remx-ti, #rem-drawer .remx-lbl { display: none; }
+#rem-drawer .remx-tabs #rem-who-mine .remx-ti, #rem-drawer .remx-tabs #rem-who-assigned .remx-ti, #rem-drawer .remx-lbl { display: none; }
 #rem-drawer .remx-tabs .sidebar-count { padding: 0 5px; }
+#form-reminders .remx-formbar { margin-bottom: 8px; gap: 6px; flex-wrap: wrap; align-items: center; }
+#form-reminders .remx-mdpick { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; font-weight: 700; color: var(--text-main); }
+#form-reminders .remx-quick { margin-bottom: 4px; }
+#form-reminders .remx-slash { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; }
+#form-reminders .remx-slash:empty { display: none; }
+#form-reminders .remx-sunchip { background: #fdf3df; color: #8a5a00; border-color: #f0d9a8; }
+#form-reminders .remx-addnote { border: 1px dashed var(--border-strong); background: transparent; color: var(--text-dim); border-radius: 9px; padding: 6px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; margin: 2px 0 10px; }
+#form-reminders .remx-addnote:hover { color: var(--text-main); border-color: var(--pine, #24533a); }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
@@ -2769,6 +2777,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <input type="text" id="rem-q" class="report-search remx-search" placeholder="&#128269; Search" oninput="renderReminders()">
 <span class="remx-seg" id="rem-viewseg"><button id="rem-view-list" onclick="remView='list'; renderReminders()">List</button><button id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button></span>
 <select id="rem-gridby" class="report-search remx-sel" title="Group the list by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Group by: Date</option><option value="group">Group by: Group</option><option value="tag">Group by: Tag</option><option value="priority">Group by: Priority</option></select>
+<select id="rem-asgby" class="report-search remx-sel hidden" title="Group the assignments by" onchange="asgGroupBy = this.value; try { localStorage.setItem('tk_asg_by', asgGroupBy); } catch (e) {} renderReminders()"><option value="">Group by: Stage</option><option value="person">Group by: Assignee</option></select>
 <button class="rem-gear remx-fbtn" id="rem-gear" title="Show or hide the filters (to do or done, groups, tags, people)" onclick="remGearToggle()">Filters<span class="remx-fn" id="rem-fcount"></span></button>
 <button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button>
 </div>
@@ -7341,11 +7350,15 @@ function remGroupsAll() {
 function remParseAll(v) {
   const parts = String(v || '').split(/(?:^|\s)\/(?=\S)/);
   if (parts.length < 2) return null;
-  const out = { title: parts[0].trim(), when: null, group: '', tags: [], found: false };
+  const out = { title: parts[0].trim(), when: null, group: '', tags: [], myDay: false, priority: '', found: false };
   const groups = remGroupsAll();
   parts.slice(1).forEach(seg => {
     const raw = seg.replace(/\s+/g, ' ').trim();
     if (!raw) return;
+    const rl = raw.toLowerCase();
+    if (rl === 'myday' || rl === 'my day') { out.myDay = true; out.found = true; return; }
+    const pr = ASSIGN_PRIORITIES.filter(x => x.toLowerCase() === rl)[0];
+    if (pr) { out.priority = pr; out.found = true; return; }
     const w = parseRemWhen('x /' + raw.toLowerCase());
     if (w) { out.when = w; out.found = true; return; }
     const low = raw.toLowerCase();
@@ -7362,12 +7375,13 @@ function remTitleTyped(v) {
   const all = remParseAll(v);
   const elx = document.getElementById('rem-parse');
   if (elx && all) {
-    elx.innerHTML = (all.when ? `<span class="rem-when">&#128197; ${escapeHtml(all.when.label)}</span>` : '') + (all.group ? `<span class="rem-when">&#128193; ${escapeHtml(all.group)}</span>` : '') + all.tags.map(t => `<span class="rem-when">&#127991; ${escapeHtml(t)}</span>`).join('');
+    if (all.myDay && remDraft) { remDraft.myDay = true; const mc = document.getElementById('rem-md-chk'); if (mc) mc.checked = true; }
+    elx.innerHTML = (all.myDay ? '<span class="rem-when remx-sunchip">&#9728;&#65039; My Day</span>' : '') + (all.priority ? `<span class="rem-when">&#9873; ${escapeHtml(all.priority)}</span>` : '') + (all.when ? `<span class="rem-when">&#128197; ${escapeHtml(all.when.label)}</span>` : '') + (all.group ? `<span class="rem-when">&#128193; ${escapeHtml(all.group)}</span>` : '') + all.tags.map(t => `<span class="rem-when">&#127991; ${escapeHtml(t)}</span>`).join('');
     return;
   }
   const p = parseRemWhen(v);
   const el = document.getElementById('rem-parse');
-  if (el) el.innerHTML = p ? `<span class="rem-when">&#128197; ${escapeHtml(p.label)}</span> <small class="report-meta">from what you typed after /</small>` : '<small class="report-meta">Tip: type / and a date, like "Pay bill /12th Nov 16" or "/tomorrow 9am" or "/next sunday".</small>';
+  if (el) el.innerHTML = p ? `<span class="rem-when">&#128197; ${escapeHtml(p.label)}</span> <small class="report-meta">from what you typed after /</small>` : '<small class="report-meta">Tip: type / for /myday, /urgent, /high, /low or a date like /tomorrow 9am. Enter saves and opens the next one.</small>';
 }
 
 function applyRemWhen() {
@@ -7379,6 +7393,8 @@ function applyRemWhen() {
       if (all.when.time) { remDraft.allDay = false; remDraft.time = all.when.time; } else remDraft.allDay = true;
     }
     if (all.group && !remDraft.group) remDraft.group = all.group;
+    if (all.myDay) remDraft.myDay = true;
+    if (all.priority) remDraft.priority = all.priority;
     if (all.tags.length) {
       const have = String(remDraft.tags || '').split(',').map(x => x.trim()).filter(Boolean);
       all.tags.forEach(t => { if (have.map(x => x.toLowerCase()).indexOf(t.toLowerCase()) === -1) have.push(t); });
@@ -7432,11 +7448,13 @@ function renderRemEditor() {
   ed.classList.remove('hidden');
   const groups = remData ? remData.groups : [];
   const rp = d.repeat;
-  ed.innerHTML = `<div class="report-bar" style="margin-bottom:8px;"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}</div>
-    <input type="text" id="rem-title" value="${escapeHtml(d.title)}" placeholder="What to remember, e.g. Order Homa /12th Nov 16" oninput="remTitleTyped(this.value)" onkeydown="if(event.key==='Enter')saveRem()">
+  ed.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveRem(true); } };
+  ed.innerHTML = `<div class="report-bar remx-formbar"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}<button class="btn btn-primary btn-small" id="btn-rem-save" onclick="saveRem()">${d.id ? 'Save' : 'Add reminder'}</button><button class="btn btn-small" onclick="remDraft = null; renderRemEditor()">Cancel</button></div>
+    ${d.id ? '' : `<label class="field-req-pick remx-mdpick" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}
+    <input type="text" id="rem-title" class="remx-quick" value="${escapeHtml(d.title)}" placeholder="What to remember? Type / for My Day, priority or a date" autocomplete="off" oninput="remTitleTyped(this.value); remSlashMenu(this, 'rem-slash')" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); saveRem(true);}">
+    <div id="rem-slash" class="remx-slash"></div>
     <div id="rem-parse" class="rem-parse"></div>
-    <textarea placeholder="Notes (optional)" oninput="remSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>
-    ${d.id ? '' : `<label class="field-req-pick" title="Also put it in today's My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked)"> &#9728;&#65039; Add to My Day</label>`}
+    ${d.notes || d.notesOpen ? `<textarea id="rem-notes" placeholder="Notes (optional)" oninput="remSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>` : `<button type="button" class="remx-addnote" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}
     ${d.id ? '' : `<textarea class="steps-in" placeholder="Steps (optional, one per line)" oninput="remSet('steps', this.value)">${escapeHtml(d.steps || '')}</textarea>`}
     <div class="report-bar">
       <label class="inline-label">Date <input type="date" value="${escapeHtml(d.date)}" onchange="remSet('date', this.value, true)"></label>
@@ -7459,16 +7477,14 @@ function renderRemEditor() {
       <label class="inline-label">Priority <select onchange="remSet('priority', this.value)">${ASSIGN_PRIORITIES.map(p => `<option${d.priority === p ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
     </div>
     <div id="rem-tag-sug" class="rem-sug"></div>
-    <div class="builder-actions">
-      <button class="btn btn-primary" id="btn-rem-save" onclick="saveRem()">${d.id ? 'Save' : 'Add reminder'}</button>
-      <button class="btn" onclick="remDraft = null; renderRemEditor()">Cancel</button>
-      ${d.id ? `<button class="btn icon-cross" onclick="remAct('${escapeHtml(d.id)}', 'delete')">Delete</button>` : ''}
-    </div>`;
+    ${d.id ? `<div class="builder-actions"><button class="btn icon-cross" onclick="remAct('${escapeHtml(d.id)}', 'delete')">Delete</button></div>` : ''}`;
   remTitleTyped(d.title);
 }
 
-async function saveRem() {
+async function saveRem(next) {
   const d = remDraft;
+  const btn0 = document.getElementById('btn-rem-save');
+  if (btn0 && btn0.disabled) return;
   if (d) applyRemWhen();
   if (!d || !d.title.trim()) return toast('Write what to remember.', true);
   if (d.repeatOn && d.repeat.freq === 'weekly' && !(d.repeat.days || []).length) return toast('Pick at least one day.', true);
@@ -7479,9 +7495,13 @@ async function saveRem() {
     const r = await apiCall('remSave', { steps: d.id ? undefined : String(d.steps || '').split('\n').map(x => x.trim()).filter(Boolean), id: d.id, title: d.title.trim(), notes: d.notes, group: d.group, tags: d.tags, priority: d.priority, dueMs: dueMs, allDay: !!(d.date && d.allDay), repeat: d.date && d.repeatOn ? d.repeat : null, remindMins: d.date ? d.remind : '', nagMins: d.date ? d.nag || '' : '' });
     if (!r.ok) { btn.disabled = false; return toast(r.error || 'Could not save', true); }
     toast(d.id ? 'Saved.' : 'Reminder added.');
-    if (!d.id && d.myDay && r.item && remData) myDayToggle('r:' + r.item.id);
+    if (d.myDay && r.item && remData && (remData.myDay || []).indexOf('r:' + r.item.id) === -1) myDayToggle('r:' + r.item.id);
     remDraft = null;
     renderRemEditor();
+    if (next && !d.id) {
+      remEdit('');
+      if (remDraft) { remDraft.myDay = !!d.mdBox; remDraft.mdBox = !!d.mdBox; remDraft.group = d.group || ''; renderRemEditor(); setTimeout(() => { const el = document.getElementById('rem-title'); if (el) el.focus(); }, 80); }
+    }
     if (remData && r.item) {
       const i = remData.items.findIndex(x => x.id === r.item.id);
       if (i === -1) remData.items.push(r.item); else remData.items[i] = r.item;
@@ -7736,18 +7756,53 @@ function renderRemAsgForm() {
   const d = remAsgDraft, box = document.getElementById('rem-asg-form');
   if (!box || !d) return;
   const people = Object.keys(STAFF).sort();
-  box.innerHTML = `<b>&#128228; New assignment</b>
-    <input type="text" id="ra-title" placeholder="What needs doing? Type / for people, priority, day" value="${escapeHtml(d.title)}" oninput="remAsgDraft.title = this.value">
+  box.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); remAsgSave(true); } };
+  box.innerHTML = `<div class="report-bar remx-formbar"><b>&#128228; New assignment</b><span style="flex:1"></span><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>
+    <label class="field-req-pick ra-myday remx-mdpick" title="Also put it in your My Day"><input type="checkbox" id="ra-md-chk"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked; remAsgDraft.mdBox = this.checked"> &#9728;&#65039; Add to my My Day</label>
+    <input type="text" id="ra-title" class="remx-quick" placeholder="What needs doing? Type / for people, priority, day or My Day" value="${escapeHtml(d.title)}" autocomplete="off" oninput="remAsgDraft.title = this.value; remAsgTyped(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); remAsgSave(true);}">
+    <div id="ra-slash" class="remx-slash"></div>
+    <div id="ra-parse" class="rem-parse"></div>
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
     <div class="ra-grid"><label>Due date<input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><label>Time${clockPicker('ra_t', d.time, "remAsgDraft.time = readClock('ra_t')")}</label><label>Priority<select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
     ${(() => { const PL = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT && !/^__/.test(p.id)); if (!d.project) { const cp = PL.filter(p => p.id === currentProject)[0]; d.project = (cp || PL[0] || {}).id || ''; } return PL.length ? `<label>Project<select onchange="remAsgDraft.project = this.value">${PL.map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</select></label>` : ''; })()}</div>
-    <textarea rows="2" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>
+    ${d.notes || d.notesOpen ? `<textarea rows="2" id="ra-notes" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>` : `<button type="button" class="remx-addnote" onclick="remAsgDraft.notesOpen = true; renderRemAsgForm(); setTimeout(() => { const n = document.getElementById('ra-notes'); if (n) n.focus(); }, 30)">+ Add details</button>`}
     <textarea rows="2" class="steps-in" placeholder="Steps (optional, one per line)" oninput="remAsgDraft.steps = this.value">${escapeHtml(d.steps || '')}</textarea>
     <div class="ra-grid"><label class="ra-full" title="The principal sees this task and its chat, and gets its notifications">Principal<select onchange="remAsgDraft.principal = this.value"><option value="">None</option>${people.map(n => `<option${d.principal === n ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label>
     ${user && user.level <= 1 ? `<label>&#11088; Points on time<input type="number" placeholder="0" value="${escapeHtml(d.on)}" oninput="remAsgDraft.on = this.value"></label><label>Points if late<input type="number" placeholder="0" value="${escapeHtml(d.late)}" oninput="remAsgDraft.late = this.value"></label>` : ''}</div>
     ${nagSelect(d.nag, "remAsgDraft.nag = this.value")}
-    <label class="field-req-pick ra-myday" title="Also put it in your My Day"><input type="checkbox"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked"> &#9728;&#65039; Add to my My Day</label>
-    <div class="report-bar" style="margin:4px 0"><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>`;
+`;
+  remAsgTyped(document.getElementById('ra-title'));
+}
+
+function remAsgTyped(inp) {
+  if (!inp) return;
+  const el = document.getElementById('ra-parse');
+  remSlashMenu(inp, 'ra-slash');
+  if (!el) return;
+  const p = parseSlashes(inp.value);
+  if (!p) { el.innerHTML = '<small class="report-meta">Tip: type / for a person, /myday, /urgent, /high, /low or a day like /tomorrow. Enter saves and opens the next one.</small>'; return; }
+  if (p.myDay && remAsgDraft) { remAsgDraft.myDay = true; const mc = document.getElementById('ra-md-chk'); if (mc) mc.checked = true; }
+  el.innerHTML = (p.myDay ? '<span class="rem-when remx-sunchip">&#9728;&#65039; My Day</span>' : '') + (p.priority ? `<span class="rem-when">&#9873; ${escapeHtml(p.priority)}</span>` : '') + (p.when ? `<span class="rem-when">&#128197; ${escapeHtml(p.when.label)}</span>` : '') + p.people.map(n => `<span class="rem-when">&#128100; ${escapeHtml(n)}</span>`).join('') + (p.project ? `<span class="rem-when">&#128193; ${escapeHtml(p.projectName)}</span>` : '');
+}
+
+const REM_SLASH_OPTS = ['myday', 'urgent', 'high', 'normal', 'low', 'today', 'tomorrow'];
+
+function remSlashMenu(inp, boxId) {
+  const box = document.getElementById(boxId);
+  if (!box || !inp) return;
+  const m = /(?:^|\s)\/([a-z]*)$/i.exec(inp.value);
+  if (!m) { box.innerHTML = ''; return; }
+  const q = m[1].toLowerCase();
+  const opts = REM_SLASH_OPTS.filter(o => o.indexOf(q) === 0);
+  box.innerHTML = opts.length ? opts.map(o => `<button type="button" class="rem-sug-btn${o === 'myday' ? ' remx-sunchip' : ''}" onmousedown="event.preventDefault(); remSlashPick('${inp.id}', '${o}')">${o === 'myday' ? '&#9728;&#65039; ' : ''}/${o}</button>`).join('') : '';
+}
+
+function remSlashPick(inpId, word) {
+  const inp = document.getElementById(inpId);
+  if (!inp) return;
+  inp.value = inp.value.replace(/\/([a-z]*)$/i, '/' + word + ' ');
+  inp.focus();
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 function remAsgPerson(n) {
@@ -7756,11 +7811,14 @@ function remAsgPerson(n) {
   renderRemAsgForm();
 }
 
-async function remAsgSave() {
+async function remAsgSave(next) {
   const d = remAsgDraft;
+  const b0 = document.getElementById('ra-save');
+  if (!d || (b0 && b0.disabled)) return;
   const sp = parseSlashes(d.title);
   if (sp) {
     d.title = sp.title;
+    if (sp.myDay) d.myDay = true;
     sp.people.forEach(n => { if (d.people.indexOf(n) === -1) d.people.push(n); });
     if (sp.priority) d.priority = sp.priority;
     if (sp.when) { d.date = sp.when.date; if (sp.when.time) d.time = sp.when.time; }
@@ -7784,6 +7842,10 @@ async function remAsgSave() {
     toast('Assigned to ' + d.people.join(', ') + '.');
     remAsgDraft = null;
     document.getElementById('rem-asg-form').classList.add('hidden');
+    if (next) {
+      remAsgNew();
+      if (remAsgDraft) { Object.assign(remAsgDraft, { people: d.people.slice(), date: d.date, time: d.time, project: d.project, myDay: !!d.mdBox, mdBox: !!d.mdBox }); renderRemAsgForm(); const t = document.getElementById('ra-title'); if (t) t.focus(); }
+    }
     remWho = 'assigned';
     loadReminders();
   } catch (e) { if (b) b.disabled = false; toast('Network error', true); }
@@ -7976,10 +8038,10 @@ function remWideSide() {
 function remHeadPaint(tabN) {
   const name = REM_VIEW_NAMES[remWho] || 'Reminders';
   const dt = document.getElementById('rem-drawer-title');
-  if (dt) dt.textContent = name;
+  if (dt) dt.textContent = (remWho === 'myday' ? '\u2600\uFE0F ' : '') + name;
   if (!remDrawerOpen && currentTask === MY_REMINDERS) {
     const h = document.getElementById('bold-task-header');
-    if (h) h.textContent = name;
+    if (h) h.textContent = (remWho === 'myday' ? '\u2600\uFE0F ' : '') + name;
   }
   const items = (remData && remData.items) || [];
   const nLate = items.filter(x => x.status === 'Open' && x.late).length;
@@ -8000,6 +8062,8 @@ function remHeadPaint(tabN) {
   if (seg) seg.classList.toggle('hidden', remWho !== 'mine' || remGridBy !== 'date' || remWideSide());
   const gsel = document.getElementById('rem-gridby');
   if (gsel) gsel.classList.toggle('hidden', remWho !== 'mine');
+  const asel = document.getElementById('rem-asgby');
+  if (asel) { asel.classList.toggle('hidden', remWho !== 'assigned'); if (asel.value !== asgGroupBy) asel.value = asgGroupBy; }
   const fm = document.getElementById('form-reminders');
   if (fm) fm.setAttribute('data-tab', remWho);
   const nF = (valOf('rem-show') && valOf('rem-show') !== 'todo' ? 1 : 0) + (valOf('rem-group') ? 1 : 0) + (valOf('rem-tag') ? 1 : 0) + (valOf('rem-person') ? 1 : 0);
@@ -8026,7 +8090,24 @@ function remSideHtml(list) {
 function remNewForTab() {
   if (remWho === 'assigned' && remData && remData.canAssign) return remAsgNew();
   remEdit('');
-  if (remWho === 'myday' && remDraft && !remDraft.id) { remDraft.myDay = true; renderRemEditor(); }
+  if (remWho === 'myday' && remDraft && !remDraft.id) { remDraft.myDay = true; remDraft.mdBox = true; renderRemEditor(); }
+}
+
+let asgGroupBy = (() => { try { return localStorage.getItem('tk_asg_by') || ''; } catch (e) { return ''; } })();
+
+function remAsgByPersonHtml(lists) {
+  const by = {}, seen = {};
+  lists.forEach(([L, role]) => L.forEach(a => {
+    if (asgStageF && asgStageKey(a) !== asgStageF) return;
+    const ppl = (a.people || []).length ? a.people : ['No one'];
+    ppl.forEach(n => {
+      const k = n + '|' + a.id;
+      if (seen[k]) return;
+      seen[k] = 1;
+      (by[n] = by[n] || []).push([a, role]);
+    });
+  }));
+  return Object.keys(by).sort((x, y) => (x === 'No one') - (y === 'No one') || x.localeCompare(y)).map(n => `<div class="rem-section"><div class="rem-sec-head">&#128100; ${escapeHtml(n)} <span class="sidebar-count">${by[n].length}</span></div>${by[n].map(([a, role]) => asgRemHtml(a, role === true, role === 'watch')).join('')}</div>`).join('');
 }
 
 function remFiltersClear() {
@@ -8093,7 +8174,14 @@ function renderReminders() {
     const allA = ass.concat(myDone, byMe, remData.watch || []);
     const cnt = k => allA.filter(a => asgStageKey(a) === k).length;
     if (sb) sb.innerHTML = `<button class="${!asgStageF ? 'on' : ''}" onclick="asgStageF = ''; renderReminders()">All <b>${allA.length}</b></button>` + ASG_ORDER.map(([k, n]) => cnt(k) ? `<button class="${asgStageF === k ? 'on' : ''} st-${k === 'closed' ? 'done' : k}" onclick="asgStageF = asgStageF === '${k}' ? '' : '${k}'; renderReminders()">${escapeHtml(n.replace(' · waiting to close', ''))} <b>${cnt(k)}</b></button>` : '').join('');
-    const watchHtml = asgGroupedHtml('I am principal (watching)', (remData.watch || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1).filter(pOk), 'watch');
+    const watchList = (remData.watch || []).filter(a => !rq2 || (a.title + ' ' + (a.people || []).join(' ')).toLowerCase().indexOf(rq2) !== -1).filter(pOk);
+    if (asgGroupBy === 'person') {
+      box.innerHTML = hidBar + remAsgByPersonHtml([[ass.concat(myDone), false], [byMe, true], [watchList, 'watch']]) || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
+      document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
+      document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
+      return;
+    }
+    const watchHtml = asgGroupedHtml('I am principal (watching)', watchList, 'watch');
     box.innerHTML = hidBar + assHtml + byMeHtml + watchHtml || '<div class="empty-tile" style="padding:30px 20px;">Nothing assigned right now.</div>';
     document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
@@ -14276,6 +14364,7 @@ function parseSlashes(text) {
   const take = (w, loose) => {
     let x;
     if (PRI.indexOf(w) !== -1) { out.priority = w.charAt(0).toUpperCase() + w.slice(1); return true; }
+    if (w === 'myday' || w === 'my day') { out.myDay = true; return true; }
     if ((x = person(w, false))) { if (out.people.indexOf(x) === -1) out.people.push(x); return true; }
     if ((x = proj(w, false))) { out.project = x.id; out.projectName = x.name; return true; }
     if ((x = when(w))) { out.when = x; return true; }
