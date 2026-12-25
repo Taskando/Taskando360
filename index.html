@@ -3519,7 +3519,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R71";
+const APP_VERSION = "R72";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -12189,6 +12189,27 @@ function chainGuessNext(taskName) {
   return out;
 }
 
+function addOpenedItems(list) {
+  const kOf = x => [x.taskName, String(x.refNo || '').trim().toLowerCase(), String(x.caseNo || '').trim().toLowerCase()].join('|');
+  const have = {};
+  pendingItems.forEach(x => { have[x.pendingId] = true; });
+  (list || []).forEach(x => { if (x && x.pendingId && !have[x.pendingId] && !finalInflight[kOf(x)]) { pendingItems.push(x); have[x.pendingId] = true; } });
+  writePendingCache();
+  if (currentTask) renderPendingStrip();
+  renderTaskSidebar();
+}
+
+let pendVerSeen = '';
+setInterval(async () => {
+  if (document.hidden || !user || finalQ.length || refreshing) return;
+  try {
+    const r = await apiCallRaw('pendingVer');
+    if (!r || !r.ok || !r.v) return;
+    if (pendVerSeen && r.v !== pendVerSeen && Date.now() - pendLastLoad > 4000) { pendLastLoad = Date.now(); loadPending(); }
+    pendVerSeen = r.v;
+  } catch (e) {}
+}, 10000);
+
 function finalOptAll() {
   let out = [];
   Object.keys(finalOpt).forEach(k => { out = out.concat(finalOpt[k]); });
@@ -12212,7 +12233,7 @@ async function finalQRun() {
       const job = finalQ[0];
       let result = null, tries = 0;
       while (true) {
-        try { result = await apiWithExitReason('finalAdd', Object.assign(finalQ.length === 1 ? { withPending: visibleTaskNames() } : {}, job.payload)); break; }
+        try { result = await apiWithExitReason('finalAdd', job.payload); break; }
         catch (e) { tries++; if (tries >= 3) { result = { ok: false, error: 'No internet connection' }; break; } await new Promise(r => setTimeout(r, 1500 * tries)); }
       }
       finalQ.shift();
@@ -12228,6 +12249,10 @@ async function finalQRun() {
         renderTaskSidebar();
       } else {
         if (result.chequeNote || result.nextTask) toast(job.label + ': ' + savedMessage(result));
+        if (Array.isArray(result.opened)) {
+          pendingItems = pendingItems.filter(x => optMine.indexOf(x) === -1);
+          addOpenedItems(result.opened);
+        }
         if (!finalQ.length) { if (result.pendingList && result.pendingList.ok) applyPendingResult(result.pendingList); else loadPending(); }
         if (job.usedPartial) loadPartials();
       }
@@ -16777,15 +16802,31 @@ function fillAddCaseOwners() {
 async function saveAddCase() {
   const task = valOf('ac-task');
   if (!task) return toast('Pick a task.', true);
-  if (!valOf('ac-ref') && !valOf('ac-case')) return toast('Type a Ref No or Case No.', true);
-  const btn = document.getElementById('btn-addcase');
-  btn.disabled = true;
+  const ref = valOf('ac-ref'), cs = valOf('ac-case');
+  if (!ref && !cs) return toast('Type a Ref No or Case No.', true);
+  const lc = v => String(v || '').trim().toLowerCase();
+  if (pendingItems.some(x => x.taskName === task && !x.optimistic && ((ref && lc(x.refNo) === lc(ref)) || (cs && lc(x.caseNo) === lc(cs))))) return toast('This case is already waiting on ' + task, true);
+  const payload = { task: task, refNo: ref, caseNo: cs, customerName: valOf('ac-name'), assignedTo: valOf('ac-for') };
+  const temp = { pendingId: 'opt_add_' + Date.now(), taskName: task, refNo: ref, caseNo: cs, createdAt: '', createdBy: (user && (user.staffName || user.name)) || '', customerName: payload.customerName, customerMobile: '', inputs: '', corporate: '', important: false, assignedTo: payload.assignedTo, arrivedMs: Date.now(), optimistic: true };
+  pendingItems = pendingItems.concat([temp]);
+  closeAddCase();
+  if (currentTask) renderPendingStrip();
+  renderTaskSidebar();
+  toast('Added to ' + task + '.');
   try {
-    const r = await apiCall('pendingAdd', { task: task, refNo: valOf('ac-ref'), caseNo: valOf('ac-case'), customerName: valOf('ac-name'), assignedTo: valOf('ac-for') });
-    if (!r.ok) toast(r.error || 'Could not add it', true);
-    else { toast('Added to ' + task + (r.name ? ' · ' + r.name : '') + '.'); closeAddCase(); loadPending(); }
-  } catch (e) { toast('Network error', true); }
-  btn.disabled = false;
+    const r = await apiCallRaw('pendingAdd', payload);
+    pendingItems = pendingItems.filter(x => x !== temp);
+    if (!r || !r.ok) toast(((r && r.error) || 'Could not add it') + ' (' + (ref || cs) + ' was not added)', true);
+    else { addOpenedItems(r.opened); if (r.name) toast('Added to ' + task + ' · ' + r.name + '.'); }
+    if (currentTask) renderPendingStrip();
+    renderTaskSidebar();
+    loadPending();
+  } catch (e) {
+    pendingItems = pendingItems.filter(x => x !== temp);
+    if (currentTask) renderPendingStrip();
+    renderTaskSidebar();
+    toast('Network error: ' + (ref || cs) + ' was not added.', true);
+  }
 }
 
 const FIREBASE_WEB = {
