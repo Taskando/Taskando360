@@ -8979,8 +8979,9 @@ function pendBubble(list) {
 
 function pendDots(n, nLate, cls) {
   if (!n) return '';
-  const tip = n + ' pending' + (nLate ? ', ' + nLate + ' of them late' : '');
-  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
+  const ok = Math.max(0, n - (nLate || 0));
+  const tip = (ok ? ok + ' pending, not late' : '') + (ok && nLate ? ' · ' : '') + (nLate ? nLate + ' late' : '');
+  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}">${ok ? `<span class="sidebar-count pc-pend">${ok}</span>` : ''}${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
 }
 
 function pendingCountForProject(pid) {
