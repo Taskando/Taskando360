@@ -2162,6 +2162,18 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 #form-reminders .remx-rule { background: #fff; border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; font-size: 0.82rem; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text-main); }
 #form-reminders .remx-plus { color: var(--ok, #2e9b62); }
 #form-reminders .ra-grid > .remx-rule { grid-column: 1 / -1; }
+#form-reminders .remx-tabs { margin: 0 0 10px; }
+#form-reminders .remx-searchrow { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; }
+#form-reminders .remx-searchrow .remx-search { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; height: 38px; }
+#form-reminders .remx-icon { flex: 0 0 38px; width: 38px; height: 38px; border: 1px solid var(--border-strong); background: #fff; border-radius: 10px; font-size: 1rem; font-weight: 800; color: var(--text-main); cursor: pointer; padding: 0; line-height: 1; }
+#form-reminders .remx-icon:hover { border-color: var(--pine, #24533a); }
+#form-reminders .remx-addbtn { background: var(--pine, #24533a); border-color: var(--pine, #24533a); color: #fff; font-size: 1.35rem; }
+#form-reminders .remx-addwrap { position: relative; flex: 0 0 auto; display: inline-flex; }
+#form-reminders .remx-addmenu { position: absolute; right: 0; top: 44px; z-index: 50; background: #fff; border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 12px 30px rgba(40,55,25,0.18); padding: 6px; display: flex; flex-direction: column; min-width: 190px; }
+#form-reminders .remx-addmenu.hidden { display: none; }
+#form-reminders .remx-addmenu button { border: 0; background: transparent; text-align: left; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; color: var(--text-main); cursor: pointer; }
+#form-reminders .remx-addmenu button:hover { background: var(--accent-softer); }
+#form-reminders .remx-addmenu button.hidden { display: none; }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
@@ -2177,8 +2189,8 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 <span class="site-title">Taskando</span>
 </div>
 <div class="header-right">
-<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><div id="np-jobs-pop" class="np-pop np-preview hidden"></div><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Jobs: type, Enter (a- assignment · r- reminder · /when /group /high /p+5-2)" title="Jobs canvas: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" oninput="npJobsTyped()" onfocus="npJobsTyped()" onblur="setTimeout(() => { const pp = document.getElementById('np-jobs-pop'); if (pp) pp.classList.add('hidden'); }, 200)" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today: type, Enter" title="Performance canvas: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
-<button id="np-btn" class="icon-action hidden" onclick="npToggle()" title="Note pad: jobs and done today" aria-label="Note pad"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></button>
+<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><div id="np-jobs-pop" class="np-pop np-preview hidden"></div><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Reminders / Assignments (a- assignment · /day /high /p+5-2)" title="Reminders / Assignments: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" oninput="npJobsTyped()" onfocus="npJobsTyped()" onblur="setTimeout(() => { const pp = document.getElementById('np-jobs-pop'); if (pp) pp.classList.add('hidden'); }, 200)" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today" title="Done today: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
+<button id="np-btn" class="icon-action hidden" onclick="npToggle()" title="Reminders / Assignments and Done today" aria-label="Note pad"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></button>
 <span id="active-user-display" class="user-meta hidden"></span>
 <button id="btn-search" class="icon-action hidden" onclick="openUniSearch()" title="Search any Ref No, Case No, consignment, name or mobile" aria-label="Search">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -2802,20 +2814,22 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="rem-drawer" class="rem-drawer hidden"><div class="rem-drawer-h"><b id="rem-drawer-title" class="remx-dtitle">Reminders</b><button class="btn btn-small" onclick="remPanelToggle(false)" title="Close">&times;</button></div><div id="rem-drawer-body"></div></div>
 <div id="rem-home" class="hidden"></div>
 <div id="form-reminders" class="hidden remx">
-<div class="remx-head">
-<div class="remx-sub" id="rem-h-sub"></div>
-<div class="remx-acts">
-<button class="btn btn-small remx-mode" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;<span class="remx-lbl"> Full page</span></button>
-<button class="btn btn-small hidden" id="rem-asg-btn" onclick="remAsgNew()">+ New assignment</button>
-<button class="btn btn-small hidden" id="rem-rem-btn" onclick="remEdit('')">+ New reminder</button>
-<button class="btn btn-primary btn-small" id="rem-new-btn" onclick="remNewForTab()">+ New reminder</button>
-</div>
-</div>
 <div class="rem-top remx-tabs"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">My Day</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">Reminders</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">Assignments</button></div>
+<div class="remx-head hidden">
+<div class="remx-sub" id="rem-h-sub"></div>
+<button class="hidden" id="rem-asg-btn" onclick="remAsgNew()"></button>
+<button class="hidden" id="rem-rem-btn" onclick="remEdit('')"></button>
+<button class="hidden" id="rem-new-btn" onclick="remNewForTab()"></button>
+</div>
+<div class="remx-searchrow">
+<input type="text" id="rem-q" class="report-search remx-search" placeholder="&#128269; Search" oninput="renderReminders()">
+<button class="remx-icon" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button>
+<span class="remx-addwrap"><button class="remx-icon remx-addbtn" id="rem-plus" title="Add a reminder or an assignment" onclick="event.stopPropagation(); remPlusMenu()">+</button>
+<span class="remx-addmenu hidden" id="rem-plus-menu"><button onclick="remPlusPick('rem')">&#9200; New reminder</button><button id="rem-plus-asg" onclick="remPlusPick('asg')">&#128228; New assignment</button></span></span>
+</div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
 <div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
 <div class="remx-tools" id="rem-tools">
-<input type="text" id="rem-q" class="report-search remx-search" placeholder="&#128269; Search" oninput="renderReminders()">
 <span class="remx-seg" id="rem-viewseg"><button id="rem-view-list" onclick="remView='list'; renderReminders()">List</button><button id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button></span>
 <select id="rem-gridby" class="report-search remx-sel" title="Group the list by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Group by: Date</option><option value="group">Group by: Group</option><option value="tag">Group by: Tag</option><option value="priority">Group by: Priority</option></select>
 <select id="rem-asgby" class="report-search remx-sel hidden" title="Group the assignments by" onchange="asgGroupBy = this.value; try { localStorage.setItem('tk_asg_by', asgGroupBy); } catch (e) {} renderReminders()"><option value="">Group by: Stage</option><option value="person">Group by: Assignee</option></select>
@@ -8206,6 +8220,24 @@ function remSideHtml(list) {
     <div>&#9728;&#65039; ${md.length} in My Day</div><div>&#9200; ${remToday} reminder${remToday === 1 ? '' : 's'} due today</div><div>${ASG_ICON} ${asgToday} assignment${asgToday === 1 ? '' : 's'} due today</div>${nLate ? `<div class="remx-late">${nLate} overdue</div>` : ''}</div></aside>`;
 }
 
+function remPlusMenu(force) {
+  const m = document.getElementById('rem-plus-menu');
+  if (!m) return;
+  const open = force === undefined ? m.classList.contains('hidden') : force;
+  const a = document.getElementById('rem-plus-asg');
+  if (a) a.classList.toggle('hidden', !(remData && remData.canAssign));
+  m.classList.toggle('hidden', !open);
+}
+
+function remPlusPick(kind) {
+  remPlusMenu(false);
+  if (kind === 'asg') { document.getElementById('rem-asg-form').classList.add('hidden'); return remAsgNew(); }
+  remEdit('');
+  if (remWho === 'myday' && remDraft && !remDraft.id) { remDraft.myDay = true; remDraft.mdBox = true; renderRemEditor(); }
+}
+
+document.addEventListener('click', e => { const m = document.getElementById('rem-plus-menu'); if (m && !m.classList.contains('hidden') && !e.target.closest('.remx-addwrap')) m.classList.add('hidden'); });
+
 function remNewForTab() {
   if (remWho === 'assigned' && remData && remData.canAssign) return remAsgNew();
   remEdit('');
@@ -8268,12 +8300,18 @@ function renderReminders() {
   const fb = document.getElementById('rem-full'); if (fb) fb.classList.toggle('hidden', !remDrawerOpen);
   const cal = remView === 'cal' && remWho === 'mine' ? `<div class="rem-cal">${remCalendarHtml(list)}</div>` : '';
   const md = remData.myDay || [];
-  const mdRem = (remData.items || []).filter(x => x.status === 'Open' && (md.indexOf('r:' + x.id) !== -1 || x.priority === 'Urgent'));
-  const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1 || a.priority === 'Urgent');
-  const mdBy = (remData.byMe || []).filter(a => a.status === 'Open' && md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
-  const mdChain = myDayChainItems();
+  const mdRem0 = (remData.items || []).filter(x => x.status === 'Open' && (md.indexOf('r:' + x.id) !== -1 || x.priority === 'Urgent'));
+  const mdAsg0 = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1 || a.priority === 'Urgent');
+  const mdBy0 = (remData.byMe || []).filter(a => a.status === 'Open' && md.indexOf('a:' + a.id) !== -1 && !mdAsg0.some(x => x.id === a.id));
+  const mdQ = String(valOf('rem-q') || '').toLowerCase();
+  const mdHit = t => !mdQ || String(t || '').toLowerCase().indexOf(mdQ) !== -1;
+  const mdChainAll = myDayChainItems();
+  const mdChain = mdChainAll.filter(c => mdHit(c.taskName + ' ' + keyLabel(c) + ' ' + (c.customerName || '')));
+  const mdRem = mdRem0.filter(x => mdHit(x.title + ' ' + (x.group || '') + ' ' + (x.tags || []).join(' ')));
+  const mdAsg = mdAsg0.filter(a => mdHit(a.title + ' ' + (a.by || '') + ' ' + (a.people || []).join(' ')));
+  const mdBy = mdBy0.filter(a => mdHit(a.title + ' ' + (a.people || []).join(' ')));
   const tabTxt = { myday: '<span class="remx-ti">&#9728;&#65039;</span> My Day', mine: '<span class="remx-ti">&#9200;</span> Reminders', assigned: '<span class="remx-ti">' + ASG_ICON + '</span> Assignments' };
-  const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
+  const tabN = { myday: mdRem0.length + mdAsg0.length + mdBy0.length + mdChainAll.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
   ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
   remHeadPaint(tabN);
   const eye = document.getElementById('rem-eye');
