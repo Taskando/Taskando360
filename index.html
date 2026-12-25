@@ -2053,6 +2053,68 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
   .np-wrap.open:not(.hidden) { display: flex; }
   .np-in { width: min(84vw, 320px); }
 }
+
+/* Reminders panel: new layout (only #form-reminders and the reminders side panel) */
+#rem-drawer .remx-dtitle { white-space: nowrap; font-family: 'Fraunces', 'Lora', Georgia, serif; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--text-main); }
+#form-reminders .remx-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 12px; }
+#form-reminders .remx-sub { flex: 1 1 180px; color: var(--text-dim); font-size: 0.86rem; font-weight: 600; }
+#form-reminders .remx-late { color: var(--red, #d23f31); font-weight: 800; }
+#form-reminders .remx-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+#form-reminders .remx-tabs { display: flex; flex-wrap: nowrap; gap: 0; border: 1px solid var(--border-color); background: var(--bg-color); border-radius: 12px; padding: 4px; margin: 0 0 12px; }
+#form-reminders .remx-tabs .rem-tab { flex: 1 1 0; min-width: 0; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 9px; margin: 0; padding: 9px 6px; font-size: 0.9rem; color: var(--text-dim); background: transparent; }
+#form-reminders .remx-tabs .rem-tab:hover { background: rgba(255,255,255,0.65); }
+#form-reminders .remx-tabs .rem-tab.active { background: #fff; color: var(--pine, #24533a); box-shadow: 0 1px 3px rgba(40,55,25,0.15); }
+#form-reminders .remx-tabs .rem-tab .asg-ico { width: 18px; height: 18px; }
+#form-reminders .remx-tabs .sidebar-count { background: #dde4d6; color: #3b4a3f; box-shadow: none; margin-left: 2px; }
+#form-reminders .remx-tabs .rem-tab.active .sidebar-count { background: var(--pine, #24533a); color: #fff; }
+#form-reminders .remx-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+#form-reminders .remx-search { flex: 1 1 200px; min-width: 0; width: auto; margin: 0; }
+#form-reminders .remx-seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 9px; overflow: hidden; background: #fff; }
+#form-reminders .remx-seg button { border: 0; background: transparent; padding: 7px 12px; font-weight: 700; font-size: 0.82rem; color: var(--text-dim); cursor: pointer; border-radius: 0; }
+#form-reminders .remx-seg button.btn-primary { background: var(--pine, #24533a); color: #fff; }
+#form-reminders .remx-sel { width: auto; margin: 0; }
+#form-reminders .remx-fbtn { width: auto; height: auto; padding: 7px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; color: var(--text-main); }
+#form-reminders .remx-fn { background: var(--pine, #24533a); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 0.72rem; }
+#form-reminders .remx-fn:empty { display: none; }
+#form-reminders .remx-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+#form-reminders .remx-chip { width: auto; margin: 0; border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600; }
+#form-reminders .remx-clear { border: 0; background: none; color: var(--text-dim); font-weight: 700; font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+#form-reminders[data-tab="myday"] .remx-tools, #form-reminders[data-tab="myday"] .remx-filters { display: none; }
+#form-reminders .rem-section { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+#form-reminders .rem-sec-head { display: flex; align-items: center; gap: 6px; margin: 0; padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border-color); }
+#form-reminders .rem-section .rem-item { border: 0; border-bottom: 1px solid #edf1e9; border-radius: 0; margin: 0; padding: 11px 14px; }
+#form-reminders .rem-section .rem-item:last-child { border-bottom: 0; }
+#form-reminders .rem-section .rem-item.late { border-left: 4px solid var(--danger); padding-left: 10px; }
+#form-reminders .asg-sec { margin: 0; }
+#form-reminders .asg-sec-h { padding: 7px 14px; border-bottom: 1px solid #edf1e9; }
+#form-reminders .remx-toolrow { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding-left: 34px; }
+#form-reminders .remx-toolrow .rem-ic, #form-reminders .remx-toolrow .rem-del { order: 0; margin: 0; font-size: 0.78rem; font-weight: 700; border: 1px solid var(--border-color); background: var(--surface-2); padding: 4px 9px; border-radius: 8px; color: var(--text-main); }
+#form-reminders .remx-toolrow .rem-del.arm { background: #fdecea; border-color: #e48a80; color: #b42318; }
+#form-reminders .remx-more { font-size: 1.05rem; font-weight: 800; padding: 1px 7px; }
+#form-reminders .remx-cols { display: flex; gap: 20px; align-items: flex-start; }
+#form-reminders .remx-main { flex: 1 1 auto; min-width: 0; }
+#form-reminders .remx-side { flex: 0 0 300px; }
+#form-reminders .remx-mini { padding: 12px; border-radius: 14px; }
+#form-reminders .remx-mini .cal-grid { gap: 2px; }
+#form-reminders .remx-mini .cal-cell { min-height: 36px; text-align: center; padding: 4px 2px; background: transparent; border: 1px solid transparent; }
+#form-reminders .remx-mini .cal-cell:not(.empty):hover { background: var(--accent-softer); }
+#form-reminders .remx-mini .cal-cell.picked { background: var(--accent-soft); }
+#form-reminders .remx-mini .cal-cell.today { background: var(--pine, #24533a); color: #fff; border-color: var(--pine, #24533a); }
+#form-reminders .remx-mini .cal-n { font-size: 0.82rem; font-weight: 700; }
+#form-reminders .remx-mini .cal-dot { display: inline-block; width: 5px; height: 5px; padding: 0; margin: 0 1px; border-radius: 50%; font-size: 0; vertical-align: middle; background: var(--fern, #5e8c3a); }
+#form-reminders .remx-mini .cal-dot.late { background: var(--danger); }
+#form-reminders .remx-mini .cal-dot.as { background: var(--info); }
+#form-reminders .remx-mini .cal-cell.today .cal-dot { background: #fff; }
+#form-reminders .remx-mini .cal-more { display: none; }
+#form-reminders .remx-mini .report-meta { margin-top: 8px; font-size: 0.75rem; }
+#form-reminders .remx-glance { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; line-height: 1.9; font-size: 0.88rem; }
+#form-reminders .remx-acts .btn, #form-reminders .remx-toolrow > *, #form-reminders .remx-mini .cal-head .btn { flex: 0 0 auto; }
+#form-reminders .rem-section .rem-icons { margin-left: auto; }
+#form-reminders .rem-sec-head .sidebar-count:not(.late) { background: #dde4d6; color: #3b4a3f; }
+#rem-drawer .remx-tabs .rem-tab { font-size: 0.82rem; padding: 8px 2px; gap: 3px; }
+#rem-drawer .remx-tabs .remx-ti, #rem-drawer .remx-lbl { display: none; }
+#rem-drawer .remx-tabs .sidebar-count { padding: 0 5px; }
+#form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -2689,29 +2751,37 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div id="imp-body"><div class="report-meta">Loading...</div></div>
 </div>
 
-<div id="rem-drawer" class="rem-drawer hidden"><div class="rem-drawer-h"><b>&#9200; My reminders</b><button class="btn btn-small" onclick="remPanelToggle(false)" title="Close">&times;</button></div><div id="rem-drawer-body"></div></div>
+<div id="rem-drawer" class="rem-drawer hidden"><div class="rem-drawer-h"><b id="rem-drawer-title" class="remx-dtitle">Reminders</b><button class="btn btn-small" onclick="remPanelToggle(false)" title="Close">&times;</button></div><div id="rem-drawer-body"></div></div>
 <div id="rem-home" class="hidden"></div>
-<div id="form-reminders" class="hidden">
-<div class="report-bar">
-<button class="btn btn-primary btn-small" onclick="remEdit('')">+ New reminder</button>
+<div id="form-reminders" class="hidden remx">
+<div class="remx-head">
+<div class="remx-sub" id="rem-h-sub"></div>
+<div class="remx-acts">
+<button class="btn btn-small remx-mode" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;<span class="remx-lbl"> Full page</span></button>
 <button class="btn btn-small hidden" id="rem-asg-btn" onclick="remAsgNew()">+ New assignment</button>
+<button class="btn btn-primary btn-small" id="rem-new-btn" onclick="remNewForTab()">+ New reminder</button>
 </div>
+</div>
+<div class="rem-top remx-tabs"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">My Day</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">Reminders</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')">Assignments</button></div>
 <div id="rem-editor" class="schedule-box rem-editor hidden"></div>
 <div id="rem-asg-form" class="schedule-box rem-editor hidden"></div>
-<div class="rem-top"><button class="rem-tab" id="rem-who-myday" title="My Day" onclick="remWhoSet('myday')">&#9728;&#65039;</button><button class="rem-tab" id="rem-who-mine" title="Reminders" onclick="remWhoSet('mine')">&#9200;</button><button class="rem-tab" id="rem-who-assigned" title="Assignments" onclick="remWhoSet('assigned')"></button><span class="nav-spacer"></span><button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button><button class="rem-gear" id="rem-gear" title="Show or hide the filters (list, calendar, to do, groups, tags, search)" onclick="remGearToggle()">&#9881;&#65039;</button><button class="rem-gear" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;</button></div>
-<div class="rem-searchbar"><input type="text" id="rem-q" class="report-search" placeholder="&#128269; Search reminders and assignments" oninput="renderReminders()"></div>
-<div class="report-bar" id="rem-filters">
-<select id="rem-gridby" class="report-search" style="width:auto" title="Make grids by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Grids: Date</option><option value="group">Grids: Group</option><option value="tag">Grids: Tag</option><option value="priority">Grids: Priority</option></select>
-<button class="btn btn-small" id="rem-view-list" onclick="remView='list'; renderReminders()">List</button>
-<button class="btn btn-small" id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button>
-<select id="rem-show" class="report-search" style="width:auto" onchange="renderReminders()"><option value="todo">To do</option><option value="done">Done</option><option value="open">All</option></select>
-<select id="rem-group" class="report-search" style="width:auto" onchange="renderReminders()"></select>
-<select id="rem-tag" class="report-search" style="width:auto" onchange="renderReminders()"></select>
-<select id="rem-person" class="report-search" style="width:auto" title="Assignee" onchange="renderReminders()"></select>
+<div class="remx-tools" id="rem-tools">
+<input type="text" id="rem-q" class="report-search remx-search" placeholder="&#128269; Search" oninput="renderReminders()">
+<span class="remx-seg" id="rem-viewseg"><button id="rem-view-list" onclick="remView='list'; renderReminders()">List</button><button id="rem-view-cal" onclick="remView='cal'; renderReminders()">Calendar</button></span>
+<select id="rem-gridby" class="report-search remx-sel" title="Group the list by" onchange="remGridBy = this.value; try { localStorage.setItem('tk_rem_gridby', remGridBy); } catch (e) {} renderReminders()"><option value="date">Group by: Date</option><option value="group">Group by: Group</option><option value="tag">Group by: Tag</option><option value="priority">Group by: Priority</option></select>
+<button class="rem-gear remx-fbtn" id="rem-gear" title="Show or hide the filters (to do or done, groups, tags, people)" onclick="remGearToggle()">Filters<span class="remx-fn" id="rem-fcount"></span></button>
+<button class="rem-eye hidden" id="rem-eye" onclick="remShowHidden = !remShowHidden; renderReminders()"></button>
+</div>
+<div class="remx-filters" id="rem-filters">
+<select id="rem-show" class="report-search remx-chip" onchange="renderReminders()"><option value="todo">To do</option><option value="done">Done</option><option value="open">All</option></select>
+<select id="rem-group" class="report-search remx-chip" onchange="renderReminders()"></select>
+<select id="rem-tag" class="report-search remx-chip" onchange="renderReminders()"></select>
+<select id="rem-person" class="report-search remx-chip" title="Assignee" onchange="renderReminders()"></select>
+<button class="remx-clear hidden" id="rem-fclear" onclick="remFiltersClear()">Clear filters</button>
 </div>
 <div id="rem-stagebar" class="asg-stagebar hidden"></div>
 <div id="rem-list"></div>
-<p class="report-meta" id="rem-foot" style="margin-top:16px;">Only you see your reminders. They never count for points or reports.</p>
+<p class="report-meta" id="rem-foot">Only you see your reminders. They never count for points or reports.</p>
 </div>
 
 <div id="form-myassigned" class="hidden">
@@ -7833,21 +7903,27 @@ async function asgHideToggle(id, on) {
 
 let asgHiddenMap = {};
 
+let remToolsOpen = {};
+
 function remItemHtml(x) {
   const id = escapeHtml(x.id);
   const open = remOpen[x.id];
   const rp = x.repeat ? '&#8635; ' + escapeHtml(x.repeat.freq === 'weekly' ? 'Weekly ' + (x.repeat.days || []).map(i => DAY_NAMES[i]).join(' ') : x.repeat.freq[0].toUpperCase() + x.repeat.freq.slice(1)) + (x.repeat.every > 1 ? ' (every ' + x.repeat.every + ')' : '') : '';
   const comments = (x.comments || []).filter(c => !c.done);
+  const tools = !!remToolsOpen[x.id] || remDelArm === x.id;
   return `<div class="rem-item${x.late ? ' late' : ''}${x.status !== 'Open' ? ' done' : ''}">
     <button class="rem-check" title="${x.status === 'Open' ? 'Mark done' : 'Open again'}" onclick="remAct('${id}', '${x.status === 'Open' ? 'done' : 'undo'}')">${x.status === 'Open' ? '' : '&#10003;'}</button>
-    <button class="rem-del${remDelArm === x.id ? ' arm' : ''}" title="Delete for good" onclick="remDelete('${id}')">${remDelArm === x.id ? 'Delete?' : '&#128465;'}</button>
     <span class="rem-icons">
       ${x.status === 'Open' ? myDaySun('r:' + x.id, x.priority) : ''}
-      <button class="rem-ic" title="Edit" onclick="remEdit('${id}')">&#9998;</button>
-      <button class="rem-ic" title="Add a comment" onclick="remOpenFocus('${id}', 'rc-${id}')">&#128172;</button>
-      <label class="rem-ic rem-cal-ic" title="Change the date">&#128197;<input type="date" value="${escapeHtml(x.dueDay || '')}" onchange="remAct('${id}', 'move', { date: this.value })"></label>
-      <button class="rem-ic" title="Steps" onclick="remOpenFocus('${id}', '', 'rem:${id}')">&#9745;</button>
-      ${x.status === 'Open' && x.dueMs ? (x.hideTill && x.hideTill > Date.now() ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="remAct('${id}', 'unhide')">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="remAct('${id}', 'hide')">&#128065;</button>`) : ''}
+      <button class="rem-ic remx-more${tools ? ' on' : ''}" title="More: edit, comment, date, steps, hide, delete" onclick="event.stopPropagation(); remToolsOpen['${id}'] = !remToolsOpen['${id}']; renderReminders()">&#8943;</button>
+    </span>
+    <span class="remx-toolrow${tools ? '' : ' hidden'}">
+      <button class="rem-ic" title="Edit" onclick="remEdit('${id}')">&#9998; Edit</button>
+      <button class="rem-ic" title="Add a comment" onclick="remOpenFocus('${id}', 'rc-${id}')">&#128172; Comment</button>
+      <label class="rem-ic rem-cal-ic" title="Change the date">&#128197; Date<input type="date" value="${escapeHtml(x.dueDay || '')}" onchange="remAct('${id}', 'move', { date: this.value })"></label>
+      <button class="rem-ic" title="Steps" onclick="remOpenFocus('${id}', '', 'rem:${id}')">&#9745; Steps</button>
+      ${x.status === 'Open' && x.dueMs ? (x.hideTill && x.hideTill > Date.now() ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="remAct('${id}', 'unhide')">&#128584; Show</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="remAct('${id}', 'hide')">&#128065; Hide</button>`) : ''}
+      <button class="rem-del${remDelArm === x.id ? ' arm' : ''}" title="Delete for good" onclick="remDelete('${id}')">${remDelArm === x.id ? 'Delete?' : '&#128465; Delete'}</button>
     </span>
     <div class="rem-main" onclick="remOpen['${id}'] = !remOpen['${id}']; renderReminders()">
       <div class="rem-title">${escapeHtml(x.title)} ${priorityBadge(x.priority)} ${subsBadge(x.subs)}</div>
@@ -7891,6 +7967,74 @@ function remCalendarHtml(list) {
     <div class="cal-grid">${DAY_NAMES.map(n => `<div class="cal-dn">${n}</div>`).join('')}${cells}</div>`;
 }
 
+const REM_VIEW_NAMES = { myday: 'My Day', mine: 'Reminders', assigned: 'Assignments' };
+
+function remWideSide() {
+  return !remDrawerOpen && window.innerWidth >= 1150 && remGridBy === 'date';
+}
+
+function remHeadPaint(tabN) {
+  const name = REM_VIEW_NAMES[remWho] || 'Reminders';
+  const dt = document.getElementById('rem-drawer-title');
+  if (dt) dt.textContent = name;
+  if (!remDrawerOpen && currentTask === MY_REMINDERS) {
+    const h = document.getElementById('bold-task-header');
+    if (h) h.textContent = name;
+  }
+  const items = (remData && remData.items) || [];
+  const nLate = items.filter(x => x.status === 'Open' && x.late).length;
+  const asgWait = ((remData && remData.byMe) || []).filter(a => a.waitClose).length;
+  const sub = remWho === 'myday'
+    ? new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + tabN.myday + ' picked'
+    : remWho === 'assigned'
+      ? tabN.assigned + ' open' + (asgWait ? ' · ' + asgWait + ' waiting for you to close' : '')
+      : tabN.mine + ' open' + (nLate ? ' · ' + nLate + ' overdue' : '');
+  const se = document.getElementById('rem-h-sub');
+  if (se) se.innerHTML = (nLate && remWho === 'mine' ? escapeHtml(tabN.mine + ' open · ') + '<b class="remx-late">' + nLate + ' overdue</b>' : escapeHtml(sub));
+  const can = !!(remData && remData.canAssign);
+  const nb = document.getElementById('rem-new-btn');
+  if (nb) nb.textContent = remWho === 'assigned' && can ? '+ New assignment' : '+ New reminder';
+  const ab = document.getElementById('rem-asg-btn');
+  if (ab) ab.classList.toggle('hidden', !can || remWho === 'assigned');
+  const seg = document.getElementById('rem-viewseg');
+  if (seg) seg.classList.toggle('hidden', remWho !== 'mine' || remGridBy !== 'date' || remWideSide());
+  const gsel = document.getElementById('rem-gridby');
+  if (gsel) gsel.classList.toggle('hidden', remWho !== 'mine');
+  const fm = document.getElementById('form-reminders');
+  if (fm) fm.setAttribute('data-tab', remWho);
+  const nF = (valOf('rem-show') && valOf('rem-show') !== 'todo' ? 1 : 0) + (valOf('rem-group') ? 1 : 0) + (valOf('rem-tag') ? 1 : 0) + (valOf('rem-person') ? 1 : 0);
+  const fc = document.getElementById('rem-fcount');
+  if (fc) fc.textContent = nF ? String(nF) : '';
+  const fx = document.getElementById('rem-fclear');
+  if (fx) fx.classList.toggle('hidden', !nF);
+  const ps = document.getElementById('rem-person');
+  if (ps) ps.classList.toggle('hidden', remWho !== 'assigned');
+}
+
+function remSideHtml(list) {
+  const today = ymdLocal(new Date());
+  const items = (remData && remData.items) || [];
+  const md = (remData && remData.myDay) || [];
+  const remToday = items.filter(x => x.status === 'Open' && x.dueDay === today).length;
+  const asgToday = ((remData && remData.assigned) || []).filter(a => a.dueMs && (a.occurrence || ymdLocal(new Date(a.dueMs))) === today).length;
+  const nLate = items.filter(x => x.status === 'Open' && x.late).length;
+  return `<aside class="remx-side"><div class="rem-cal remx-mini">${remCalendarHtml(list)}<div class="report-meta">Tap a day to show only that day.</div></div>
+    <div class="remx-glance"><b>Today at a glance</b>
+    <div>&#9728;&#65039; ${md.length} in My Day</div><div>&#9200; ${remToday} reminder${remToday === 1 ? '' : 's'} due today</div><div>${ASG_ICON} ${asgToday} assignment${asgToday === 1 ? '' : 's'} due today</div>${nLate ? `<div class="remx-late">${nLate} overdue</div>` : ''}</div></aside>`;
+}
+
+function remNewForTab() {
+  if (remWho === 'assigned' && remData && remData.canAssign) return remAsgNew();
+  remEdit('');
+  if (remWho === 'myday' && remDraft && !remDraft.id) { remDraft.myDay = true; renderRemEditor(); }
+}
+
+function remFiltersClear() {
+  ['rem-group', 'rem-tag', 'rem-person'].forEach(k => { const el = document.getElementById(k); if (el) el.value = ''; });
+  const sh = document.getElementById('rem-show'); if (sh) sh.value = 'todo';
+  renderReminders();
+}
+
 function renderReminders() {
   if (!remData) return;
   const live = (remData.items || []);
@@ -7928,9 +8072,10 @@ function renderReminders() {
   const mdAsg = (remData.assigned || []).filter(a => md.indexOf('a:' + a.id) !== -1 || a.priority === 'Urgent');
   const mdBy = (remData.byMe || []).filter(a => a.status === 'Open' && md.indexOf('a:' + a.id) !== -1 && !mdAsg.some(x => x.id === a.id));
   const mdChain = myDayChainItems();
-  const tabTxt = { myday: '&#9728;&#65039;', mine: '&#9200;', assigned: ASG_ICON };
+  const tabTxt = { myday: '<span class="remx-ti">&#9728;&#65039;</span> My Day', mine: '<span class="remx-ti">&#9200;</span> Reminders', assigned: '<span class="remx-ti">' + ASG_ICON + '</span> Assignments' };
   const tabN = { myday: mdRem.length + mdAsg.length + mdBy.length + mdChain.length, mine: (remData.items || []).filter(x => x.status === 'Open').length, assigned: (remData.assigned || []).length + (remData.byMe || []).filter(a => a.waitClose || a.stage === 'test').length };
   ['myday', 'mine', 'assigned'].forEach(k => { const b = document.getElementById('rem-who-' + k); if (b) { b.classList.toggle('active', remWho === k); b.innerHTML = tabTxt[k] + (tabN[k] ? ' <span class="sidebar-count">' + tabN[k] + '</span>' : ''); } });
+  remHeadPaint(tabN);
   const eye = document.getElementById('rem-eye');
   if (eye) { eye.classList.toggle('hidden', !nHid || remWho === 'myday'); eye.classList.toggle('on', remShowHidden); eye.innerHTML = (remShowHidden ? '&#128065;' : '&#128584;') + ' <b>' + nHid + '</b>'; eye.title = remShowHidden ? 'Showing hidden ones. Click to hide them.' : nHid + ' hidden. Click to show them.'; }
   const hidBar = '';
@@ -7968,8 +8113,9 @@ function renderReminders() {
     document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
     return;
   }
-  box.innerHTML = hidBar + cal + (remDayPick ? `<div class="report-bar"><span class="report-meta">Showing ${escapeHtml(formatDateDMY(remDayPick))}</span><button class="btn btn-small" onclick="remDayPick=''; renderReminders()">Show all days</button><button class="btn btn-small btn-primary" onclick="remEdit('')">+ Add on this day</button></div>` : '') +
-    order.filter(k => groups[k]).map(k => `<div class="rem-section"><div class="rem-sec-head">${k} <span class="sidebar-count${k === 'Overdue' ? ' late' : ''}">${groups[k].length}</span></div>${groups[k].map(remItemHtml).join('')}</div>`).join('') || '<div class="empty-tile" style="padding:30px 20px;">Nothing here. Press + New reminder to add one.</div>';
+  const remSide = remWho === 'mine' && remWideSide();
+  box.innerHTML = (remSide ? '<div class="remx-cols"><div class="remx-main">' : '') + hidBar + (remSide ? '' : cal) + (remDayPick ? `<div class="report-bar"><span class="report-meta">Showing ${escapeHtml(formatDateDMY(remDayPick))}</span><button class="btn btn-small" onclick="remDayPick=''; renderReminders()">Show all days</button><button class="btn btn-small btn-primary" onclick="remEdit('')">+ Add on this day</button></div>` : '') +
+    (order.filter(k => groups[k]).map(k => `<div class="rem-section"><div class="rem-sec-head">${k} <span class="sidebar-count${k === 'Overdue' ? ' late' : ''}">${groups[k].length}</span></div>${groups[k].map(remItemHtml).join('')}</div>`).join('') || '<div class="empty-tile" style="padding:30px 20px;">Nothing here. Press + New reminder to add one.</div>') + (remSide ? '</div>' + remSideHtml(list) + '</div>' : '');
   document.getElementById('rem-view-list').classList.toggle('btn-primary', remView === 'list');
   document.getElementById('rem-view-cal').classList.toggle('btn-primary', remView === 'cal');
 }
