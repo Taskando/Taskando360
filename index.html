@@ -2202,6 +2202,30 @@ body.dnd-on, body.dnd-on * { cursor: grabbing !important; }
 .dnd-left { box-shadow: inset 3px 0 0 #2563eb !important; }
 .dnd-right { box-shadow: inset -3px 0 0 #2563eb !important; }
 .dnd-ghost { position: fixed; z-index: 100000; pointer-events: none; transform: translate(12px, 12px); background: #24533a; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.np-at { display: block; color: #8a96a3; font-size: 0.72rem; margin-left: 18px; }
+.rep-phase-chips { margin: 0 0 8px; }
+.rep-phase-chips .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.rep-more-btn { background: #f6f1e4; }
+.shipq-panel { max-width: 460px; }
+.shipq-panel label { font-weight: 700; font-size: 0.8rem; color: var(--text-dim); }
+.shipq-panel input[type="text"] { width: 100%; box-sizing: border-box; }
+.vo-note { display: none; }
+body.view-only #btn-temp-save-dynamic, body.view-only #btn-final-save-dynamic, body.view-only #btn-partial-save-dynamic, body.view-only #btn-paste-excel { display: none !important; }
+body.view-only .vo-note { display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; color: #3730a3; border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 0.85rem; }
+
+.off-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.off-head { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; font: inherit; color: inherit; flex: 1; }
+.off-rule.folded { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.off-sum small { color: var(--text-dim); }
+.off-arrow { color: #b45309; font-weight: 700; margin: 0 4px; }
+.off-n { color: #b91c1c; }
+.off-phs { display: grid; gap: 8px; margin-top: 8px; }
+.off-ph-h { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.78rem; margin-bottom: 4px; }
+.off-ph-h .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.off-ph-all { margin-left: auto; border: 1px solid var(--border, #ddd); background: #fff; border-radius: 8px; font-size: 0.72rem; padding: 2px 8px; cursor: pointer; }
+.cr-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border, #e5e7eb); border-radius: 10px; margin-bottom: 6px; background: #fff; }
+.cr-rule input[type="text"] { width: 140px; }
 </style>
 </head>
 <body>
@@ -2347,6 +2371,7 @@ oninput="runSearch('workspace')" onfocus="runSearch('workspace')">
 <button class="btn" id="btn-partial-save-dynamic" onclick="savePartial()">Partial Save</button>
 <button class="btn" id="btn-paste-excel" onclick="openPaste()" title="Close this task for many cases at once by pasting rows from Excel">Paste from Excel</button>
 <span id="partial-editing" class="partial-editing hidden"></span>
+<span class="vo-note">&#128065; View only: you can see this task but not close it.</span>
 </div>
 </div>
 
@@ -2470,6 +2495,7 @@ Each chain is its own order of tasks. A case enters a chain when that chain's fi
 <button class="phase-btn" id="rep-tab-times" onclick="showReportTab('times')">Task times</button>
 <button class="phase-btn rep-tab-late" id="rep-tab-late" onclick="showReportTab('late')">&#9888; Late</button>
 <button class="phase-btn" id="rep-tab-stmt" onclick="showReportTab('stmt')">&#128181; Points statement</button><button class="phase-btn" id="rep-tab-rdays" onclick="showReportTab('rdays')">&#9201; Rola Days</button><button class="phase-btn" id="rep-tab-grand" onclick="showReportTab('grand')">&#128203; Grand report</button>
+<span id="rep-more"></span>
 <button class="rep-picker-x" onclick="repPicker(false)" title="Close">&times;</button>
 </div>
 <div class="report-bar date-bar">
@@ -2502,6 +2528,7 @@ Each chain is its own order of tasks. A case enters a chain when that chain's fi
 <label class="inline-label">Chain <select id="rf-out" onchange="renderSimpleReport()"><option value="">All</option><option value="in">In chain</option><option value="out">Out of chain</option></select></label>
 <button class="btn btn-small" onclick="clearReportFilters()">Clear all filters</button>
 </div>
+<div class="imp-chips rep-phase-chips" id="rep-phase-chips"></div>
 <div class="report-legend" style="margin-bottom:10px;"><b class="sym-done">&#9679;</b> Completed <b class="sym-temp">&#9675;</b> Temp / partial <b class="sym-dup">&equiv;</b> Double entry <b class="sym-wait">?</b> Waiting now <b class="sym-skip">&ndash;</b> Skipped <b class="sym-out">&#10005;</b> Left the chain here &nbsp;Blank: not reached &nbsp;&middot;&nbsp; Click a column title to filter it</div>
 <div class="report-wrap"><table class="report-table" id="report-table"></table></div>
 </div>
@@ -2899,6 +2926,12 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <p class="report-meta">Jawad decides everything here. Tick who can see each thing. <b>Everyone</b> gives it to all staff, including people added later. Nobody else sees a tab unless it is ticked here. Changes apply when they refresh.</p>
 <div id="access-wrap" class="report-wrap" style="max-height:none;"><div class="report-meta">Loading...</div></div>
 <div class="report-bar" style="margin-top:10px;"><button class="btn btn-primary" id="access-save" onclick="saveAccess()">Save</button><span id="access-msg" class="report-meta"></span></div>
+<div class="cr-box">
+<h3 style="margin:18px 0 4px">Which cases a person sees</h3>
+<p class="report-meta">Show a person only the cases that match a rule, for example Ahmed sees only cases where Manager is BB. Their task lists, tiles and counts then hold only those cases. A person with no rule sees everything. Jawad always sees everything.</p>
+<div id="cr-list"><div class="report-meta">Loading...</div></div>
+<div class="report-bar" style="margin-top:8px;"><button class="btn btn-small" onclick="crAdd()">+ Add a rule</button><button class="btn btn-small btn-primary" onclick="crSave()">Save rules</button><span id="cr-msg" class="report-meta"></span></div>
+</div>
 </div>
 
 <div id="form-phases" class="hidden">
@@ -3082,6 +3115,17 @@ style="margin:0; padding:8px 12px 8px 30px; width:180px; font-size:0.8rem;">
 <button class="lvl1" onclick="closePlusMenu(); openAssignNew()">&#9873; Assign a task to someone</button>
 <button onclick="closePlusMenu(); openLeaveForm()">&#127796; Apply for leave</button>
 <button class="lvl1" onclick="closePlusMenu(); openAddCase()">&#10133; Add a case (tile) to a task</button>
+<button class="ship-only hidden" id="plus-ship" onclick="closePlusMenu(); shipQuickOpen()">&#128674; ETD / ETA of a consignment</button>
+</div>
+<div id="shipq-overlay" class="pic-overlay hidden" onclick="if(event.target===this)shipQuickClose()">
+<div class="pic-panel shipq-panel">
+<div class="pic-head"><b>&#128674; ETD / ETA</b><button class="btn btn-small" onclick="shipQuickClose()">Close</button></div>
+<label for="shipq-key">Consignment</label>
+<input type="text" id="shipq-key" list="shipq-list" placeholder="Type to find the consignment" autocomplete="off" oninput="shipQuickPick()"><datalist id="shipq-list"></datalist>
+<div id="shipq-now" class="report-meta"></div>
+<div class="ra-grid"><label>ETD<input type="date" id="shipq-etd"></label><label>ETA<input type="date" id="shipq-eta"></label></div>
+<div class="report-bar"><button class="btn btn-primary" id="shipq-save" onclick="shipQuickSave()">Save</button><span class="report-meta">Shown in Shipment status and Rola days. ETA can't be before ETD.</span></div>
+</div>
 </div>
 <div id="fab-stack" class="fab-stack hidden"></div>
 <div id="fab-win" class="rem-drawer fab-win hidden"><div class="rem-drawer-h"><b id="fab-win-title"></b><button class="btn btn-small" onclick="fabWinClose()" title="Close">&times;</button></div><div id="fab-win-body"></div></div>
@@ -3601,7 +3645,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R78";
+const APP_VERSION = "R79";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -4423,7 +4467,48 @@ function canSeeImports(staffName) {
 
 let accessData = null;
 
+let crData = null;
+
+async function crLoad() {
+  try { const r = await apiCall('caseRules', {}); if (r && r.ok) { crData = r; crRender(); } else document.getElementById('cr-list').innerHTML = `<div class="report-meta">${escapeHtml((r && r.error) || 'Could not load')}</div>`; } catch (e) {}
+}
+
+function crRender() {
+  const box = document.getElementById('cr-list');
+  if (!box || !crData) return;
+  const R = crData.rules || [];
+  const opt = (list, cur, first) => (first !== undefined ? `<option value="">${first}</option>` : '') + list.map(x => { const v = typeof x === 'string' ? x : x.id, t = typeof x === 'string' ? x : x.name; return `<option value="${escapeHtml(v)}"${v === cur ? ' selected' : ''}>${escapeHtml(t)}</option>`; }).join('');
+  box.innerHTML = R.length ? R.map((r, i) => `<div class="cr-rule">
+    <select onchange="crSet(${i}, 'person', this.value)">${opt(crData.people, r.person, 'Person…')}</select>
+    <span>sees only cases where</span>
+    <input type="text" list="cr-fields" value="${escapeHtml(r.field || '')}" placeholder="Field, e.g. Manager" onchange="crSet(${i}, 'field', this.value)">
+    <span>is</span>
+    <input type="text" value="${escapeHtml((r.values || []).join(', '))}" placeholder="e.g. BB" onchange="crSet(${i}, 'values', this.value)" title="One or more values, with commas">
+    <span>in</span>
+    <select onchange="crSet(${i}, 'project', this.value)">${opt(crData.projects, r.project || '', 'every project')}</select>
+    <label class="field-req-pick" title="Also hide cases where this field is not filled in yet"><input type="checkbox"${r.hideEmpty ? ' checked' : ''} onchange="crSet(${i}, 'hideEmpty', this.checked)"> hide if not filled yet</label>
+    <button class="chain-btn" onclick="crDel(${i})" title="Remove">&times;</button>
+  </div>`).join('') + `<datalist id="cr-fields">${(crData.fields || []).map(f => `<option value="${escapeHtml(f)}"></option>`).join('')}</datalist>` : '<div class="chain-empty">No rules. Everyone sees every case of the tasks they own.</div>';
+}
+
+function crAdd() { (crData.rules = crData.rules || []).push({ person: '', field: '', values: [], project: '', hideEmpty: false }); crRender(); document.getElementById('cr-msg').innerText = 'Not saved yet'; }
+function crDel(i) { crData.rules.splice(i, 1); crRender(); document.getElementById('cr-msg').innerText = 'Not saved yet'; }
+function crSet(i, k, v) { const r = crData.rules[i]; if (!r) return; r[k] = k === 'values' ? String(v || '').split(',').map(x => x.trim()).filter(Boolean) : v; document.getElementById('cr-msg').innerText = 'Not saved yet'; }
+
+async function crSave() {
+  const bad = (crData.rules || []).filter(r => !r.person || !r.field || !(r.values || []).length);
+  if (bad.length) return toast('Each rule needs a person, a field and a value.', true);
+  try {
+    const r = await apiCall('caseRules', { save: true, rules: crData.rules });
+    if (!r || !r.ok) return toast((r && r.error) || 'Could not save', true);
+    crData = r; crRender();
+    document.getElementById('cr-msg').innerText = 'Saved';
+    toast('Saved. They see the change when their list refreshes.');
+  } catch (e) { toast('Network error', true); }
+}
+
 async function loadAccess() {
+  crLoad();
   const wrap = document.getElementById('access-wrap');
   try {
     const r = await apiCall('accessGet');
@@ -8979,9 +9064,8 @@ function pendBubble(list) {
 
 function pendDots(n, nLate, cls) {
   if (!n) return '';
-  const ok = Math.max(0, n - (nLate || 0));
-  const tip = (ok ? ok + ' pending, not late' : '') + (ok && nLate ? ' · ' : '') + (nLate ? nLate + ' late' : '');
-  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}">${ok ? `<span class="sidebar-count pc-pend">${ok}</span>` : ''}${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
+  const tip = n + ' pending in all' + (nLate ? ' · ' + nLate + ' of them late' : '');
+  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
 }
 
 function pendingCountForProject(pid) {
@@ -10539,7 +10623,7 @@ function renderPendingStrip() {
   Object.keys(pendSel).forEach(k => { if (!items.some(p => p.pendingId === k)) delete pendSel[k]; });
   const nSel = Object.keys(pendSel).length;
   head.innerHTML = escapeHtml(items.length === 1 ? '1 case waiting on ' + currentTask : items.length + ' cases waiting on ' + currentTask)
-    + (canSel ? ` <button class="btn btn-small pend-selbtn${pendSelMode ? ' on' : ''}" onclick="pendSelToggle()">${pendSelMode ? 'Cancel select' : '&#9745; Select'}</button>` : '')
+    + (canSel && !viewOnly() ? ` <button class="btn btn-small pend-selbtn${pendSelMode ? ' on' : ''}" onclick="pendSelToggle()">${pendSelMode ? 'Cancel select' : '&#9745; Select'}</button>` : '')
     + (pendSelMode ? `<span class="pend-selbar"><span>${nSel} selected</span><button class="btn btn-small" onclick="pendSelAll()">${nSel === items.filter(p => p.pendingId && !p.recurring).length ? 'Unselect all' : 'Select all'}</button>${nSel ? `<button class="btn btn-small btn-primary" id="pend-done-btn" onclick="pendBulk('done', this)">&#10003; Done ${nSel}</button>${user && user.level === 0 ? `<button class="btn btn-small" id="pend-close-btn" onclick="pendBulk('close', this)" title="Take them off this task without saving an entry">&#10005; Close ${nSel}</button>` : ''}` : '<span class="report-meta">Tap the tiles to pick them</span>'}</span>` : '');
 
   list.innerHTML = items.map((p, i) => `
@@ -10569,6 +10653,7 @@ function pendSelAll() {
 }
 
 async function pendBulk(kind, btn) {
+  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
   const sel = pendingForTask(currentTask).filter(p => pendSel[p.pendingId]);
   if (!sel.length) return;
   if (pendBulkArm !== kind) {
@@ -11268,11 +11353,19 @@ function renderOffRules(c) {
   const rules = (c.key && c.key.offRules) || [];
   const tasks = c.tasks || [];
   const opt = (list, cur, first) => (first !== undefined ? `<option value="">${first}</option>` : '') + list.map(x => `<option value="${escapeHtml(x)}"${x === cur ? ' selected' : ''}>${escapeHtml(x)}</option>`).join('');
-  box.innerHTML = rules.length ? rules.map((r, i) => {
+  const allOpen = rules.length && rules.every((r, i) => offOpen[i] !== false);
+  box.innerHTML = (rules.length ? `<div class="off-bar"><button class="btn btn-small" onclick="offFoldAll(${allOpen ? 'false' : 'true'})">${allOpen ? '&#8863; Collapse all' : '&#8862; Expand all'}</button><span class="report-meta">${rules.length} rule${rules.length === 1 ? '' : 's'}</span></div>` : '') + (rules.length ? rules.map((r, i) => {
     const vals = jumpValueChoices(r.task, r.field);
     const fields = r.task ? jumpFieldChoices(r.task) : uniqueSorted([].concat.apply([], tasks.map(t => jumpFieldChoices(t))));
     const offN = (r.off || []).filter(t => tasks.indexOf(t) !== -1).length;
+    const open = offOpen[i] !== false;
+    const sum = `<b>If</b> ${escapeHtml(r.field || '(field)')} ${r.mode === 'filled' ? 'is filled in' : 'is ' + escapeHtml((r.values || []).join(' or ') || '(value)')}${r.task ? ' <small>in ' + escapeHtml(r.task) + '</small>' : ''} <span class="off-arrow">&rarr;</span> ${offN ? `<b class="off-n">skip ${offN} step${offN === 1 ? '' : 's'}</b>` : '<span class="report-meta">no steps skipped yet</span>'}`;
+    if (!open) return `<div class="off-rule folded"><button class="off-head" onclick="offFold(${i}, true)"><span class="imp-arrow">&#9656;</span><span class="off-sum">${sum}</span></button><button class="chain-btn" onclick="removeOff(${i})" title="Remove rule">&times;</button></div>`;
+    const byPh = {};
+    const phOrder = [];
+    tasks.forEach((t, k) => { const tk = taskByName(t); const ph = (tk && tk.phase) || 'Other'; if (!byPh[ph]) { byPh[ph] = []; phOrder.push(ph); } byPh[ph].push(k); });
     return `<div class="off-rule">
+      <div class="off-head-row"><button class="off-head" onclick="offFold(${i}, false)"><span class="imp-arrow">&#9662;</span><span class="off-sum">${sum}</span></button></div>
       <div class="jump-rule" style="margin-top:0;">
         <span>If</span><input type="text" list="of-${i}" value="${escapeHtml(r.field || '')}" placeholder="Field, e.g. Manager" onchange="setOff(${i}, 'field', this.value)" style="width:150px;">
         <datalist id="of-${i}">${fields.map(x => `<option value="${escapeHtml(x)}"></option>`).join('')}</datalist>
@@ -11281,10 +11374,10 @@ function renderOffRules(c) {
         ${r.mode !== 'filled' ? `<input type="text" list="ov-${i}" value="${escapeHtml((r.values || []).join(', '))}" placeholder="Values, e.g. BB" onchange="setOff(${i}, 'values', this.value)" style="width:160px;"><datalist id="ov-${i}">${vals.map(x => `<option value="${escapeHtml(x)}"></option>`).join('')}</datalist>` : ''}
         <button class="chain-btn" onclick="removeOff(${i})" title="Remove rule">&times;</button>
       </div>
-      <div class="off-steps">${tasks.map((t, k) => { const isOff = (r.off || []).indexOf(t) !== -1; return `<button class="off-step${isOff ? ' is-off' : ''}" onclick="toggleOffStep(${i}, ${k})" title="${isOff ? 'Skipped for these cases. Click to switch on' : 'Runs for these cases. Click to switch off'}"><span class="off-sw"></span>${k + 1}. ${escapeHtml(t)}</button>`; }).join('')}</div>
+      <div class="off-phs">${phOrder.map(ph => `<div class="off-ph"><div class="off-ph-h"><span class="dot" style="background:${phaseColor(ph)}"></span>${escapeHtml(ph)}<button class="off-ph-all" onclick="offPhase(${i}, '${escapeHtml(ph).replace(/'/g, "\\'")}')" title="Skip or run every step of this phase">${byPh[ph].every(k => (r.off || []).indexOf(tasks[k]) !== -1) ? 'run all' : 'skip all'}</button></div><div class="off-steps">${byPh[ph].map(k => { const t = tasks[k]; const isOff = (r.off || []).indexOf(t) !== -1; return `<button class="off-step${isOff ? ' is-off' : ''}" onclick="toggleOffStep(${i}, ${k})" title="${isOff ? 'Skipped for these cases. Click to switch on' : 'Runs for these cases. Click to switch off'}"><span class="off-sw"></span>${k + 1}. ${escapeHtml(t)}</button>`; }).join('')}</div></div>`).join('')}</div>
       <div class="chain-col-note" style="margin:4px 0 0;">${offN ? offN + ' step' + (offN === 1 ? '' : 's') + ' skipped when this matches.' : 'All steps are on. Click a step to switch it off.'}</div>
     </div>`;
-  }).join('') : '<div class="chain-empty">No on / off rules. Every case runs the full chain.</div>';
+  }).join('') : '<div class="chain-empty">No on / off rules. Every case runs the full chain.</div>');
 }
 
 function chainOffRules() {
@@ -11306,6 +11399,22 @@ function setOff(i, prop, v) {
   if (!r) return;
   if (prop === 'values') r.values = String(v || '').split(',').map(x => x.trim()).filter(Boolean);
   else r[prop] = String(v || '').trim();
+  renderChainEditor();
+}
+
+let offOpen = {};
+
+function offFold(i, open) { offOpen[i] = open; renderChainEditor(); }
+
+function offFoldAll(open) { chainOffRules().forEach((r, i) => { offOpen[i] = open; }); renderChainEditor(); }
+
+function offPhase(i, ph) {
+  const r = chainOffRules()[i];
+  if (!r) return;
+  r.off = r.off || [];
+  const ts = chains[activeChain].tasks.filter(t => { const tk = taskByName(t); return ((tk && tk.phase) || 'Other') === ph; });
+  const allOff = ts.every(t => r.off.indexOf(t) !== -1);
+  ts.forEach(t => { const at = r.off.indexOf(t); if (allOff && at !== -1) r.off.splice(at, 1); if (!allOff && at === -1) r.off.push(t); });
   renderChainEditor();
 }
 
@@ -11984,6 +12093,7 @@ function setPhase(phase) {
 }
 
 function renderTaskSidebar() {
+  document.body.classList.toggle('view-only', viewOnly());
   const sb = document.getElementById('task-sidebar');
   if (!profile) return;
   sb.innerHTML = "";
@@ -12649,7 +12759,10 @@ function setSaveButtons(disabled) {
   });
 }
 
+function viewOnly() { return !!user && user.level !== 0 && !!ACCESS.viewonly; }
+
 async function saveDynamicEntry(type) {
+  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
   if (savingEntry) return;
   const task = taskByName(currentTask);
   if (!task) return;
@@ -12720,6 +12833,7 @@ let pasteMap = [];
 let pasteHasHead = true;
 
 function openPaste() {
+  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
   const t = taskByName(currentTask);
   if (!t || t.panel) return;
   document.getElementById('paste-title').innerText = 'Paste from Excel · ' + t.name;
@@ -13004,6 +13118,7 @@ function applyRawData(task, data) {
 }
 
 async function savePartial() {
+  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
   const task = taskByName(currentTask);
   if (!task) return;
   const data = collectRawData(task);
@@ -13114,6 +13229,29 @@ const REPORT_TABS = ['simple', 'timing', 'employee', 'cheque', 'exits', 'trail',
 function repPicker(on) {
   const el = document.getElementById('rep-picker');
   if (el) el.classList.toggle('hidden', !on);
+  if (on) repMorePaint();
+}
+
+function repMorePaint() {
+  const el = document.getElementById('rep-more');
+  if (!el || !user) return;
+  const imp = importPid() && canSeeImports(user.name), hp = canSeeHp(user.name);
+  const b = (fn, t) => `<button class="phase-btn rep-more-btn" onclick="repPicker(false); ${fn}">${t}</button>`;
+  el.innerHTML = (imp ? b("repGoImp('duty')", '&#128176; Duties calendar') + b("repGoImp('ship')", '&#128674; Shipment status') + b("repGoImp('cost')", '&#129534; Purchase balance') : '')
+    + (hp ? b("repGoHp('cal')", '&#128197; HP due calendar') + b("repGoHp('sum')", '&#128202; HP summary') + b("repGoHp('trend')", '&#128200; HP payment trend') : '');
+}
+
+function repGoImp(v) {
+  impView = v;
+  window.location.hash = '#/staff/' + encodeURIComponent(user.name) + '/' + encodeURIComponent(IMPORTS_NAME);
+  setTimeout(() => { try { setImpView(v); } catch (e) {} }, 900);
+}
+
+function repGoHp(t) {
+  hpTab = t;
+  try { localStorage.setItem('tk_hpTab', t); } catch (e) {}
+  window.location.hash = '#/staff/' + encodeURIComponent(user.name) + '/' + encodeURIComponent(HP_NAME);
+  setTimeout(() => { try { hpTabSet(t); } catch (e) {} }, 900);
 }
 
 function showReportTab(tab, keepPicker) {
@@ -13614,15 +13752,41 @@ function fillReportChains() {
 
 function onReportChain() {
   reportData = null;
+  repPhOff = {};
   colFilters = {};
   if (reportApplied.simple) loadReport(); else showReportWait('simple');
+}
+
+let repPhOff = {};
+
+function repTaskPhase(t) { const tk = taskByName(t); return (tk && tk.phase) || 'Other'; }
+
+function repPhaseChips() {
+  const el = document.getElementById('rep-phase-chips');
+  if (!el || !reportData) return;
+  const phs = [];
+  (reportData.tasks || []).forEach(t => { const p = repTaskPhase(t); if (phs.indexOf(p) === -1) phs.push(p); });
+  if (phs.length < 2 && !Object.keys(repPhOff).length) { el.innerHTML = ''; return; }
+  const allOn = phs.every(p => !repPhOff[p]);
+  el.innerHTML = `<button class="imp-chip${allOn ? '' : ' on'}" onclick="repPhAll(${allOn ? 'false' : 'true'})">${allOn ? '&#9744; Unselect all' : '&#9745; Select all'}</button>` + phs.map(p => `<button class="imp-chip${repPhOff[p] ? '' : ' on'}" onclick="repPhToggle('${escapeHtml(p).replace(/'/g, "\\'")}')"><span class="dot" style="background:${phaseColor(p)}"></span>${escapeHtml(p)} <b>${(reportData.tasks || []).filter(t => repTaskPhase(t) === p).length}</b></button>`).join('');
+}
+
+function repPhToggle(p) { if (repPhOff[p]) delete repPhOff[p]; else repPhOff[p] = true; renderSimpleReport(); }
+
+function repPhAll(on) {
+  repPhOff = {};
+  if (!on) (reportData.tasks || []).forEach(t => { repPhOff[repTaskPhase(t)] = true; });
+  renderSimpleReport();
 }
 
 function renderSimpleReport() {
   const table = document.getElementById('report-table');
   if (!reportData) return;
-  const rows = reportRowsFiltered();
-  const tasks = reportData.tasks;
+  repPhaseChips();
+  const tasksAll = reportData.tasks;
+  const vis = tasksAll.map((t, i) => i).filter(i => !repPhOff[repTaskPhase(tasksAll[i])]);
+  const tasks = vis.map(i => tasksAll[i]);
+  const rows = reportRowsFiltered().map(r => Object.assign({}, r, { cells: vis.map(i => (r.cells || [])[i]), times: r.times ? vis.map(i => r.times[i]) : r.times }));
   const width = 7 + tasks.length;
   const th = (key, label, cls) => `<th class="filterable${colFilters[key] ? ' filtered' : ''}${cls ? ' ' + cls : ''}" onclick="openColFilter('${escapeHtml(key).replace(/'/g, "\\'")}', this)">${escapeHtml(label)}</th>`;
 
@@ -14749,7 +14913,7 @@ function npDonePaint() {
   const pop = document.getElementById('np-done-pop');
   if (!pop) return;
   const L = (npDone && npDone.notes) || [];
-  pop.innerHTML = `<div class="np-pop-h">&#10003; Done today · ${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))}</div>` + (L.length ? '<ol>' + L.map((n, i) => `<li><span><b class="np-n">${i + 1}.</b> ${escapeHtml(n.text)}</span><button type="button" title="Remove" onmousedown="event.preventDefault(); npDoneDel('${escapeHtml(n.id)}')">&#10005;</button></li>`).join('') + '</ol>' : '<div class="report-meta">Nothing yet. Type what you did and press Enter.</div>');
+  pop.innerHTML = `<div class="np-pop-h">&#10003; Done today · ${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))}</div>` + (L.length ? '<ol>' + L.map((n, i) => `<li><span><b class="np-n">${i + 1}.</b> ${escapeHtml(n.text)}${n.at ? `<small class="np-at">${escapeHtml(n.at)}</small>` : ''}</span><button type="button" title="Remove" onmousedown="event.preventDefault(); npDoneDel('${escapeHtml(n.id)}')">&#10005;</button></li>`).join('') + '</ol>' : '<div class="report-meta">Nothing yet. Type what you did and press Enter.</div>');
 }
 
 async function npDoneShow(on) {
@@ -16569,7 +16733,7 @@ function rdmLegend() {
   el.innerHTML = (rdmMode !== 'list' ? chip('ok', '', 'inside own days', 'Show only consignments that are inside their limits where they stand now') : '')
     + chip('own', 'rdm-own', 'over own days', 'Show only consignments over the own days of the phase they are in now')
     + chip('cum', 'rdm-cum', 'over running total', 'Show only consignments over the running total where they stand now')
-    + chip('date', 'rdm-date', 'past a date check', 'Show only consignments past a date check where they stand now')
+    + chip('date', 'rdm-date', 'past a date check', 'Show only consignments with a red date check (ETD / ETA): in any phase so far, or a date column in red')
     + (hasDates && rdmMode !== 'list' ? chip('nodate', '', 'passed ' + escapeHtml(rdmRunStart() || 'start') + ', no ' + escapeHtml(rdmData.dateCols.map(c => c.label).join('/')), 'Consignments that moved past the phase where the running total starts, but have no ' + rdmData.dateCols.map(c => c.label).join(' / ') + ' yet') : '')
     + (rdmMode === 'table' ? '<span class="rdm-c rdm-cur">phase it is in now</span>' : '')
     + `<span class="report-meta">${rdmMode === 'table' ? 'Days spent in each phase. Hover a cell for details. ' : ''}Click a chip to filter, click again to clear. Click a row for its trail.</span>`;
@@ -16581,10 +16745,18 @@ function rdmRunStart() {
   return idx.length ? P[Math.min.apply(null, idx)].name : '';
 }
 
-function rdmPass(state) {
+function rdmPass(state, x) {
   const ks = Object.keys(rdmF);
   if (!ks.length) return true;
-  return ks.some(k => k === 'ok' ? !state : k === state);
+  return ks.some(k => k === 'ok' ? !state : k === 'date' && x ? rdmAnyRedDate(x) : k === state);
+}
+
+function rdmAnyRedDate(x) {
+  if (x.state === 'date' || x.broke === 'date') return true;
+  if ((x.dates || []).some(v => v && v.diff > 0)) return true;
+  if (x.cells && Object.keys(x.cells).some(k => x.cells[k] && x.cells[k].state === 'date')) return true;
+  if (x.rdays && (x.rdays.checks || []).some(c => c.kind === 'date' && c.over)) return true;
+  return false;
 }
 
 function rdmRows() {
@@ -16595,7 +16767,8 @@ function rdmRows() {
   const rsI = P.findIndex(p => p.name === rs);
   return d.rows.filter(x => {
     if (q && (x.key + ' ' + x.name + ' ' + x.now).toLowerCase().indexOf(q) === -1) return false;
-    if (!rdmPass(x.state)) return false;
+    if (!rdmPass(x.state, x)) return false;
+    if (rdmMode === 'check' && x.beforeCost === false) return false;
     if (rdmNoDate) {
       const i = P.findIndex(p => p.name === x.now);
       if (!(rsI >= 0 && i > rsI)) return false;
@@ -16659,7 +16832,7 @@ function renderRdm() {
     const r = rdmList;
     if (!r) return;
     if (!r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
-    const lines = (r.lines || []).filter(x => (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke));
+    const lines = (r.lines || []).filter(x => (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke, x) && x.beforeCost !== false);
     document.getElementById('rdm-meta').innerText = lines.length + ' over the limit now · as of ' + shortWhen(r.at || '');
     box.innerHTML = rolaTableHtml(lines, r.noLimits);
     return;
@@ -17175,6 +17348,8 @@ function copyTrailPicture() {
 function togglePlusMenu(e, anchor) {
   if (e) e.stopPropagation();
   const m = document.getElementById('plus-menu');
+  const ps = document.getElementById('plus-ship');
+  if (ps) ps.classList.toggle('hidden', !shipCan());
   const b = document.getElementById(anchor || 'btn-assign-new').getBoundingClientRect();
   m.classList.toggle('fab-row', anchor === 'fab-plus');
   m.classList.toggle('hidden');
@@ -17204,6 +17379,63 @@ function openLeaveForm() {
   if (window.location.hash === target) return go();
   window.location.hash = target;
   setTimeout(go, 900);
+}
+
+function shipCan() { return !!user && (user.level === 0 || !!ACCESS.rdedit) && !!importPid() && canSeeImports(user.name); }
+
+function shipQuickGroups() {
+  try { return impBuild(true).base || []; } catch (e) { return []; }
+}
+
+async function shipQuickOpen() {
+  if (!shipCan()) return toast('Only Jawad, or people he lets edit ETD/ETA, can set these.', true);
+  document.getElementById('shipq-overlay').classList.remove('hidden');
+  ['shipq-key', 'shipq-etd', 'shipq-eta'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('shipq-now').innerText = impData ? '' : 'Loading consignments...';
+  if (!impData) { try { const r = await apiCall('importData', {}); if (r && r.ok) impData = r; } catch (e) {} }
+  const G = shipQuickGroups();
+  document.getElementById('shipq-list').innerHTML = G.map(g => `<option value="${escapeHtml(g.title || g.name)}"></option>`).join('');
+  document.getElementById('shipq-now').innerText = G.length ? G.length + ' consignments' : 'No consignments found.';
+  setTimeout(() => document.getElementById('shipq-key').focus(), 30);
+}
+
+function shipQuickClose() { document.getElementById('shipq-overlay').classList.add('hidden'); }
+
+function shipQuickFind() {
+  const v = String(valOf('shipq-key') || '').trim().toLowerCase();
+  if (!v) return null;
+  return shipQuickGroups().filter(g => String(g.title || g.name).toLowerCase() === v || String(g.name).toLowerCase() === v)[0] || null;
+}
+
+function shipQuickPick() {
+  const g = shipQuickFind();
+  const now = document.getElementById('shipq-now');
+  if (!g) { now.innerText = ''; return; }
+  const cur = impShip(g);
+  document.getElementById('shipq-etd').value = cur && cur.etd ? cur.etd : '';
+  document.getElementById('shipq-eta').value = cur && cur.eta ? cur.eta : '';
+  now.innerText = cur ? 'Now: ' + impShipTxt(cur) : 'No ETD / ETA set yet';
+}
+
+async function shipQuickSave() {
+  const g = shipQuickFind();
+  if (!g) return toast('Pick a consignment from the list.', true);
+  const etd = valOf('shipq-etd') || '', eta = valOf('shipq-eta') || '';
+  if (!etd && !eta) return toast('Pick the ETD or the ETA', true);
+  if (etd && eta && eta < etd) return toast("ETA can't be before ETD", true);
+  const cur = impShip(g);
+  const key = cur ? cur.key : impKey(g.name);
+  const btn = document.getElementById('shipq-save');
+  btn.disabled = true;
+  try {
+    const r = await apiCall('importShipDate', { key: key, etd: etd, eta: eta });
+    if (!r || !r.ok) return toast((r && r.error) || 'Could not save', true);
+    if (impData) impData.shipDates = r.shipDates || impData.shipDates;
+    shipQuickClose();
+    toast('Saved ' + (g.title || g.name) + ': ' + impShipTxt({ etd: etd, eta: eta }));
+    try { if (currentTask === IMPORTS_NAME) renderImports(); } catch (e) {}
+  } catch (e) { toast('Network error. Not saved.', true); }
+  finally { btn.disabled = false; }
 }
 
 function closePlusMenu() { document.getElementById('plus-menu').classList.add('hidden'); document.body.classList.remove('fab-open'); }
