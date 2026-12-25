@@ -569,6 +569,8 @@ tr.row-cancel td { opacity: 0.6; }
 .imp-post-pill { background: #eceff3; color: #5b6573; }
 .imp-post-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; padding: 6px 8px; border: 1px dashed var(--border-color); border-radius: 8px; }
 .imp-post-bar input[type=date] { width: auto; margin: 0; }
+.imp-ship-pill { background: #e0ecff; color: #1d4ed8; }
+.imp-ship-bar label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 600; }
 .cq-quick { margin-bottom: 4px; }
 .cq-card { border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; background: var(--panel-color, #fff); }
 .cq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0; }
@@ -2178,6 +2180,28 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 #form-reminders .remx-cmt input { flex: 1 1 auto; min-width: 0; margin: 0; height: 36px; }
 #form-reminders .remx-cmt .btn { flex: 0 0 auto; height: 36px; }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
+
+/* R78: pending count in blue, late count in red beside it (projects, chains, phases, tasks) */
+.pc-pair { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.pc-pair .sidebar-count { margin-left: 0 !important; }
+.sidebar-count.pc-pend, .task-sidebar-item.active .sidebar-count.pc-pend { background: #2563eb !important; color: #fff; box-shadow: none; }
+.sidebar-count.pc-late, .task-sidebar-item.active .sidebar-count.pc-late { background: #d23f31 !important; color: #fff; box-shadow: none; }
+.pc-pair.project-bubble { position: absolute; top: -8px; right: -8px; margin: 0; padding: 0; background: none; min-width: 0; }
+.pc-pair.project-bubble .sidebar-count { min-width: 22px; text-align: center; font-size: 0.75rem; padding: 2px 7px; }
+.case-info-item.ci-inputs { flex-basis: 100%; }
+
+/* R78: drag and drop */
+[data-dnd] { -webkit-touch-callout: none; cursor: grab; }
+[data-dnd] input, [data-dnd] textarea, [data-dnd] select { cursor: auto; }
+body.dnd-on, body.dnd-on * { user-select: none !important; -webkit-user-select: none !important; }
+[data-dnd] button, [data-dnd] label { cursor: pointer; }
+body.dnd-on, body.dnd-on * { cursor: grabbing !important; }
+.dnd-src { opacity: 0.4; }
+.dnd-before { box-shadow: inset 0 3px 0 #2563eb !important; }
+.dnd-after { box-shadow: inset 0 -3px 0 #2563eb !important; }
+.dnd-left { box-shadow: inset 3px 0 0 #2563eb !important; }
+.dnd-right { box-shadow: inset -3px 0 0 #2563eb !important; }
+.dnd-ghost { position: fixed; z-index: 100000; pointer-events: none; transform: translate(12px, 12px); background: #24533a; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -3577,7 +3601,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R77";
+const APP_VERSION = "R78";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -5250,7 +5274,7 @@ function renderHpSetup() {
   const el = document.getElementById('hp-phases-ed');
   if (!el || !hpSetupDraft) return;
   const staff = (hpData && hpData.staff) || [];
-  el.innerHTML = hpSetupDraft.map((p, i) => `<div class="hp-ph-ed" style="--hpc:${escapeHtml(p.color)}">
+  el.innerHTML = hpSetupDraft.map((p, i) => `<div class="hp-ph-ed" style="--hpc:${escapeHtml(p.color)}" data-dnd="hpph" data-dnd-k="${i}" data-dnd-label="${escapeHtml(p.name || 'Phase')}">
     <div class="report-bar" style="margin:0;gap:6px;">
       <input type="color" value="${escapeHtml(p.color)}" onchange="hpSetupDraft[${i}].color = this.value; renderHpSetup()" title="Colour">
       <input type="text" value="${escapeHtml(p.name)}" placeholder="Phase name" style="width:130px" onchange="hpSetupDraft[${i}].name = this.value">
@@ -5816,6 +5840,50 @@ async function impPinToggle(g) {
   renderImports();
 }
 
+let impShipEdit = '';
+
+function impShip(g) {
+  const p = (impData && impData.shipDates) || {};
+  for (const k of [impKey(g.name)].concat(g.keys || [])) { if (p[k] && (p[k].etd || p[k].eta)) return Object.assign({ key: k }, p[k]); }
+  return null;
+}
+
+function impShipTxt(sd) {
+  if (!sd) return '';
+  return [sd.etd ? 'ETD ' + formatDateDMY(sd.etd) : '', sd.eta ? 'ETA ' + formatDateDMY(sd.eta) : ''].filter(Boolean).join(' · ');
+}
+
+function impShipOpen(g) {
+  impShipEdit = impShipEdit === g.name ? '' : g.name;
+  renderImports();
+  setTimeout(() => { const el = document.getElementById('imp-ship-etd'); if (el) el.focus(); }, 30);
+}
+
+async function impShipSave(g, clear) {
+  const etd = clear ? '' : (valOf('imp-ship-etd') || ''), eta = clear ? '' : (valOf('imp-ship-eta') || '');
+  if (!clear && !etd && !eta) return toast('Pick the ETD or the ETA', true);
+  if (etd && eta && eta < etd) return toast("ETA can't be before ETD", true);
+  const cur = impShip(g);
+  const key = cur ? cur.key : impKey(g.name);
+  const map = impData.shipDates = impData.shipDates || {};
+  const old = map[key];
+  if (etd || eta) map[key] = { etd: etd, eta: eta, by: user ? user.name : '', at: '' }; else delete map[key];
+  impShipEdit = '';
+  renderImports();
+  toast(clear ? 'ETD and ETA removed.' : 'Saved: ' + impShipTxt({ etd: etd, eta: eta }));
+  try {
+    const r = await apiCall('importShipDate', { key: key, etd: etd, eta: eta });
+    if (!r || !r.ok) throw new Error((r && r.error) || 'Could not save');
+    if (r.shipDates) impData.shipDates = r.shipDates;
+    renderImports();
+  } catch (e) {
+    const m = impData.shipDates = impData.shipDates || {};
+    if (old) m[key] = old; else delete m[key];
+    renderImports();
+    toast((e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'Network error') + '. ETD/ETA was not saved.', true);
+  }
+}
+
 function impTkPill(g) {
   const t = impTk(g);
   if (!t) return '';
@@ -6122,6 +6190,7 @@ function impLineHtml(g, B) {
   const det = impDetailText(g);
   const nOpen = g.prog.open.length;
   const post = impPost(g);
+  const ship = impShip(g);
   return `<div class="imp-line${sel ? ' sel' : ''}${post ? ' imp-post' : ''}" id="imp-line-${i}">
     <div class="imp-line-head" onclick="impSelect(${i})">
       <span class="imp-name">${escapeHtml(g.title || g.name)}</span>${g.prog.open.some(x => x.late) ? '<span class="imp-dot imp-dot-late imp-dot-after" title="A task here is late"></span>' : ''}${impMine(g) ? '<span class="imp-dot imp-dot-me imp-dot-after" title="A task here is waiting on you"></span>' : ''}${importPinned(g) ? '<span class="imp-pinned" title="Pinned on top">&#128204;</span>' : ''}
@@ -6130,8 +6199,10 @@ function impLineHtml(g, B) {
       ${g.bm.map(b => `<span class="box-tag">${escapeHtml(b)}</span>`).join(' ')}
       ${st && st.state !== 'Open' ? `<span class="imp-pill imp-st-cancel">${escapeHtml(st.state)}</span>` : ''}
       ${post ? `<span class="imp-pill imp-post-pill" title="${escapeHtml('Postponed by ' + (post.by || '') + ' · ' + (post.at || ''))}">&#9208; till ${escapeHtml(formatDateDMY(post.till))}</span>` : ''}
-      <span class="imp-icons"><button class="imp-ico" title="Remind me about this consignment" onclick="event.stopPropagation(); taskRemStart('${hpJs(g.title || g.name)}', 'From Import Data', '${hpJs(g.name)}', this)">&#128276;</button><button class="imp-ico" title="${post ? 'Postponed till ' + escapeHtml(formatDateDMY(post.till)) + '. Click to change' : 'Postpone till a date: it goes dim at the bottom'}" onclick="event.stopPropagation(); impPostOpen(impFlat[${i}])">${post ? '&#9208;' : '<span style=\'opacity:0.45\'>&#9208;</span>'}</button>${impData.canPin ? `<button class="imp-ico" title="${importPinned(g) ? 'Unpin' : 'Pin on top'}" onclick="event.stopPropagation(); impPinToggle(impFlat[${i}])">${importPinned(g) ? '&#128204;' : '<span style=\'opacity:0.45\'>&#128204;</span>'}</button>` : ''}${rdHtml(gRdays(g))}${impData.level === 0 && impRefs(g).length ? `<button class="imp-ico" title="Edit the name used in tasks" onclick="event.stopPropagation(); keyEditPop(impRefs(impFlat[${i}]).map(n => ({ ref: n, cs: '' })), this, true)">&#9998;</button>` : ''}${g.notes.length ? `<button class="imp-ico" title="Messages" onclick="event.stopPropagation(); impSelect(${i}, true)">&#128172; ${g.notes.length}</button>` : ''}</span>
+      ${ship ? `<span class="imp-pill imp-ship-pill" title="${escapeHtml('Set by ' + (ship.by || '') + (ship.at ? ' · ' + ship.at : ''))}">&#128674; ${escapeHtml(impShipTxt(ship))}</span>` : ''}
+      <span class="imp-icons"><button class="imp-ico" title="Remind me about this consignment" onclick="event.stopPropagation(); taskRemStart('${hpJs(g.title || g.name)}', 'From Import Data', '${hpJs(g.name)}', this)">&#128276;</button><button class="imp-ico" title="${post ? 'Postponed till ' + escapeHtml(formatDateDMY(post.till)) + '. Click to change' : 'Postpone till a date: it goes dim at the bottom'}" onclick="event.stopPropagation(); impPostOpen(impFlat[${i}])">${post ? '&#9208;' : '<span style=\'opacity:0.45\'>&#9208;</span>'}</button>${impData.canShipDate ? `<button class="imp-ico" title="${ship ? escapeHtml(impShipTxt(ship)) + '. Click to change' : 'Set ETD and ETA'}" onclick="event.stopPropagation(); impShipOpen(impFlat[${i}])">${ship ? '&#128674;' : '<span style=\'opacity:0.45\'>&#128674;</span>'}</button>` : ''}${impData.canPin ? `<button class="imp-ico" title="${importPinned(g) ? 'Unpin' : 'Pin on top'}" onclick="event.stopPropagation(); impPinToggle(impFlat[${i}])">${importPinned(g) ? '&#128204;' : '<span style=\'opacity:0.45\'>&#128204;</span>'}</button>` : ''}${rdHtml(gRdays(g))}${impData.level === 0 && impRefs(g).length ? `<button class="imp-ico" title="Edit the name used in tasks" onclick="event.stopPropagation(); keyEditPop(impRefs(impFlat[${i}]).map(n => ({ ref: n, cs: '' })), this, true)">&#9998;</button>` : ''}${g.notes.length ? `<button class="imp-ico" title="Messages" onclick="event.stopPropagation(); impSelect(${i}, true)">&#128172; ${g.notes.length}</button>` : ''}</span>
       ${impPostEdit === g.name ? `<div class="imp-post-bar" onclick="event.stopPropagation()">Postpone till <input type="date" id="imp-post-day" min="${ymdLocal(new Date())}" value="${post ? escapeHtml(post.till) : ''}" onkeydown="if(event.key==='Enter')impPostSave(impFlat[${i}])"><button class="btn btn-small btn-primary" onclick="impPostSave(impFlat[${i}])">Save</button>${post ? `<button class="btn btn-small" onclick="impPostSave(impFlat[${i}], true)">Not postponed</button>` : ''}<button class="btn btn-small" onclick="impPostEdit = ''; renderImports()">Close</button><span class="report-meta">Points and timers keep running as normal.</span></div>` : ''}
+      ${impShipEdit === g.name && impData.canShipDate ? `<div class="imp-post-bar imp-ship-bar" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT')impShipSave(impFlat[${i}])"><label>ETD <input type="date" id="imp-ship-etd" value="${ship ? escapeHtml(ship.etd || '') : ''}"></label><label>ETA <input type="date" id="imp-ship-eta" value="${ship ? escapeHtml(ship.eta || '') : ''}"></label><button class="btn btn-small btn-primary" onclick="impShipSave(impFlat[${i}])">Save</button>${ship ? `<button class="btn btn-small" onclick="impShipSave(impFlat[${i}], true)">Remove</button>` : ''}<button class="btn btn-small" onclick="impShipEdit = ''; renderImports()">Close</button></div>` : ''}
       ${nOpen && !sel ? `<div class="imp-open-row">${g.prog.open.map(o => impTileHtml(o, g, 'open', `event.stopPropagation(); impSelect(${i}, true)`)).join('')}</div>` : ''}
       <div class="imp-sub">${impCount('box', g.list.length, 'Rows in C MSTR')}${impCount('task', nOpen, 'Open tasks')}${hl.length ? escapeHtml(hl.join(' | ')) : ''}</div>
       ${det.length && !sel ? `<div class="imp-det">${det.map(x => `<span><small>${escapeHtml(x.label)}</small> ${escapeHtml(x.value)}</span>`).join('')}</div>` : ''}
@@ -6945,8 +7016,9 @@ function impShipHtml(B) {
     const st = impTitle(r[C.status]).trim();
     if (!st || /already\s*rec|cancel/i.test(st)) return;
     const fr = oc >= 0 ? Number(r[oc]) || 0 : 0, bb = yc >= 0 ? Number(r[yc]) || 0 : 0;
+    const SH = impShip(g) || {};
     lines.push({ st: st, rk: rank(st), cons: v(r, C.group) || g.title || g.name, sup: v(r, C.supplier), product: v(r, C.product), model: v(r, C.model), fr: fr, bb: bb, total: fr + bb,
-      adv: impRepVal(g, M.adv) || impRepDate(sd(r, sAdv)), fin: impRepVal(g, M.final) || impRepDate(sd(r, sFin)), etd: impRepDate(impRepVal(g, M.etd) || sd(r, sEtd)), eta: impRepDate(impRepVal(g, M.eta) || sd(r, sEta)), etaRaw: impRepVal(g, M.eta) || sd(r, sEta), etdRaw: impRepVal(g, M.etd) || sd(r, sEtd), cont: v(r, C.each) || v(r, C.main), bm: v(r, C.bm) });
+      adv: impRepVal(g, M.adv) || impRepDate(sd(r, sAdv)), fin: impRepVal(g, M.final) || impRepDate(sd(r, sFin)), etd: impRepDate(SH.etd || impRepVal(g, M.etd) || sd(r, sEtd)), eta: impRepDate(SH.eta || impRepVal(g, M.eta) || sd(r, sEta)), etaRaw: SH.eta || impRepVal(g, M.eta) || sd(r, sEta), etdRaw: SH.etd || impRepVal(g, M.etd) || sd(r, sEtd), cont: v(r, C.each) || v(r, C.main), bm: v(r, C.bm) });
   }));
   const sts = Array.from(new Set(lines.map(x => x.st))).sort((a, b) => rank(a) - rank(b));
   const chips = sts.map(st => `<button class="imp-chip ${impStatusClass(st)}${impShipOff[st] ? '' : ' on'}" onclick="impShipOff['${hpJs(st)}'] = !impShipOff['${hpJs(st)}']; renderImports()">${escapeHtml(st)} <b>${lines.filter(x => x.st === st).length}</b></button>`).join('');
@@ -7027,7 +7099,7 @@ function impDutyHtml(B) {
     const amt = impRepVal(g, M.amt), n = Number(String(amt).replace(/[^0-9.\-]/g, ''));
     const bl = impRepVal(g, M.bl), to = impRepVal(g, M.to);
     const payto = impRepVal(g, M.payto) || impRepVal(g, (impRepData.payerIds || []).map(x => 'field:' + x).join('||'));
-    const d1 = pd(impRepVal(g, M.d1)), d2 = pd(impRepVal(g, M.d2)), eta = pd(impRepVal(g, M.eta));
+    const d1 = pd(impRepVal(g, M.d1)), d2 = pd(impRepVal(g, M.d2)), eta = pd((impShip(g) || {}).eta || impRepVal(g, M.eta));
     if (!amt && !bl && !d1 && !d2) return;
     const arrived = eta ? eta <= today : true;
     const next = [d1, d2].filter(d => d && d >= today).sort((a, b) => a - b)[0] || d1 || d2 || null;
@@ -8829,7 +8901,7 @@ function renderProjectNav() {
   const remDue = ownRem && remData ? (remData.items || []).filter(x => x.status === 'Open' && x.dueDay && x.dueDay <= ymdLocal(new Date())).length : 0;
   const remBtn = ownRem ? `<button class="btn btn-small my-assigned-btn${currentProject === REMINDERS_PROJECT ? ' btn-primary' : ''}" onclick="openReminders()">${MY_REMINDERS}${remDue ? ' <span class="sidebar-count">' + remDue + '</span>' : ''}</button>` : '';
   const remTab = ownRem ? `<button class="ftab ftab-right${currentProject === REMINDERS_PROJECT ? ' active' : ''}" onclick="openReminders()">${MY_REMINDERS}${remDue ? '<span class="sidebar-count">' + remDue + '</span>' : ''}</button>` : '';
-  const assignedBtn = `<button class="btn btn-small my-assigned-btn${currentProject === ASSIGNED_PROJECT ? ' btn-primary' : ''}" onclick="openMyAssigned()">${MY_ASSIGNED}${mineAssigned ? ' <span class="sidebar-count' + (assignedMine.some(a => a.late) ? ' late' : '') + '">' + mineAssigned + '</span>' : ''}</button>`;
+  const assignedBtn = `<button class="btn btn-small my-assigned-btn${currentProject === ASSIGNED_PROJECT ? ' btn-primary' : ''}" onclick="openMyAssigned()">${MY_ASSIGNED}${mineAssigned ? pendDots(mineAssigned, assignedMine.filter(a => a.late).length) : ''}</button>`;
   if (!currentProject) {
     nav.classList.remove('hidden');
     nav.innerHTML = `<div class="crumbs"><b>Projects</b></div><div class="nav-spacer"></div>${remBtn}${assignedBtn}`;
@@ -8843,7 +8915,7 @@ function renderProjectNav() {
       return `<a class="dashboard-item project-tile" href="javascript:void(0)" onclick="setProject('${escapeHtml(p.id)}')">
         <strong>${escapeHtml(p.name)}</strong>
         <small>${p.id === ADMIN_PROJECT ? 'Settings and reports' : projectChains(p.id).length + ' chain' + (projectChains(p.id).length === 1 ? '' : 's')}</small>
-        ${n ? `<span class="sidebar-count project-bubble">${n.count}</span>` : ''}
+        ${n ? pendDots(n.count, n.lateN, 'project-bubble') : ''}
       </a>`;
     }).join('') + extraTiles || '<div class="empty-tile">No projects for this person yet. Jawad can add them under Admin → Projects.</div>';
     return;
@@ -8856,9 +8928,9 @@ function renderProjectNav() {
   const projTabs = projs.filter(p => p.id !== ADMIN_PROJECT).map(p => {
     const n = pendingCountForProject(p.id);
     const on = p.id === currentProject || (currentProject === IMPORTS_PROJECT && p.id === importPid()) || (currentProject === HP_PROJECT && p.id === hpPid());
-    return `<button class="ftab${on ? ' active' : ''}" onclick="setProject('${escapeHtml(p.id)}')">${escapeHtml(p.name)}${n ? `<span class="sidebar-count">${n.count}</span>` : ''}</button>`;
+    return `<button class="ftab${on ? ' active' : ''}" onclick="setProject('${escapeHtml(p.id)}')">${escapeHtml(p.name)}${n ? pendDots(n.count, n.lateN) : ''}</button>`;
   }).join('') + (importPid() && !projs.some(p => p.id === importPid()) && canSeeImports(profile.name) ? `<button class="ftab${currentProject === IMPORTS_PROJECT ? ' active' : ''}" onclick="openImports()">&#128230; ${IMPORTS_NAME}</button>` : '') + (jw ? '' : `<button class="ftab${currentProject === BOARD_PROJECT ? ' active' : ''}" onclick="openBoard()">&#128203; ${BOARD_NAME}</button>`);
-  const assignedTab = `<button class="ftab ftab-right${currentProject === ASSIGNED_PROJECT ? ' active' : ''}" onclick="openMyAssigned()">${MY_ASSIGNED}${mineAssigned ? '<span class="sidebar-count' + (assignedMine.some(a => a.late) ? ' late' : '') + '">' + mineAssigned + '</span>' : ''}</button>`;
+  const assignedTab = `<button class="ftab ftab-right${currentProject === ASSIGNED_PROJECT ? ' active' : ''}" onclick="openMyAssigned()">${MY_ASSIGNED}${mineAssigned ? pendDots(mineAssigned, assignedMine.filter(a => a.late).length) : ''}</button>`;
   const inImp = currentProject === IMPORTS_PROJECT && importPid() && projs.some(p => p.id === importPid());
   const inHp = currentProject === HP_PROJECT && hpPid() && projs.some(p => p.id === hpPid());
   const chPid = inImp ? importPid() : inHp ? hpPid() : currentProject;
@@ -8902,14 +8974,20 @@ function renderTaskBand(t) {
 
 function pendBubble(list) {
   const uniq = Array.from(new Set(list));
-  return uniq.length ? `<span class="sidebar-count">${uniq.length}</span>` : '';
+  return pendDots(uniq.length, uniq.filter(x => x && x.late).length);
+}
+
+function pendDots(n, nLate, cls) {
+  if (!n) return '';
+  const tip = n + ' pending' + (nLate ? ', ' + nLate + ' of them late' : '');
+  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
 }
 
 function pendingCountForProject(pid) {
   if (pid === ADMIN_PROJECT) return null;
-  let count = 0, late = false;
-  projectTasks(pid).forEach(t => { const p = pendingForTask(t); count += p.length; if (p.some(x => x.late)) late = true; });
-  return count ? { count: count, late: late } : null;
+  let count = 0, late = false, lateN = 0;
+  projectTasks(pid).forEach(t => { const p = pendingForTask(t); count += p.length; const l = p.filter(x => x.late).length; lateN += l; if (l) late = true; });
+  return count ? { count: count, late: late, lateN: lateN } : null;
 }
 
 function isAdminPanel() {
@@ -9195,7 +9273,7 @@ function renderTaskIndex() {
     builderTasks.forEach((t, i) => {
       if (t.phase !== p || !inProj(t)) return;
       const label = t.name || 'Untitled task';
-      html += `<div class="task-index-item${i === builderIndex ? ' active' : ''}${t.active ? '' : ' off'}"
+      html += `<div class="task-index-item${i === builderIndex ? ' active' : ''}${t.active ? '' : ' off'}" data-dnd="task" data-dnd-k="${i}" title="Click to open. Drag to move it, also into another phase."
         onclick="openBuilderTask(${i})">${t.important ? '<span class="imp-star">&#9733;</span> ' : ''}${escapeHtml(label)}</div>`;
     });
   });
@@ -9600,14 +9678,14 @@ function fieldDrop(e, id) {
   markBuilderDirty();
   renderBuilderForm();
 }
-function fieldDragAttrs(f) { return `ondragover="fieldDragOver(event, '${f.id}')" ondrop="fieldDrop(event, '${f.id}')" ondragleave="this.classList.remove('drop-before', 'drop-after')"`; }
-function fieldHandle(f) { return `<span class="field-grip" draggable="true" ondragstart="fieldDragStart(event, '${f.id}')" ondragend="fieldDragEnd()" title="Drag to move">&#10303;</span>`; }
+function fieldDragAttrs(f) { return `data-dnd="field" data-dnd-k="${escapeHtml(f.id)}" data-dnd-label="${escapeHtml(f.label || 'Field')}"`; }
+function fieldHandle(f) { return `<span class="field-grip" title="Drag to move (or drag the row from any empty spot)">&#10303;</span>`; }
 
 function renderFieldEditorList(t) {
   if (!t.fields.length) {
     return `<div class="chain-empty">No fields yet. Add Reference Number, Case Number, or anything else below.</div>`;
   }
-  return `<div class="field-list-bar"><button type="button" class="btn btn-small" onclick="builderFold = !builderFold; renderBuilderForm()">${builderFold ? '&#8862; Expand all' : '&#8863; Collapse all'}</button><span class="report-meta">Drag &#10303; to move a field up or down.</span></div>` + t.fields.map((f, i) => {
+  return `<div class="field-list-bar"><button type="button" class="btn btn-small" onclick="builderFold = !builderFold; renderBuilderForm()">${builderFold ? '&#8862; Expand all' : '&#8863; Collapse all'}</button><span class="report-meta">Drag a field by &#10303; or any empty spot on it to move it up or down.</span></div>` + t.fields.map((f, i) => {
     const nameBlock = f.locked
       ? `${escapeHtml(f.label)} <span class="search-kind">Locked</span>`
       : `<input type="text" value="${escapeHtml(f.label)}" style="margin:0; padding:6px 8px; font-size:0.85rem; width:auto; min-width:120px;"
@@ -9895,8 +9973,8 @@ function setExitValuesText(fieldId, text) {
 
 function renderOptionEditor(f) {
   const rows = (f.options || []).map(o => `
-    <div style="display:flex; gap:6px; margin-bottom:6px; align-items:center;">
-      <input type="text" value="${escapeHtml(optionLabel(o))}" style="margin:0; padding:6px 8px; font-size:0.8rem;"
+    <div style="display:flex; gap:6px; margin-bottom:6px; align-items:center;" data-dnd="opt" data-dnd-k="${escapeHtml(f.id)}|${escapeHtml(optionId(o))}" data-dnd-label="${escapeHtml(optionLabel(o))}">
+      <span class="field-grip dnd-grip" title="Drag to move">&#10303;</span><input type="text" value="${escapeHtml(optionLabel(o))}" style="margin:0; padding:6px 8px; font-size:0.8rem;"
         onblur="renameFieldOption('${f.id}', '${optionId(o)}', this.value)">
       <button class="chain-btn" onclick="removeFieldOption('${f.id}', '${optionId(o)}')" title="Remove option">&times;</button>
     </div>`).join('');
@@ -10465,7 +10543,7 @@ function renderPendingStrip() {
 
   list.innerHTML = items.map((p, i) => `
     <span class="case-chip${caseTagClass(p)}${p.important ? ' imp' : ''}${p.mandatory ? ' must' : ''}${p.hold ? ' hold' : ''}${pendSelMode && pendSel[p.pendingId] ? ' picked' : ''}" onclick="${pendSelMode ? `pendSelPick('${escapeHtml(p.pendingId || '')}')` : `fillKeysFromPendingId('${escapeHtml(p.pendingId || '')}', ${i})`}" data-tip="${escapeHtml(pendingTip(p))}">
-      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${pts4Html(p.pts)}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${(p.info || []).length ? '<span class="chip-ic" title="' + escapeHtml((p.info || []).map(x => x[0] + ': ' + x[1]).join(' · ')) + ' (click the tile to see it)">&#8505;</span>' : ''}${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
+      ${user && user.level === 0 && !p.recurring ? `<span class="chip-x" title="Remove this case" onclick="event.stopPropagation(); openRemoveCase('${escapeHtml(p.pendingId || '')}')">&#10005;</span>` : ''}${p.mandatory ? '<span class="imp-tag must-tag" title="This step was skipped. Do it first.">&#9733; Do this first</span>' : ''}${p.hold ? '<span class="imp-tag hold-tag" title="Out of the chain was asked. Its timer is paused until Jawad decides.">On hold</span>' : ''}${p.important ? '<span class="imp-tag">Important</span>' : ''}${escapeHtml(keyLabel(p))}${corpBadge(p)}${p.assignedTo ? `<span class="for-badge">For ${escapeHtml(p.assignedTo)}</span>` : ''}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}${p.grace ? `<span class="grace-badge" title="${escapeHtml('More time approved: ' + (p.grace.oldAllowed ? 'old ' + p.grace.oldAllowed + ' → new ' + p.grace.newAllowed : '+' + p.grace.added) + ' · ' + p.grace.approved + ' of ' + p.grace.asked + ' request' + (p.grace.asked === 1 ? '' : 's') + ' approved')}">&#9201; ${escapeHtml(p.grace.oldAllowed ? p.grace.oldAllowed + '→' + p.grace.newAllowed : '+' + p.grace.added)}</span>` : ''}<small>${p.recurring ? '' : escapeHtml(p.createdAt || '')}</small>${(p.info || []).length ? '<span class="chip-ic" title="' + escapeHtml((p.info || []).map(x => x[0] + ': ' + x[1]).join(' · ')) + ' (click the tile to see it)">&#8505;</span>' : ''}${p.pendingId ? `<span class="chip-ic" title="Remind me about this one" onclick="event.stopPropagation(); taskRemOpen('${escapeHtml(p.pendingId)}', this)">&#128276;</span>` : ''}${chipSun(p)}
     </span>`).join('');
 }
 
@@ -10720,13 +10798,13 @@ function showCaseInfo(p) {
     if (p.important) rows.push(['', '&#9733; Marked important']);
     if (p.assignedTo) rows.push(['For', escapeHtml(p.assignedTo)]);
     (p.info || []).forEach(x => rows.push([escapeHtml(x[0]), escapeHtml(x[1])]));
-    (p.hover || []).forEach(x => { if (x[1]) rows.push([escapeHtml(hoverLabel(x[0])), escapeHtml(x[1])]); });
-    if (p.inputs) rows.push(['Inputs', escapeHtml(p.inputs)]);
+    (p.hover || []).forEach(x => { if (x[1]) { const hl = hoverLabel(x[0]); rows.push([escapeHtml(hl), escapeHtml(x[1]), /^inputs?$/i.test(String(hl).trim()) || /^inputs?$/i.test(String(x[0]).trim()) ? 'ci-inputs' : '']); } });
+    if (p.inputs) rows.push(['Inputs', escapeHtml(p.inputs), 'ci-inputs']);
   }
   if (!p) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   const canStar = user && user.level <= 1 && !p.recurring;
   const ciT = taskByName(p.taskName);
-  box.innerHTML = `<div class="ci-desc">${escapeHtml(ciT && ciT.description ? ciT.description : p.taskName)}${ciT && ciT.description && ciT.description !== p.taskName ? ' <small class="report-meta">' + escapeHtml(p.taskName) + '</small>' : ''}</div><div class="case-info-head">${escapeHtml(keyLabel(p))}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}</div>` + caseTimeHtml(p) + rows.map(r => `<span class="case-info-item">${r[0] ? '<b>' + r[0] + ':</b> ' : ''}${r[1]}</span>`).join('') +
+  box.innerHTML = `<div class="ci-desc">${escapeHtml(ciT && ciT.description ? ciT.description : p.taskName)}${ciT && ciT.description && ciT.description !== p.taskName ? ' <small class="report-meta">' + escapeHtml(p.taskName) + '</small>' : ''}</div><div class="case-info-head">${escapeHtml(keyLabel(p))}${p.late ? '<span class="late-badge">Late ' + escapeHtml(p.lateBy || '') + '</span>' : ''}</div>` + caseTimeHtml(p) + rows.map(r => `<span class="case-info-item${r[2] ? ' ' + r[2] : ''}">${r[0] ? '<b>' + r[0] + ':</b> ' : ''}${r[1]}</span>`).join('') +
     `<div class="case-info-actions">
       ${canStar ? `<button class="btn btn-small" onclick="toggleImportant('${escapeHtml(p.pendingId || '')}')">${p.important ? '&#9733; Remove important' : '&#9734; Mark important'}</button>` : ''}
       <button class="btn btn-small" onclick="openGraceForm()">Ask for more time</button>
@@ -11096,7 +11174,7 @@ function renderChainEditor() {
   list.innerHTML = steps.length ? `<div class="step-flow">${steps.map((st, si) => {
     const multi = st.length > 1;
     const need = st.filter(x => !x.optional).map(x => x.task);
-    return `<div class="step-row${multi ? ' multi' : ''}">
+    return `<div class="step-row${multi ? ' multi' : ''}" data-dnd="step" data-dnd-k="${si}" data-dnd-label="Step ${si + 1}: ${escapeHtml(st.map(x => x.task).join(' + '))}">
       <span class="step-num">${si + 1}</span>
       <div class="step-tasks">${st.map((x, ti) => `
         <span class="step-task${x.optional ? ' opt' : ''}">
@@ -11923,7 +12001,7 @@ function renderTaskSidebar() {
     const pend = pendingForTask(t);
     const n = pend.length;
     const anyLate = pend.some(p => p.late);
-    const badge = (pend.some(p => p.mandatory) ? '<span class="sidebar-must" title="A skipped step is waiting. Do it first.">&#9733;</span>' : '') + (n > 0 ? `<span class="sidebar-count${anyLate ? ' late' : ''}">${n}</span>` : '');
+    const badge = (pend.some(p => p.mandatory) ? '<span class="sidebar-must" title="A skipped step is waiting. Do it first.">&#9733;</span>' : '') + (n > 0 ? pendDots(n, pend.filter(p => p.late).length) : '');
     const href = '#/staff/' + encodeURIComponent(profile.name) + '/' + encodeURIComponent(t);
     const tk = taskByName(t);
     const idle = !n && tk && tk.schedule && tk.schedule.on;
@@ -15366,7 +15444,7 @@ function drawProjectsAdmin() {
   document.getElementById('projects-list').innerHTML = projectsDraft.map((p, i) => {
     const nTasks = TASKS.filter(t => (t.project || DEFAULT_PROJECT) === p.id).length;
     const nChains = allChains.filter(c => c.project === p.id).length;
-    return `<div class="schedule-box project-card${p.active ? '' : ' off'}">
+    return `<div class="schedule-box project-card${p.active ? '' : ' off'}" data-dnd="proj" data-dnd-k="${i}" data-dnd-label="${escapeHtml(p.name || 'Project')}">
       <div class="report-bar" style="margin-bottom:8px;">
         <input type="text" class="report-search" style="min-width:220px; font-weight:600;" value="${escapeHtml(p.name)}" placeholder="Project name" oninput="projectsDraft[${i}].name = this.value; markProjectsDirty()">
         <label class="owner-pick${p.active ? ' on' : ''}"><input type="checkbox"${p.active ? ' checked' : ''} onchange="projectsDraft[${i}].active = this.checked; markProjectsDirty(); drawProjectsAdmin()"> Active</label>
@@ -16316,14 +16394,14 @@ function phBuild() {
 function renderPhases() {
   const box = document.getElementById('ph-wrap');
   if (!phList.length) { box.innerHTML = '<div class="report-meta">This project has no tasks yet.</div>'; return; }
-  box.innerHTML = phList.map((p, i) => `<div class="ph-card">
+  box.innerHTML = phList.map((p, i) => `<div class="ph-card" data-dnd="phase" data-dnd-k="${i}" data-dnd-label="${escapeHtml(p.name)}">
     <div class="ph-head"><span class="tev-ph" style="--ph:${phaseColor(p.name)}">${i + 1}</span><input type="text" value="${escapeHtml(p.name)}" onchange="phList[${i}].name = this.value.trim() || phList[${i}].name; renderPhases()" title="Phase name"><input type="text" class="ph-short" maxlength="8" value="${escapeHtml(p.short || '')}" placeholder="Short name" title="Short name used in report headers, e.g. LODNG" onchange="phList[${i}].short = this.value.trim().toUpperCase(); this.value = phList[${i}].short"><label class="inline-label ph-show" title="Untick to leave this phase out of Rola Days"><input type="checkbox" ${p.show !== false ? 'checked' : ''} onchange="phList[${i}].show = this.checked"> Show in Rola Days</label>
 
       <button class="chain-btn" title="Move up" onclick="phMove(${i}, -1)"${i ? '' : ' disabled'}>&uarr;</button><button class="chain-btn" title="Move down" onclick="phMove(${i}, 1)"${i < phList.length - 1 ? '' : ' disabled'}>&darr;</button>
       ${p.tasks.length ? '' : `<button class="chain-btn" title="Remove this empty phase" onclick="phList.splice(${i}, 1); renderPhases()">&times;</button>`}
     </div>
     ${phRulesHtml(p, i)}
-    <div class="ph-tasks">${p.tasks.map((t, k) => `<span class="ph-task"><b>${escapeHtml(t)}</b><button class="chain-btn" title="Up" onclick="phTaskMove(${i}, ${k}, -1)"${k ? '' : ' disabled'}>&uarr;</button><button class="chain-btn" title="Down" onclick="phTaskMove(${i}, ${k}, 1)"${k < p.tasks.length - 1 ? '' : ' disabled'}>&darr;</button><select onchange="phTaskTo(${i}, ${k}, this.value)" title="Move to another phase"><option value="">move to…</option>${phList.map((q, j) => j === i ? '' : `<option value="${j}">${escapeHtml(q.name)}</option>`).join('')}</select></span>`).join('') || '<span class="report-meta">No tasks here. Move a task in, or remove this phase.</span>'}</div>
+    <div class="ph-tasks">${p.tasks.map((t, k) => `<span class="ph-task" data-dnd="phtask" data-dnd-k="${i}:${k}" data-dnd-axis="x" data-dnd-label="${escapeHtml(t)}"><b>${escapeHtml(t)}</b><button class="chain-btn" title="Up" onclick="phTaskMove(${i}, ${k}, -1)"${k ? '' : ' disabled'}>&uarr;</button><button class="chain-btn" title="Down" onclick="phTaskMove(${i}, ${k}, 1)"${k < p.tasks.length - 1 ? '' : ' disabled'}>&darr;</button><select onchange="phTaskTo(${i}, ${k}, this.value)" title="Move to another phase"><option value="">move to…</option>${phList.map((q, j) => j === i ? '' : `<option value="${j}">${escapeHtml(q.name)}</option>`).join('')}</select></span>`).join('') || '<span class="report-meta">No tasks here. Move a task in, or remove this phase.</span>'}</div>
   </div>`).join('');
 }
 
@@ -17691,6 +17769,197 @@ async function taSave(i, end) {
     toast(end ? 'Admin rights ended. It takes effect on their next refresh.' : u.name + ' has admin rights now. They need to refresh once.');
   } catch (e) { toast('Network error', true); }
 }
+
+/* R78: drag and drop with a mouse or a finger in the admin screens.
+   Any element with data-dnd="kind" and data-dnd-k="key" can be dragged onto another of the same kind.
+   Mouse: press and move. Touch: hold for a moment, then move (a quick swipe still scrolls). */
+function dndArrMove(arr, fi, ti, after) {
+  if (fi < 0 || ti < 0 || fi >= arr.length || ti >= arr.length) return false;
+  const m = arr.splice(fi, 1)[0];
+  let j = ti > fi ? ti - 1 : ti;
+  if (after) j++;
+  arr.splice(j, 0, m);
+  return j !== fi;
+}
+
+const DND_MOVE = {
+  field(from, to, after) {
+    if (builderIndex < 0 || !builderTasks[builderIndex]) return;
+    const arr = builderTasks[builderIndex].fields;
+    if (!dndArrMove(arr, arr.findIndex(x => x.id === from), arr.findIndex(x => x.id === to), after)) return;
+    markBuilderDirty();
+    renderBuilderForm();
+  },
+  task(from, to, after) {
+    const fi = Number(from), ti = Number(to);
+    const moved = builderTasks[fi], target = builderTasks[ti], open = builderTasks[builderIndex];
+    if (!moved || !target) return;
+    const newPhase = target.phase, oldPhase = moved.phase;
+    if (!dndArrMove(builderTasks, fi, ti, after) && newPhase === oldPhase) return;
+    if (newPhase !== oldPhase) moved.phase = newPhase;
+    builderIndex = open ? builderTasks.indexOf(open) : builderIndex;
+    markBuilderDirty();
+    renderTaskIndex();
+    renderBuilderForm();
+    toast((newPhase !== oldPhase ? '"' + (moved.name || 'Task') + '" moved to ' + (newPhase || 'no phase') + '. ' : 'Moved. ') + 'Press Save All to keep it.');
+  },
+  step(from, to, after) {
+    const c = chains[activeChain];
+    if (!c || !dndArrMove(c.steps, Number(from), Number(to), after)) return;
+    syncChainTasks(c);
+    renderChainEditor();
+  },
+  proj(from, to, after) {
+    if (!dndArrMove(projectsDraft, Number(from), Number(to), after)) return;
+    markProjectsDirty();
+    drawProjectsAdmin();
+  },
+  phase(from, to, after) {
+    if (!dndArrMove(phList, Number(from), Number(to), after)) return;
+    renderPhases();
+  },
+  phtask(from, to, after) {
+    const [fi, fk] = String(from).split(':').map(Number), [ti, tk] = String(to).split(':').map(Number);
+    if (!phList[fi] || !phList[ti]) return;
+    if (fi === ti) { if (!dndArrMove(phList[fi].tasks, fk, tk, after)) return; }
+    else {
+      const t = phList[fi].tasks.splice(fk, 1)[0];
+      if (t === undefined) return;
+      phList[ti].tasks.splice(Math.min(tk + (after ? 1 : 0), phList[ti].tasks.length), 0, t);
+    }
+    renderPhases();
+  },
+  opt(from, to, after) {
+    if (builderIndex < 0 || !builderTasks[builderIndex]) return;
+    const [fid, fo] = String(from).split('|'), [tid, toId] = String(to).split('|');
+    if (fid !== tid) return;
+    const f = builderTasks[builderIndex].fields.filter(x => x.id === fid)[0];
+    if (!f || !Array.isArray(f.options)) return;
+    if (!dndArrMove(f.options, f.options.findIndex(o => optionId(o) === fo), f.options.findIndex(o => optionId(o) === toId), after)) return;
+    markBuilderDirty();
+    renderBuilderForm();
+  },
+  hpph(from, to, after) {
+    if (!hpSetupDraft || !dndArrMove(hpSetupDraft, Number(from), Number(to), after)) return;
+    renderHpSetup();
+  }
+};
+
+let dndCand = null, dndCur = null, dndNoClick = 0;
+
+function dndSkip(t) {
+  if (t.closest('.field-grip, .dnd-grip')) return false;
+  return !!t.closest('input, textarea, select, button, a[href], label, option, [contenteditable="true"], .chip-x');
+}
+
+function dndPick(t) {
+  const el = t && t.closest ? t.closest('[data-dnd]') : null;
+  if (!el || !DND_MOVE[el.getAttribute('data-dnd')] || dndSkip(t)) return null;
+  return el;
+}
+
+function dndScroller(el) {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const s = getComputedStyle(p);
+    if (/(auto|scroll)/.test(s.overflowY) && p.scrollHeight > p.clientHeight + 4) return p;
+  }
+  return null;
+}
+
+function dndBegin(x, y) {
+  const c = dndCand;
+  dndCand = null;
+  if (!c || !document.body.contains(c.el)) return;
+  try { window.getSelection().removeAllRanges(); } catch (e) {}
+  const ghost = document.createElement('div');
+  ghost.className = 'dnd-ghost';
+  ghost.textContent = (c.el.getAttribute('data-dnd-label') || c.el.innerText || '').trim().split('\n')[0].slice(0, 60) || 'Moving';
+  document.body.appendChild(ghost);
+  c.el.classList.add('dnd-src');
+  document.body.classList.add('dnd-on');
+  dndCur = { el: c.el, kind: c.kind, key: c.key, ghost: ghost, scroller: dndScroller(c.el), target: null, after: false };
+  if (c.touch && navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+  dndMove(x, y);
+}
+
+function dndMark(el, after, axis) {
+  document.querySelectorAll('.dnd-before, .dnd-after, .dnd-left, .dnd-right').forEach(n => n.classList.remove('dnd-before', 'dnd-after', 'dnd-left', 'dnd-right'));
+  if (el) el.classList.add(axis === 'x' ? (after ? 'dnd-right' : 'dnd-left') : (after ? 'dnd-after' : 'dnd-before'));
+}
+
+function dndMove(x, y) {
+  const d = dndCur;
+  if (!d) return;
+  d.ghost.style.left = x + 'px';
+  d.ghost.style.top = y + 'px';
+  const edge = 56, sp = 14;
+  if (y < edge) window.scrollBy(0, -sp); else if (y > window.innerHeight - edge) window.scrollBy(0, sp);
+  if (d.scroller) { const r = d.scroller.getBoundingClientRect(); if (y < r.top + 40) d.scroller.scrollTop -= sp; else if (y > r.bottom - 40) d.scroller.scrollTop += sp; }
+  d.ghost.style.display = 'none';
+  const under = document.elementFromPoint(x, y);
+  d.ghost.style.display = '';
+  let t = under && under.closest ? under.closest('[data-dnd="' + d.kind + '"]') : null;
+  if (t && (t === d.el || d.el.contains(t))) t = null;
+  if (!t) { d.target = null; dndMark(null); return; }
+  const axis = t.getAttribute('data-dnd-axis') || 'y';
+  const r = t.getBoundingClientRect();
+  d.after = axis === 'x' ? x > r.left + r.width / 2 : y > r.top + r.height / 2;
+  d.target = t;
+  dndMark(t, d.after, axis);
+}
+
+function dndEnd(drop) {
+  const d = dndCur;
+  dndCur = null;
+  dndCand = null;
+  if (!d) return;
+  d.ghost.remove();
+  d.el.classList.remove('dnd-src');
+  document.body.classList.remove('dnd-on');
+  dndMark(null);
+  dndNoClick = Date.now();
+  if (drop && d.target) {
+    const to = d.target.getAttribute('data-dnd-k');
+    try { DND_MOVE[d.kind](d.key, to, d.after); } catch (e) { toast('Could not move it', true); }
+  }
+}
+
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || dndCur) return;
+  const el = dndPick(e.target);
+  if (!el) return;
+  dndCand = { el: el, kind: el.getAttribute('data-dnd'), key: el.getAttribute('data-dnd-k'), x: e.clientX, y: e.clientY, touch: false };
+}, true);
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  if (dndCur) { dndMove(e.clientX, e.clientY); return; }
+  if (dndCand && !dndCand.touch && Math.abs(e.clientX - dndCand.x) + Math.abs(e.clientY - dndCand.y) > 6) dndBegin(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') return; if (dndCur) dndEnd(true); dndCand = null; });
+document.addEventListener('click', e => { if (Date.now() - dndNoClick < 300) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && dndCur) dndEnd(false); });
+
+document.addEventListener('touchstart', e => {
+  if (dndCur || e.touches.length !== 1) { if (dndCand) { clearTimeout(dndCand.timer); dndCand = null; } return; }
+  const el = dndPick(e.target);
+  if (!el) return;
+  const p = e.touches[0];
+  const grip = !!e.target.closest('.field-grip, .dnd-grip');
+  dndCand = { el: el, kind: el.getAttribute('data-dnd'), key: el.getAttribute('data-dnd-k'), x: p.clientX, y: p.clientY, touch: true };
+  if (grip) { e.preventDefault(); dndBegin(p.clientX, p.clientY); return; }
+  dndCand.timer = setTimeout(() => { if (dndCand && dndCand.touch) dndBegin(dndCand.lx || dndCand.x, dndCand.ly || dndCand.y); }, 380);
+}, { passive: false });
+document.addEventListener('touchmove', e => {
+  const p = e.touches[0];
+  if (dndCur) { e.preventDefault(); dndMove(p.clientX, p.clientY); return; }
+  if (dndCand && dndCand.touch) {
+    dndCand.lx = p.clientX; dndCand.ly = p.clientY;
+    if (Math.abs(p.clientX - dndCand.x) + Math.abs(p.clientY - dndCand.y) > 10) { clearTimeout(dndCand.timer); dndCand = null; }
+  }
+}, { passive: false });
+document.addEventListener('touchend', e => { if (dndCand && dndCand.timer) clearTimeout(dndCand.timer); if (dndCur) { e.preventDefault(); dndEnd(true); } dndCand = null; }, { passive: false });
+document.addEventListener('touchcancel', () => { if (dndCand && dndCand.timer) clearTimeout(dndCand.timer); dndEnd(false); dndCand = null; });
+document.addEventListener('contextmenu', e => { if (dndCur || (dndCand && dndCand.touch)) e.preventDefault(); });
 </script>
 </body>
 </html>
