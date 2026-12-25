@@ -2174,6 +2174,9 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 #form-reminders .remx-addmenu button { border: 0; background: transparent; text-align: left; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; color: var(--text-main); cursor: pointer; }
 #form-reminders .remx-addmenu button:hover { background: var(--accent-softer); }
 #form-reminders .remx-addmenu button.hidden { display: none; }
+#form-reminders .remx-cmt { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+#form-reminders .remx-cmt input { flex: 1 1 auto; min-width: 0; margin: 0; height: 36px; }
+#form-reminders .remx-cmt .btn { flex: 0 0 auto; height: 36px; }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
@@ -2189,7 +2192,7 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 <span class="site-title">Taskando</span>
 </div>
 <div class="header-right">
-<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><div id="np-jobs-pop" class="np-pop np-preview hidden"></div><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Reminders / Assignments (a- assignment · /day /high /p+5-2)" title="Reminders / Assignments: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" oninput="npJobsTyped()" onfocus="npJobsTyped()" onblur="setTimeout(() => { const pp = document.getElementById('np-jobs-pop'); if (pp) pp.classList.add('hidden'); }, 200)" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today" title="Done today: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
+<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><div id="np-jobs-pop" class="np-pop np-preview hidden"></div><input type="text" id="np-jobs" class="np-in" placeholder="Reminders / Assignments" title="Reminders / Assignments: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" oninput="npJobsTyped()" onfocus="npJobsTyped()" onblur="setTimeout(() => { const pp = document.getElementById('np-jobs-pop'); if (pp) pp.classList.add('hidden'); }, 200)" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="Done today" title="Done today: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
 <button id="np-btn" class="icon-action hidden" onclick="npToggle()" title="Reminders / Assignments and Done today" aria-label="Note pad"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></button>
 <span id="active-user-display" class="user-meta hidden"></span>
 <button id="btn-search" class="icon-action hidden" onclick="openUniSearch()" title="Search any Ref No, Case No, consignment, name or mobile" aria-label="Search">
@@ -3574,7 +3577,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R76";
+const APP_VERSION = "R77";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -7199,6 +7202,7 @@ async function loadReminders() {
   try {
     const r = await apiCall('remList');
     if (!r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
+    if (remData && myDayKeepLocal()) r.myDay = remData.myDay;
     remData = r;
     remCountUpdate();
     renderReminders();
@@ -7507,7 +7511,7 @@ function renderRemEditor() {
   const groups = remData ? remData.groups : [];
   const rp = d.repeat;
   ed.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveRem(true); } };
-  ed.innerHTML = `<div class="report-bar remx-formbar"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}<button class="btn btn-primary btn-small" id="btn-rem-save" onclick="saveRem()">${d.id ? 'Save' : 'Add reminder'}</button><button class="btn btn-small" onclick="remDraft = null; renderRemEditor()">Cancel</button></div>
+  ed.innerHTML = `<div class="report-bar remx-formbar"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}<button class="btn btn-primary btn-small" id="btn-rem-save" onclick="saveRem()">Save</button><button class="btn btn-small" onclick="remDraft = null; renderRemEditor()">Cancel</button></div>
     <input type="text" id="rem-title" class="remx-quick" value="${escapeHtml(d.title)}" placeholder="What to remember? Type / for day, priority or a date" autocomplete="off" oninput="remTitleTyped(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); saveRem(true);}">
     <div id="rem-parse" class="rem-parse"></div>
     <div class="remx-opts">${`<label class="remx-pill remx-sunpill" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}${d.id ? '' : remStepsPill('rem')}</div>
@@ -7577,17 +7581,51 @@ function remDelete(id) {
   remAct(id, 'delete');
 }
 
+// R77: tick, undo, comment and delete show on screen at once; the sheet is updated in the background
+// and the item is put back if that fails.
 async function remAct(id, what, extra) {
+  const L = (remData && remData.items) || [];
+  const i0 = L.findIndex(x => x.id === id);
+  const before = i0 !== -1 ? JSON.parse(JSON.stringify(L[i0])) : null;
+  const quick = before && ['done', 'undo', 'comment', 'delete'].indexOf(what) !== -1;
+  if (quick) {
+    const x = L[i0];
+    if (what === 'done') { x.status = 'Done'; x.late = false; toast('Done.'); }
+    else if (what === 'undo') x.status = 'Open';
+    else if (what === 'comment') x.comments = (x.comments || []).concat([{ ms: Date.now(), text: (extra && extra.text) || '', done: false }]);
+    else if (what === 'delete') { L.splice(i0, 1); remDraft = null; renderRemEditor(); toast('Deleted.'); }
+    renderReminders();
+    remCountUpdate();
+    if (what === 'comment') { const el = document.getElementById('rc-' + id); if (el) el.focus(); }
+  }
+  const putBack = msg => {
+    if (!before) return toast(msg, true);
+    const k = L.findIndex(x => x.id === id);
+    if (k !== -1) L[k] = before; else L.splice(Math.min(i0, L.length), 0, before);
+    renderReminders();
+    remCountUpdate();
+    toast(msg + ' It is back as it was.', true);
+  };
   try {
     const r = await apiCall('remAct', Object.assign({ id: id, what: what }, extra || {}));
-    if (!r.ok) return toast(r.error || 'Could not save', true);
-    if (what === 'delete') { remDraft = null; renderRemEditor(); toast('Deleted.'); }
-    else if (what === 'done') toast(r.message ? 'Done. ' + r.message : 'Done.');
+    if (!r.ok) return putBack(r.error || 'Could not save.');
+    if (what === 'done' && r.message) toast('Done. ' + r.message);
     else if (what === 'snooze') toast(r.message);
-    const i = (remData.items || []).findIndex(x => x.id === id);
-    if (i !== -1) { if (what === 'delete') remData.items.splice(i, 1); else remData.items[i] = r.item; }
-    renderReminders();
-  } catch (e) { toast('Network error', true); }
+    else if (!quick && what === 'delete') { remDraft = null; renderRemEditor(); toast('Deleted.'); }
+    const k = L.findIndex(x => x.id === id);
+    if (what === 'delete') { if (k !== -1) { L.splice(k, 1); renderReminders(); } return; }
+    if (!r.item) return;
+    if (k === -1) L.push(r.item); else {
+      const changed = JSON.stringify(Object.assign({}, L[k], { comments: null })) !== JSON.stringify(Object.assign({}, r.item, { comments: null })) || (L[k].comments || []).length !== (r.item.comments || []).length;
+      L[k] = r.item;
+      if (!quick || changed) {
+        const typing = document.activeElement && document.activeElement.id === 'rc-' + id ? document.activeElement.value : null;
+        renderReminders();
+        if (typing !== null) { const el = document.getElementById('rc-' + id); if (el) { el.value = typing; el.focus(); } }
+      }
+    }
+    remCountUpdate();
+  } catch (e) { putBack('Network error. Not saved.'); }
 }
 
 document.addEventListener('click', function (e) {
@@ -7635,20 +7673,52 @@ function myDaySun(id, pri) {
   return `<button data-md="${escapeHtml(id)}" class="rem-ic sun${on ? ' on' : ''}" title="${on ? 'In My Day. Click to take it out.' : 'Add to My Day (today only)'}" onclick="event.stopPropagation(); myDayToggle('${escapeHtml(id)}')">${on ? '&#9728;&#65039;' : '&#9788;'}</button>`;
 }
 
-async function myDayToggle(id) {
+// R77: the sun changes at once. Saves go one after another in the background, and a list that
+// arrives from the sheet while a save is still going doesn't undo what was just clicked.
+let mdQueue = Promise.resolve(), mdBusy = 0, mdChangedAt = 0;
+
+function myDayKeepLocal() { return mdBusy > 0 || Date.now() - mdChangedAt < 6000; }
+
+function myDayCount() {
+  if (!remData) return 0;
+  const md = remData.myDay || [];
+  const a = (remData.items || []).filter(x => x.status === 'Open' && (md.indexOf('r:' + x.id) !== -1 || x.priority === 'Urgent')).length;
+  const asg = (remData.assigned || []).filter(x => md.indexOf('a:' + x.id) !== -1 || x.priority === 'Urgent');
+  const by = (remData.byMe || []).filter(x => x.status === 'Open' && md.indexOf('a:' + x.id) !== -1 && !asg.some(y => y.id === x.id)).length;
+  return a + asg.length + by + myDayChainItems().length;
+}
+
+function myDayPaintAll() {
+  const f = document.getElementById('form-reminders');
+  if (remWho === 'myday' && f && !f.classList.contains('hidden')) { renderReminders(); myDaySunsPaint(); return; }
+  myDaySunsPaint();
+  const b = document.getElementById('rem-who-myday');
+  if (b) { const n = myDayCount(); b.innerHTML = '<span class="remx-ti">&#9728;&#65039;</span> My Day' + (n ? ' <span class="sidebar-count">' + n + '</span>' : ''); }
+}
+
+function myDayToggle(id) {
   if (!remData) return;
   const cur = remData.myDay || [];
   const on = cur.indexOf(id) === -1;
   remData.myDay = on ? cur.concat([id]) : cur.filter(x => x !== id);
-  renderReminders();
-  myDaySunsPaint();
-  try {
-    const r = await apiCall('myDay', { id: id, on: on });
-    if (!r.ok) { remData.myDay = cur; renderReminders(); myDaySunsPaint(); toast(r.error || 'Could not save', true); return; }
-    const same = JSON.stringify(r.myDay) === JSON.stringify(remData.myDay);
-    remData.myDay = r.myDay;
-    if (!same) { renderReminders(); myDaySunsPaint(); }
-  } catch (e) { remData.myDay = cur; renderReminders(); myDaySunsPaint(); toast('Network error. Not saved.', true); }
+  mdChangedAt = Date.now();
+  mdBusy++;
+  myDayPaintAll();
+  mdQueue = mdQueue.then(async () => {
+    try {
+      const r = await apiCallRaw('myDay', { id: id, on: on });
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Could not save');
+      if (mdBusy === 1) {
+        const a = (remData.myDay || []).slice().sort().join('|'), b = (r.myDay || []).slice().sort().join('|');
+        if (a !== b) { remData.myDay = r.myDay; myDayPaintAll(); }
+      }
+    } catch (e) {
+      const now = remData.myDay || [];
+      remData.myDay = on ? now.filter(x => x !== id) : (now.indexOf(id) === -1 ? now.concat([id]) : now);
+      myDayPaintAll();
+      toast('My Day not saved: ' + (e && e.message ? e.message : 'no connection') + '.', true);
+    } finally { mdBusy--; mdChangedAt = Date.now(); }
+  });
 }
 
 const ASG_STAGE_TXT = { todo: 'To do', progress: 'In progress', postpone: 'Postponed', reassign: 'Re-assigned', test: 'Test' };
@@ -7676,13 +7746,13 @@ let asgSecOpen = {}, asgStageF = '', asgSel = {}, remGridBy = (() => { try { ret
 async function asgCloseSelected() {
   const ids = Object.keys(asgSel).filter(k => asgSel[k] && ((remData && remData.byMe) || []).some(a => a.id === k && (a.waitClose || a.stage === 'test')));
   if (!ids.length) return;
-  toast('Closing ' + ids.length + '…');
-  let ok = 0, bad = 0;
-  for (const id of ids) {
-    try { const r = await apiCall('assignStage', { id: id, stage: 'close' }); if (r.ok) ok++; else bad++; } catch (e) { bad++; }
-  }
+  const before = {};
+  ids.forEach(id => { const x = asgFind(id); if (x) before[id] = JSON.parse(JSON.stringify(x)); asgPatch(id, { status: 'Done', waitClose: false }, false); });
   asgSel = {};
-  toast('Closed ' + ok + (bad ? ' · ' + bad + ' could not close' : '') + '.', !!bad);
+  toast('Closed ' + ids.length + ' ✓');
+  let bad = 0;
+  await Promise.all(ids.map(id => apiCall('assignStage', { id: id, stage: 'close' }).then(r => { if (!r.ok) throw 0; }).catch(() => { bad++; if (before[id]) asgPatch(id, before[id], false); })));
+  if (bad) toast(bad + ' could not close. They are back as they were.', true);
   loadReminders();
 }
 
@@ -7739,14 +7809,26 @@ function asgRemHtml(a, byMe, ro) {
   return `<div class="rem-item as${a.late ? ' late' : ''}"><span class="rem-check as" title="${byMe ? 'You gave this task' : 'Assigned task'}">${byMe ? '&#128228;' : '&#9873;'}</span><span class="rem-icons">${myDaySun('a:' + a.id, a.priority)}${!byMe && a.dueMs ? (hid ? `<button class="rem-ic on" title="Hidden till it is due. Click to show it now." onclick="event.stopPropagation(); asgHideToggle('${id}', false)">&#128584;</button>` : `<button class="rem-ic" title="Hide till its due date" onclick="event.stopPropagation(); asgHideToggle('${id}', true)">&#128065;</button>`) : ''}<button class="rem-ic${open ? ' on' : ''}" title="Chat and stage" onclick="event.stopPropagation(); asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()">&#128172;${nC ? '<sup>' + nC + '</sup>' : ''}</button></span><div class="rem-main" onclick="asgOpenMap['${id}'] = !asgOpenMap['${id}']; renderReminders()"><div class="rem-title">${pn ? `<span class="asg-proj" title="Project">${escapeHtml(pn)}</span> ` : ''}${escapeHtml(a.title)} ${ro ? asgStagePill(a) : `<span onclick="event.stopPropagation(); asgStagePick('${id}', ${byMe ? 'true' : 'false'}, this)" title="Change stage" style="cursor:pointer">${asgStagePill(a)}&#9662;</span>`} ${priorityBadge(a.priority)} ${subsBadge(a.subs)}${asgPtsPill(a)}${a.req ? ' <span class="asg-req-pill" title="Asks for more time">&#9203; more time?</span>' : ''}</div><div class="rem-meta">${hid ? '&#128584; hidden till due · ' : ''}${a.late ? '<b class="band-late">Due ' + escapeHtml(a.due) + '</b>' : 'Due ' + escapeHtml(a.due)} · ${escapeHtml(who)}</div>${a.notes && !open ? `<div class="asg-note1" title="${escapeHtml(a.notes)}">&#128221; ${escapeHtml(String(a.notes).slice(0, 90))}${String(a.notes).length > 90 ? '…' : ''}</div>` : ''}</div>${open ? `<div class="rem-asg-more" onclick="event.stopPropagation()">${a.notes ? `<div class="assign-notes">&#128221; ${escapeHtml(a.notes)}</div>` : ''}${(a.subs || []).length || (!byMe && !ro) ? subsHtml('asg:' + a.id, a.subs, !ro && (!byMe || (user && user.level === 0))) : ''}${ro ? '' : asgStageBar(a, byMe)}<div class="asg-actbox" id="asg-actbox-${id}">${asgActsHtml(a, false)}</div><div id="asr-${id}"></div>${asgCmtsHtml(a)}</div>` : ''}</div>`;
 }
 
+function asgFind(id) {
+  let x = null;
+  [remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone].forEach(L => (L || []).forEach(y => { if (!x && y.id === id) x = y; }));
+  return x;
+}
+
 async function asgStage(id, stage, reason) {
+  const cur = asgFind(id);
+  const before = cur ? JSON.parse(JSON.stringify(cur)) : null;
+  if (cur) {
+    asgPatch(id, stage === 'close' ? { status: 'Done', waitClose: false } : { stage: stage }, false);
+    toast(stage === 'close' ? 'Closed ✓' : stage === 'reassign' ? 'Sent back. They get a notification.' : 'Now: ' + (ASG_STAGE_TXT[stage] || stage));
+  }
   try {
     const r = await apiCall('assignStage', { id: id, stage: stage, reason: reason || '' });
-    if (!r.ok) return toast(r.error || 'Could not save', true);
-    toast(stage === 'close' ? 'Closed ✓' : stage === 'reassign' ? 'Sent back. They get a notification.' : 'Now: ' + (ASG_STAGE_TXT[stage] || stage));
-    asgPatch(id, r.item, false);
+    if (!r.ok) { if (before) asgPatch(id, before, false); return toast((r.error || 'Could not save') + (before ? '. It is back as it was.' : ''), true); }
+    if (!cur) toast(stage === 'close' ? 'Closed ✓' : stage === 'reassign' ? 'Sent back. They get a notification.' : 'Now: ' + (ASG_STAGE_TXT[stage] || stage));
+    if (r.item) asgPatch(id, r.item, false);
     if (remData) loadReminders();
-  } catch (e) { toast('Network error', true); }
+  } catch (e) { if (before) asgPatch(id, before, false); toast('Network error. Not saved' + (before ? ', it is back as it was.' : '.'), true); }
 }
 
 function asgPatch(id, item, gone) {
@@ -7778,10 +7860,13 @@ function asgReassignGo(id) {
 }
 
 async function asgDoneQuick(id) {
+  const cur = asgFind(id);
+  const before = cur ? JSON.parse(JSON.stringify(cur)) : null;
+  if (cur) { asgPatch(id, { status: 'Done', waitClose: true }, false); toast('Marked done. They will check and close it.'); }
   try {
     const r = await apiCall('assignDone', { id: id, note: '' });
-    if (!r.ok) return toast(r.error || 'Could not mark done', true);
-    toast(r.late ? 'Marked done (late).' : 'Marked done. They will check and close it.');
+    if (!r.ok) { if (before) asgPatch(id, before, false); return toast((r.error || 'Could not mark done') + (before ? '. It is back as it was.' : ''), true); }
+    if (r.late || !cur) toast(r.late ? 'Marked done (late).' : 'Marked done. They will check and close it.');
     if (remData) loadReminders();
     loadPending();
   } catch (e) { toast('Network error', true); }
@@ -7815,7 +7900,7 @@ function renderRemAsgForm() {
   if (!box || !d) return;
   const people = Object.keys(STAFF).sort();
   box.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); remAsgSave(true); } };
-  box.innerHTML = `<div class="report-bar remx-formbar"><b>&#128228; New assignment</b><span style="flex:1"></span><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Assign</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>
+  box.innerHTML = `<div class="report-bar remx-formbar"><b>&#128228; New assignment</b><span style="flex:1"></span><button class="btn btn-small btn-primary" id="ra-save" onclick="remAsgSave()">Save</button><button class="btn btn-small" onclick="document.getElementById('rem-asg-form').classList.add('hidden')">Cancel</button></div>
     <input type="text" id="ra-title" class="remx-quick" placeholder="What needs doing? Type / for people, day, priority, points or a date" value="${escapeHtml(d.title)}" autocomplete="off" oninput="remAsgDraft.title = this.value; remAsgTyped(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); remAsgSave(true);}">
     <div id="ra-parse" class="rem-parse"></div>
     <div class="remx-opts"><label class="remx-pill remx-sunpill" title="Also put it in your My Day"><input type="checkbox" id="ra-md-chk"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked; remAsgDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remAsgDraft.notesOpen = true; renderRemAsgForm(); setTimeout(() => { const n = document.getElementById('ra-notes'); if (n) n.focus(); }, 30)">+ Add details</button>`}${remStepsPill('ra')}</div>
@@ -8126,9 +8211,8 @@ function remItemHtml(x) {
       ${x.notes ? `<div class="assign-notes">${escapeHtml(x.notes)}</div>` : ''}
       ${subsHtml('rem:' + x.id, x.subs, true)}
       <div class="rem-comments">${(x.comments || []).map(c => `<div class="rem-comment${c.done ? ' is-done' : ''}"><span class="report-meta">${escapeHtml(fmtWhen(c.ms))}</span> ${escapeHtml(c.text)}</div>`).join('') || '<div class="report-meta">No comments yet.</div>'}</div>
-      <div class="report-bar"><input type="text" id="rc-${id}" placeholder="Add a comment or what you tried" onkeydown="if(event.key==='Enter')remComment('${id}')"><button class="btn btn-small" onclick="remComment('${id}')">Add</button></div>
+      <div class="remx-cmt"><input type="text" id="rc-${id}" placeholder="Add a comment or what you tried" onkeydown="if(event.key==='Enter')remComment('${id}')"><button class="btn btn-small btn-primary" onclick="remComment('${id}')">Add</button></div>
       <div class="report-bar">
-        <button class="btn btn-small" onclick="remEdit('${id}')">Edit</button>
         ${x.status === 'Open' ? `<button class="btn btn-small" onclick="remAct('${id}', 'snooze', { mins: 60 })">Later +1h</button><button class="btn btn-small" onclick="remAct('${id}', 'today')">Today</button><button class="btn btn-small" onclick="remAct('${id}', 'snooze', { mins: 1440 })">Tomorrow</button>` : ''}
       </div>
     </div>` : ''}
@@ -14577,7 +14661,7 @@ async function npJobAdd() {
     el.value = '';
     slashHide();
     npJobsTyped();
-    if (remData) { apiCallRaw('remList', {}).then(x => { if (x && x.ok) { remData = x; remCountUpdate(); try { renderReminders(); } catch (e) {} } }).catch(() => {}); }
+    if (remData) { apiCallRaw('remList', {}).then(x => { if (x && x.ok) { if (remData && myDayKeepLocal()) x.myDay = remData.myDay; remData = x; remCountUpdate(); try { renderReminders(); } catch (e) {} } }).catch(() => {}); }
   } catch (e) { toast('Network error. Not saved.', true); }
   npBusy = false;
 }
@@ -14879,21 +14963,33 @@ function asgCmtsRefresh(id) {
 
 let asgMineCache = [];
 
+// R77: a message shows in the chat at once and is sent in the background.
+function asgCmtsSet(id, comments) {
+  [assignData && assignData.items, remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone, asgMineCache].forEach(L => (L || []).forEach(x => { if (x.id === id) x.comments = comments; }));
+  const box = document.getElementById('acm-' + id);
+  if (!box) return;
+  const inp = document.getElementById('acx-' + id);
+  const typed = inp ? inp.value : '', had = inp && document.activeElement === inp;
+  box.outerHTML = asgCmtsHtml({ id: id, comments: comments });
+  const inp2 = document.getElementById('acx-' + id);
+  if (inp2) { inp2.value = typed; if (had) inp2.focus(); }
+}
+
 async function asgComment(id) {
   const el = document.getElementById('acx-' + id);
   const t = el ? el.value.trim() : '';
   if (!t) return toast('Write the comment', true);
-  el.disabled = true;
+  let x = null;
+  [assignData && assignData.items, remData && remData.assigned, remData && remData.byMe, remData && remData.watch, remData && remData.myDone, asgMineCache].forEach(L => (L || []).forEach(y => { if (y.id === id && !x) x = y; }));
+  const before = (x && x.comments) || [];
+  el.value = '';
+  el.focus();
+  asgCmtsSet(id, before.concat([{ by: user ? user.name : '', text: t, ms: Date.now() }]));
   try {
     const r = await apiCall('asgComment', { id: id, text: t });
-    el.disabled = false;
-    if (!r.ok) return toast(r.error || 'Could not send', true);
-    el.value = '';
-    [assignData && assignData.items, remData && remData.assigned, remData && remData.byMe, asgMineCache].forEach(L => (L || []).forEach(x => { if (x.id === id) x.comments = r.comments; }));
-    const box = document.getElementById('acm-' + id);
-    if (box) box.outerHTML = asgCmtsHtml({ id: id, comments: r.comments });
-    const inp = document.getElementById('acx-' + id); if (inp) inp.focus();
-  } catch (e) { el.disabled = false; toast('Network error', true); }
+    if (!r.ok) { asgCmtsSet(id, before); const e2 = document.getElementById('acx-' + id); if (e2 && !e2.value) e2.value = t; return toast((r.error || 'Could not send') + '. Your message is back in the box.', true); }
+    if (r.comments) asgCmtsSet(id, r.comments);
+  } catch (e) { asgCmtsSet(id, before); const e2 = document.getElementById('acx-' + id); if (e2 && !e2.value) e2.value = t; toast('Network error. Your message is back in the box.', true); }
 }
 
 async function assignClose(id, reopen) {
