@@ -2128,6 +2128,35 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 #form-reminders .remx-pill input { width: auto; margin: 0; accent-color: var(--pine, #24533a); }
 #form-reminders .remx-sunpill { background: #fdf8ec; border-color: #ecd9ad; }
 #form-reminders .remx-alerts { flex-wrap: wrap; gap: 10px; }
+#form-reminders .rem-editor .rem-parse { margin: 4px 0 8px; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: end; margin: 8px 0; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .inline-label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .inline-label input, #form-reminders .rem-editor .report-bar:not(.remx-formbar) > .inline-label select { width: 100% !important; min-width: 0; height: 38px; margin: 0; text-transform: none; letter-spacing: normal; font-weight: 500; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .inline-label .clock-pick { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .inline-label .clock-pick select { min-width: 0; padding: 0 4px; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .field-req-pick { height: 38px; }
+#form-reminders .rem-editor .report-bar:not(.remx-formbar) > .report-meta, #form-reminders .rem-editor .report-bar:not(.remx-formbar) > select { grid-column: 1 / -1; }
+#form-reminders .rem-editor .ra-grid, #form-reminders .rem-editor .report-bar:not(.remx-formbar) { width: 100%; }
+#form-reminders .rem-editor .asg-stages { margin: 4px 0 8px; }
+#form-reminders .rem-editor textarea { width: 100%; box-sizing: border-box; }
+#rem-drawer .remx-head { gap: 6px; }
+#rem-drawer .remx-sub { flex-basis: 100%; }
+#rem-drawer .remx-acts { flex: 1 1 100%; flex-wrap: nowrap; }
+#rem-drawer .remx-acts .btn:not(.remx-mode) { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+.np-preview { width: 340px; left: 0; right: auto; top: 40px; z-index: 9500; }
+.np-preview .rem-when { display: inline-block; margin: 2px 4px 2px 0; }
+.np-pv-t { font-weight: 700; margin-bottom: 4px; word-break: break-word; }
+.np-pv-tip { margin-top: 6px; font-size: 0.72rem; color: #6b7562; }
+#form-reminders .remx-steps { margin: 2px 0 10px; }
+#form-reminders .remx-steps-h { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+#form-reminders .remx-steps-h small { text-transform: none; letter-spacing: 0; font-weight: 600; margin-left: 6px; }
+#form-reminders .remx-step { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+#form-reminders .remx-step-n { flex: 0 0 22px; text-align: right; font-weight: 700; color: var(--text-dim); font-size: 0.82rem; }
+#form-reminders .remx-step input { flex: 1 1 auto; min-width: 0; margin: 0; height: 36px; }
+#form-reminders .remx-step-x { flex: 0 0 auto; border: 0; background: none; color: var(--text-dim); font-size: 1.1rem; cursor: pointer; padding: 0 4px; }
+.np-md { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 0 6px; color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.np-md input { width: auto; margin: 0; accent-color: #f5d68a; }
+.np-box:first-child { display: flex; align-items: center; }
 #form-reminders .remx-glance b { display: block; font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
 </style>
 </head>
@@ -2143,7 +2172,7 @@ table.imp-rep-duty tbody tr.duty-a td.duty-c, table.imp-rep-duty tbody tr.duty-a
 <span class="site-title">Taskando</span>
 </div>
 <div class="header-right">
-<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Jobs: type, Enter (a- assignment · r- reminder · /when /group /high /p+5-2)" title="Jobs canvas: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" autocomplete="off"></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today: type, Enter" title="Performance canvas: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
+<div class="np-wrap hidden" id="np-wrap"><div class="np-box"><div id="np-jobs-pop" class="np-pop np-preview hidden"></div><input type="text" id="np-jobs" class="np-in" placeholder="&#10010; Jobs: type, Enter (a- assignment · r- reminder · /when /group /high /p+5-2)" title="Jobs canvas: type and press Enter. Start with a- for an assignment (add /Name for who), r- (or nothing) for a reminder. Use / for the day, time, group, priority. It goes to your My Day." onkeydown="npKey(event, 'jobs')" oninput="npJobsTyped()" onfocus="npJobsTyped()" onblur="setTimeout(() => { const pp = document.getElementById('np-jobs-pop'); if (pp) pp.classList.add('hidden'); }, 200)" autocomplete="off"><label class="np-md" title="Put what you type here in your My Day"><input type="checkbox" id="np-md" onchange="npMdSet(this.checked)"> &#9728;&#65039; My Day</label></div><div class="np-box"><input type="text" id="np-done" class="np-in" placeholder="&#10003; Done today: type, Enter" title="Performance canvas: what you did today, one line each. Press Enter for the next line." onkeydown="npKey(event, 'done')" onfocus="npDoneShow(true)" onblur="setTimeout(() => npDoneShow(false), 250)" autocomplete="off"><div id="np-done-pop" class="np-pop hidden"></div></div></div>
 <button id="np-btn" class="icon-action hidden" onclick="npToggle()" title="Note pad: jobs and done today" aria-label="Note pad"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></button>
 <span id="active-user-display" class="user-meta hidden"></span>
 <button id="btn-search" class="icon-action hidden" onclick="openUniSearch()" title="Search any Ref No, Case No, consignment, name or mobile" aria-label="Search">
@@ -2773,6 +2802,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 <div class="remx-acts">
 <button class="btn btn-small remx-mode" id="rem-full" title="Open as a full page" onclick="remFullPage()">&#10530;<span class="remx-lbl"> Full page</span></button>
 <button class="btn btn-small hidden" id="rem-asg-btn" onclick="remAsgNew()">+ New assignment</button>
+<button class="btn btn-small hidden" id="rem-rem-btn" onclick="remEdit('')">+ New reminder</button>
 <button class="btn btn-primary btn-small" id="rem-new-btn" onclick="remNewForTab()">+ New reminder</button>
 </div>
 </div>
@@ -3525,7 +3555,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R74";
+const APP_VERSION = "R75";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -7171,6 +7201,7 @@ function remEdit(id) {
       if (!x.allDay) { let h = t.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; d.time = h + ':' + String(t.getMinutes()).padStart(2, '0') + ' ' + ap; }
     }
     if (x.repeat) { d.repeatOn = true; d.repeat = Object.assign(d.repeat, x.repeat); }
+    d.myDay = !!(remData && (remData.myDay || []).indexOf('r:' + x.id) !== -1);
   } else if (remDayPick) d.date = remDayPick;
   remDraft = d;
   renderRemEditor();
@@ -7460,9 +7491,9 @@ function renderRemEditor() {
   ed.innerHTML = `<div class="report-bar remx-formbar"><b>${d.id ? 'Edit reminder' : 'New reminder'}</b><span style="flex:1"></span>${tplBar('reminder')}<button class="btn btn-primary btn-small" id="btn-rem-save" onclick="saveRem()">${d.id ? 'Save' : 'Add reminder'}</button><button class="btn btn-small" onclick="remDraft = null; renderRemEditor()">Cancel</button></div>
     <input type="text" id="rem-title" class="remx-quick" value="${escapeHtml(d.title)}" placeholder="What to remember? Type / for day, priority or a date" autocomplete="off" oninput="remTitleTyped(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); saveRem(true);}">
     <div id="rem-parse" class="rem-parse"></div>
-    <div class="remx-opts">${d.id ? '' : `<label class="remx-pill remx-sunpill" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}</div>
+    <div class="remx-opts">${`<label class="remx-pill remx-sunpill" title="Also put it in today's My Day"><input type="checkbox" id="rem-md-chk"${d.myDay ? ' checked' : ''} onchange="remSet('myDay', this.checked); remDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>`}${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remDraft.notesOpen = true; renderRemEditor(); setTimeout(() => { const n = document.getElementById('rem-notes'); if (n) n.focus(); }, 30)">+ Add notes</button>`}</div>
     ${d.notes || d.notesOpen ? `<textarea id="rem-notes" placeholder="Notes (optional)" oninput="remSet('notes', this.value)">${escapeHtml(d.notes)}</textarea>` : ''}
-    ${d.id ? '' : `<textarea class="steps-in" placeholder="Steps (optional, one per line)" oninput="remSet('steps', this.value)">${escapeHtml(d.steps || '')}</textarea>`}
+    ${d.id ? '' : remStepsHtml('rem')}
     <div class="report-bar">
       <label class="inline-label">Date <input type="date" value="${escapeHtml(d.date)}" onchange="remSet('date', this.value, true)"></label>
       ${d.date ? `<label class="field-req-pick"><input type="checkbox"${d.allDay ? ' checked' : ''} onchange="remSet('allDay', this.checked, true)"> All day</label>
@@ -7503,6 +7534,7 @@ async function saveRem(next) {
     if (!r.ok) { btn.disabled = false; return toast(r.error || 'Could not save', true); }
     toast(d.id ? 'Saved.' : 'Reminder added.');
     if (d.myDay && r.item && remData && (remData.myDay || []).indexOf('r:' + r.item.id) === -1) myDayToggle('r:' + r.item.id);
+    else if (d.id && d.myDay === false && r.item && remData && (remData.myDay || []).indexOf('r:' + r.item.id) !== -1 && r.item.priority !== 'Urgent') myDayToggle('r:' + r.item.id);
     remDraft = null;
     renderRemEditor();
     if (next && !d.id) {
@@ -7769,7 +7801,7 @@ function renderRemAsgForm() {
     <div id="ra-parse" class="rem-parse"></div>
     <div class="remx-opts"><label class="remx-pill remx-sunpill" title="Also put it in your My Day"><input type="checkbox" id="ra-md-chk"${d.myDay ? ' checked' : ''} onchange="remAsgDraft.myDay = this.checked; remAsgDraft.mdBox = this.checked"> &#9728;&#65039; Add to My Day</label>${d.notes || d.notesOpen ? '' : `<button type="button" class="remx-pill" onclick="remAsgDraft.notesOpen = true; renderRemAsgForm(); setTimeout(() => { const n = document.getElementById('ra-notes'); if (n) n.focus(); }, 30)">+ Add details</button>`}</div>
     ${d.notes || d.notesOpen ? `<textarea rows="2" id="ra-notes" placeholder="Details (optional)" oninput="remAsgDraft.notes = this.value">${escapeHtml(d.notes)}</textarea>` : ''}
-    <textarea class="steps-in" placeholder="Steps (optional, one per line)" oninput="remAsgDraft.steps = this.value">${escapeHtml(d.steps || '')}</textarea>
+    ${remStepsHtml('ra')}
     <div class="asg-stages">${people.map(n => `<button class="${d.people.indexOf(n) !== -1 ? 'on' : ''}" onclick="remAsgPerson('${escapeHtml(n).replace(/'/g, "\\'")}')">${escapeHtml(n)}</button>`).join('')}</div>
     <div class="ra-grid"><label>Due date<input type="date" value="${escapeHtml(d.date)}" onchange="remAsgDraft.date = this.value"></label><label>Time${clockPicker('ra_t', d.time, "remAsgDraft.time = readClock('ra_t')")}</label><label>Priority<select onchange="remAsgDraft.priority = this.value">${['Urgent', 'High', 'Normal', 'Low'].map(p => `<option${p === d.priority ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
     ${(() => { const PL = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT && !/^__/.test(p.id)); if (!d.project) { const cp = PL.filter(p => p.id === currentProject)[0]; d.project = (cp || PL[0] || {}).id || ASG_OTHER; } return `<label>Project<select onchange="remAsgDraft.project = this.value">${PL.map(p => `<option value="${escapeHtml(p.id)}"${d.project === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}<option value="${ASG_OTHER}"${d.project === ASG_OTHER ? ' selected' : ''}>Others (not mandatory)</option></select></label>`; })()}</div>
@@ -7779,6 +7811,51 @@ function renderRemAsgForm() {
     ${nagSelect(d.nag, "remAsgDraft.nag = this.value")}</div>
 `;
   remAsgTyped(document.getElementById('ra-title'));
+}
+
+function remStepsDraft(kind) { return kind === 'ra' ? remAsgDraft : remDraft; }
+
+function remStepsList(kind) {
+  const d = remStepsDraft(kind);
+  const L = String((d && d.steps) || '').split('\n');
+  return L.length ? L : [''];
+}
+
+function remStepsHtml(kind) {
+  const L = remStepsList(kind);
+  return `<div class="remx-steps" id="${kind}-steps"><div class="remx-steps-h">Steps <small>Enter adds the next step</small></div>${L.map((t, i) => `<div class="remx-step"><span class="remx-step-n">${i + 1}.</span><input type="text" id="${kind}-step-${i}" value="${escapeHtml(t)}" placeholder="${i === 0 ? 'First step (optional)' : 'Next step'}" autocomplete="off" oninput="remStepSet('${kind}', ${i}, this.value)" onkeydown="remStepKey(event, '${kind}', ${i})">${L.length > 1 ? `<button type="button" class="remx-step-x" title="Remove this step" onclick="remStepDel('${kind}', ${i})">&times;</button>` : ''}</div>`).join('')}</div>`;
+}
+
+function remStepsRedraw(kind, focusI) {
+  const box = document.getElementById(kind + '-steps');
+  if (box) box.outerHTML = remStepsHtml(kind);
+  if (focusI !== undefined) { const el = document.getElementById(kind + '-step-' + focusI); if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
+}
+
+function remStepSet(kind, i, v) {
+  const d = remStepsDraft(kind); if (!d) return;
+  const L = remStepsList(kind); L[i] = v.replace(/\n/g, ' ');
+  d.steps = L.join('\n');
+}
+
+function remStepDel(kind, i) {
+  const d = remStepsDraft(kind); if (!d) return;
+  const L = remStepsList(kind); L.splice(i, 1);
+  d.steps = (L.length ? L : ['']).join('\n');
+  remStepsRedraw(kind, Math.max(0, i - 1));
+}
+
+function remStepKey(e, kind, i) {
+  if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault(); e.stopPropagation();
+    const d = remStepsDraft(kind); if (!d) return;
+    const L = remStepsList(kind); L.splice(i + 1, 0, '');
+    d.steps = L.join('\n');
+    remStepsRedraw(kind, i + 1);
+  } else if (e.key === 'Backspace' && !e.target.value && remStepsList(kind).length > 1) {
+    e.preventDefault();
+    remStepDel(kind, i);
+  }
 }
 
 function remAsgTyped(inp) {
@@ -8039,6 +8116,8 @@ function remHeadPaint(tabN) {
   if (nb) nb.textContent = remWho === 'assigned' && can ? '+ New assignment' : '+ New reminder';
   const ab = document.getElementById('rem-asg-btn');
   if (ab) ab.classList.toggle('hidden', !can || remWho === 'assigned');
+  const rb = document.getElementById('rem-rem-btn');
+  if (rb) rb.classList.toggle('hidden', !(remWho === 'assigned' && can));
   const seg = document.getElementById('rem-viewseg');
   if (seg) seg.classList.toggle('hidden', remWho !== 'mine' || remGridBy !== 'date' || remWideSide());
   const gsel = document.getElementById('rem-gridby');
@@ -12153,19 +12232,44 @@ function savedMessage(result) {
 let savingEntry = false;
 let finalQ = [], finalQBusy = false, finalInflight = {}, finalOpt = {};
 
-function chainGuessNext(taskName) {
+// R75: work out the next chain task on the phone, the same way the sheet does, so the case shows
+// there the moment Final Save is pressed. A field from an earlier task can't be seen here, so a rule
+// on such a field is treated as not matching; the sheet's answer corrects it a few seconds later.
+function guessFieldPasses(rule, cond) {
+  const want = String(rule.field || '').trim().toLowerCase();
+  let raw = '';
+  Object.keys(cond || {}).forEach(k => { if (!raw && k.toLowerCase() === want) raw = String(cond[k] == null ? '' : cond[k]).trim(); });
+  if (!raw) return false;
+  if (rule.mode !== 'values') return true;
+  const wanted = (rule.values || []).map(x => String(x).trim().toLowerCase()).filter(Boolean);
+  const got = raw.toLowerCase();
+  return wanted.indexOf(got) !== -1 || got.split(',').map(x => x.trim()).some(g => wanted.indexOf(g) !== -1);
+}
+
+function chainGuessNext(taskName, cond, ref, cs) {
+  cond = cond || {};
+  const t0 = taskByName(taskName);
+  if (t0 && (t0.fields || []).some(f => f.exit && f.exit.on && String(cond[f.col] == null ? '' : cond[f.col]).trim() && (f.exit.mode !== 'values' || guessFieldPasses({ field: f.col, mode: 'values', values: f.exit.values }, cond)))) return [];
+  const lc = v => String(v || '').trim().toLowerCase();
+  const sameCase = x => (ref && lc(x.refNo) === lc(ref)) || (cs && lc(x.caseNo) === lc(cs));
   const out = [];
+  const push = t => { const tt = taskByName(t); if (tt && tt.active !== false && out.indexOf(t) === -1) out.push(t); };
   for (const c of allChains) {
     const steps = c.steps || [];
-    let s = -1, me = null;
-    for (let k = 0; k < steps.length; k++) { const m = (steps[k] || []).filter(x => x.task === taskName)[0]; if (m) { s = k; me = m; break; } }
-    if (s < 0) continue;
     const key = c.key || {};
-    if ((key.jumps || []).some(j => j.after === taskName) || (key.offRules || []).length) return [];
-    if (me.optional || s + 1 >= steps.length) return [];
-    if (steps[s].some(x => x.task !== taskName && !x.optional)) return [];
-    steps[s + 1].forEach(x => { const t = taskByName(x.task); if (t && t.active !== false && out.indexOf(x.task) === -1) out.push(x.task); });
-    return out;
+    const stepOf = t => { for (let k = 0; k < steps.length; k++) if ((steps[k] || []).some(x => x.task === t)) return k; return -1; };
+    const s = stepOf(taskName);
+    if (s < 0) continue;
+    const off = {};
+    (key.offRules || []).forEach(r => { if (r && (r.off || []).length && guessFieldPasses(r, cond)) r.off.forEach(t => { off[t] = true; }); });
+    const fromStep = k0 => { for (let k = k0; k < steps.length; k++) { const on = steps[k].filter(x => !off[x.task]); if (on.length) { on.forEach(x => push(x.task)); return; } } };
+    const jump = (key.jumps || []).filter(j => j.after === taskName && (c.tasks || []).indexOf(j.to) !== -1 && guessFieldPasses(j, cond))[0];
+    if (jump) { if (off[jump.to]) fromStep(stepOf(jump.to) + 1); else push(jump.to); continue; }
+    const me = steps[s].filter(x => x.task === taskName)[0];
+    if (!me || me.optional || s + 1 >= steps.length) continue;
+    const others = steps[s].filter(x => !x.optional && x.task !== taskName && !off[x.task]);
+    if (others.some(x => pendingItems.some(p => p.taskName === x.task && !p.optimistic && sameCase(p)))) continue;
+    fromStep(s + 1);
   }
   return out;
 }
@@ -12205,46 +12309,75 @@ function finalQBadge() {
   b.innerHTML = '<span class="save-q-dot"></span>Saving ' + n + '…';
 }
 
-async function finalQRun() {
+// R75: up to 3 saves go to the sheet at the same time (two saves of the same case still go one
+// after the other). Nothing on screen waits for them. A save that can't reach the sheet is tried
+// again; only a save that finally fails puts the case back, with a message.
+const FINAL_PARALLEL = 3;
+let finalRunning = 0;
+let reasonChain = Promise.resolve();
+
+function askReasonQueued(r) {
+  const p = reasonChain.then(() => exitReasonAsk(r));
+  reasonChain = p.catch(() => {});
+  return p;
+}
+
+function finalQRun() {
   finalQBadge();
-  if (finalQBusy) return;
-  finalQBusy = true;
-  try {
-    while (finalQ.length) {
-      const job = finalQ[0];
-      let result = null, tries = 0;
-      while (true) {
-        busyBtn = null;
-        try { result = await apiWithExitReason('finalAdd', job.payload); break; }
-        catch (e) { tries++; if (tries >= 3) { result = { ok: false, error: 'No internet connection' }; break; } await new Promise(r => setTimeout(r, 1500 * tries)); }
-      }
-      finalQ.shift();
-      const optMine = finalOpt[job.id] || [];
-      delete finalOpt[job.id];
-      if (!result || result.cancelled || !result.ok) pendingItems = pendingItems.filter(x => optMine.indexOf(x) === -1);
-      finalInflight[job.k] = (finalInflight[job.k] || 1) - 1;
-      if (finalInflight[job.k] <= 0) delete finalInflight[job.k];
-      if (!result || result.cancelled || !result.ok) {
-        job.was.forEach(x => { if (pendingItems.indexOf(x) === -1) pendingItems.push(x); });
-        toast('Not saved: ' + job.label + (result && result.cancelled ? ' (no reason given)' : ' · ' + ((result && result.error) || 'Could not save')) + '. It is back in the list.', true);
-        if (currentTask) renderPendingStrip();
-        renderTaskSidebar();
-      } else {
-        if (result.chequeNote || result.nextTask) toast(job.label + ': ' + savedMessage(result));
-        if (Array.isArray(result.opened)) {
-          pendingItems = pendingItems.filter(x => optMine.indexOf(x) === -1);
-          addOpenedItems(result.opened);
-        }
-        if (!finalQ.length) { if (result.pendingList && result.pendingList.ok) applyPendingResult(result.pendingList); else loadPending(); }
-        if (job.usedPartial) loadPartials();
-      }
+  while (finalRunning < FINAL_PARALLEL) {
+    const running = {};
+    finalQ.forEach(j => { if (j.running) running[j.k] = true; });
+    const job = finalQ.filter(j => !j.running && !running[j.k])[0];
+    if (!job) break;
+    job.running = true;
+    finalRunning++;
+    finalJob(job).catch(() => {}).then(() => {
+      finalRunning--;
+      const at = finalQ.indexOf(job);
+      if (at !== -1) finalQ.splice(at, 1);
       finalQBadge();
-    }
-    if (recentOpen) loadRecent();
-  } finally {
-    finalQBusy = false;
-    finalQBadge();
+      if (!finalQ.length) { loadPending(); if (recentOpen) loadRecent(); }
+      finalQRun();
+    });
   }
+}
+
+async function finalJob(job) {
+  let result = null, tries = 0, payload = job.payload;
+  const maxTries = job.series ? 1 : 5;
+  while (true) {
+    try {
+      result = await apiCallRaw('finalAdd', payload);
+      if (result && result.needReason) {
+        const why = await askReasonQueued(result);
+        if (!why) { result = { cancelled: true }; break; }
+        payload = Object.assign({}, payload, { exitReason: why });
+        continue;
+      }
+      break;
+    } catch (e) {
+      tries++;
+      if (tries >= maxTries) { result = { ok: false, error: job.series ? 'Could not reach the sheet. Check the list before saving it again' : 'No internet connection' }; break; }
+      await new Promise(r => setTimeout(r, 2000 * tries));
+    }
+  }
+  const optMine = finalOpt[job.id] || [];
+  delete finalOpt[job.id];
+  pendingItems = pendingItems.filter(x => optMine.indexOf(x) === -1);
+  finalInflight[job.k] = (finalInflight[job.k] || 1) - 1;
+  if (finalInflight[job.k] <= 0) delete finalInflight[job.k];
+  if (!result || result.cancelled || !result.ok) {
+    job.was.forEach(x => { if (pendingItems.indexOf(x) === -1) pendingItems.push(x); });
+    toast('Not saved: ' + job.label + (result && result.cancelled ? ' (no reason given)' : ' · ' + ((result && result.error) || 'Could not save')) + '. It is back in the list.', true);
+    if (currentTask) renderPendingStrip();
+    renderTaskSidebar();
+    return;
+  }
+  if (job.series && result.refNo) toast('Saved as ' + result.refNo + (result.nextTask ? '. ' + savedMessage(result) : '.'));
+  else if (result.chequeNote || result.nextTask) toast(job.label + ': ' + savedMessage(result));
+  if (Array.isArray(result.opened)) addOpenedItems(result.opened);
+  else if (currentTask) renderPendingStrip();
+  if (job.usedPartial) loadPartials();
 }
 
 window.addEventListener('beforeunload', e => { if (finalQ.length) { e.preventDefault(); e.returnValue = ''; } });
@@ -12286,18 +12419,21 @@ async function saveDynamicEntry(type) {
       });
       clearDynamicForm(task);
       toast("Draft saved.");
-    } else if (!(chainKeyForTask(currentTask) && chainKeyForTask(currentTask).key.type === 'series' && chainKeyForTask(currentTask).first)) {
+    } else {
+      const ck = chainKeyForTask(currentTask);
+      const series = !!(ck && ck.key.type === 'series' && ck.first && !values.refNo);
       const doneKey = [currentTask, String(values.refNo || '').trim().toLowerCase(), String(values.caseNo || '').trim().toLowerCase()];
       const kStr = doneKey.join('|');
-      const was = pendingItems.filter(x => x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]);
+      const was = series ? [] : pendingItems.filter(x => x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]);
       pendingItems = pendingItems.filter(x => was.indexOf(x) === -1);
       finalInflight[kStr] = (finalInflight[kStr] || 0) + 1;
       const jobId = 'j' + Date.now() + Math.random().toString(36).slice(2, 6);
       const base = was[0] || {};
-      const opt = chainGuessNext(currentTask).map((t, i) => ({ pendingId: 'opt_' + jobId + '_' + i, taskName: t, refNo: values.refNo || '', caseNo: values.caseNo || '', createdAt: '', createdBy: user.staffName, customerName: base.customerName || '', customerMobile: base.customerMobile || '', inputs: base.inputs || '', corporate: base.corporate || '', important: !!base.important, assignedTo: values.assignNext || '', arrivedMs: Date.now(), optimistic: true }));
+      const cond = Object.assign({ Comment: values.comment, Remarks: values.remarks, Rating: values.rating, ApprovalStatus: values.approvalStatus, ScheduledDate: values.scheduledDate, ScheduledTime: values.scheduledTime, Inputs: base.inputs || '', CorporatePartner: base.corporate || '' }, extra);
+      const opt = (series ? [] : chainGuessNext(currentTask, cond, values.refNo, values.caseNo)).map((t, i) => ({ pendingId: 'opt_' + jobId + '_' + i, taskName: t, refNo: values.refNo || '', caseNo: values.caseNo || '', createdAt: '', createdBy: user.staffName, customerName: base.customerName || '', customerMobile: base.customerMobile || '', inputs: base.inputs || '', corporate: base.corporate || '', important: !!base.important, assignedTo: values.assignNext || '', arrivedMs: Date.now(), optimistic: true }));
       finalOpt[jobId] = opt;
       pendingItems = pendingItems.concat(opt);
-      finalQ.push({ id: jobId, payload: payload, was: was, k: kStr, label: values.refNo || values.caseNo || currentTask, usedPartial: usedPartial, task: currentTask });
+      finalQ.push({ id: jobId, payload: payload, was: was, k: kStr, label: values.refNo || values.caseNo || (series ? 'New case' : currentTask), usedPartial: usedPartial, task: currentTask, series: series });
       clearDynamicForm(task);
       showCaseInfo(null);
       setPartialEditing(null);
@@ -12305,21 +12441,9 @@ async function saveDynamicEntry(type) {
       renderTaskSidebar();
       const nx = pendingForTask(currentTask).filter(x => !(pendSelMode && pendSel[x.pendingId]))[0];
       if (nx) fillKeysFromPendingId(nx.pendingId, 0);
-      toast('Closed ' + (values.refNo || values.caseNo || '') + (nx ? '. Next case is open.' : '.'));
+      toast(series ? 'Saved. The new number is on its way.' : 'Saved ' + (values.refNo || values.caseNo || '') + (nx ? '. Next case is open.' : '.'));
       finalQRun();
       return;
-    } else {
-      const result = await apiWithExitReason('finalAdd', Object.assign({ withPending: visibleTaskNames() }, payload));
-      if (result.cancelled) return;
-      if (!result.ok) return toast(result.error || "Could not save entry", true);
-      const doneKey = [currentTask, String(values.refNo || '').trim().toLowerCase(), String(values.caseNo || '').trim().toLowerCase()];
-      pendingItems = pendingItems.filter(x => !(x.taskName === doneKey[0] && String(x.refNo || '').trim().toLowerCase() === doneKey[1] && String(x.caseNo || '').trim().toLowerCase() === doneKey[2]));
-      clearDynamicForm(task);
-      showCaseInfo(null);
-      toast(savedMessage(result));
-      if (result.pendingList && result.pendingList.ok) applyPendingResult(result.pendingList);
-      else { if (currentTask) renderPendingStrip(); loadPending(); }
-      if (recentOpen) loadRecent();
     }
     setPartialEditing(null);
     if (usedPartial) loadPartials();
@@ -14287,6 +14411,40 @@ function npKey(e, which) {
   if (which === 'jobs') npJobAdd(); else npDoneAdd();
 }
 
+let npMd = (() => { try { return localStorage.getItem('tk_np_md') !== '0'; } catch (e) { return true; } })();
+function npMdSet(on) { npMd = !!on; try { localStorage.setItem('tk_np_md', npMd ? '1' : '0'); } catch (e) {} npJobsTyped(); }
+setTimeout(() => { const c = document.getElementById('np-md'); if (c) c.checked = npMd; }, 0);
+
+function npJobsTyped() {
+  const el = document.getElementById('np-jobs'), pop = document.getElementById('np-jobs-pop');
+  if (!el || !pop) return;
+  const raw = String(el.value || '');
+  if (!raw.trim()) { pop.classList.add('hidden'); return; }
+  const m = raw.match(/^\s*([ar])\s*-\s*/i);
+  const isA = !!(m && m[1].toLowerCase() === 'a');
+  const text = m ? raw.slice(m[0].length) : raw;
+  const chip = (h) => `<span class="rem-when">${h}</span>`;
+  let html = '';
+  if (isA) {
+    const sp = parseSlashes(text) || { title: text, people: [], when: null, priority: '', project: '', pts: null };
+    html = `<div class="np-pop-h">&#128228; Assignment${npMd || sp.myDay ? ' · goes to your &#9728;&#65039; My Day' : ''}</div><div class="np-pv-t">${escapeHtml((sp.title || text).trim() || '…')}</div>` +
+      (sp.people.length ? sp.people.map(n => chip('&#128100; ' + escapeHtml(n))).join('') : chip('&#128100; add who with /Name')) +
+      (sp.priority ? chip('&#9873; ' + escapeHtml(sp.priority)) : '') + (sp.pts ? chip('&#11088; ' + escapeHtml(slashPointsLabel(sp.pts))) : '') +
+      chip('&#128197; ' + escapeHtml(sp.when ? sp.when.label : 'today 6:00 PM')) + (sp.project ? chip('&#128193; ' + escapeHtml(sp.projectName)) : '');
+  } else {
+    const all = remParseAll(text);
+    const p1 = all ? null : parseRemWhen(text);
+    const when = all ? all.when : p1;
+    const title = (all ? all.title : p1 ? p1.title : text).trim();
+    html = `<div class="np-pop-h">&#9200; Reminder${npMd || (all && all.myDay) ? ' · goes to your &#9728;&#65039; My Day' : ''}</div><div class="np-pv-t">${escapeHtml(title || '…')}</div>` +
+      (all && all.priority ? chip('&#9873; ' + escapeHtml(all.priority)) : '') + (when ? chip('&#128197; ' + escapeHtml(when.label)) : '') +
+      (all && all.group ? chip('&#128193; ' + escapeHtml(all.group)) : '') + (all ? all.tags.map(t => chip('&#127991; ' + escapeHtml(t))).join('') : '') +
+      (all && all.pts ? chip('&#11088; points only count on assignments') : '');
+  }
+  pop.innerHTML = html + '<div class="np-pv-tip">Type / for day, priority, a date, a group' + (isA ? ', people, /others or points like /p+5-2' : ' or a tag') + '. Start with a- for an assignment. Enter saves, then type the next one.</div>';
+  pop.classList.remove('hidden');
+}
+
 async function npJobAdd() {
   const el = document.getElementById('np-jobs');
   const raw = String(el.value || '').trim();
@@ -14305,9 +14463,9 @@ async function npJobAdd() {
       const first = PROJECTS.filter(p => p.active !== false && p.id !== ADMIN_PROJECT)[0];
       const cp = currentProject && currentProject !== ADMIN_PROJECT && PROJECTS.some(p => p.id === currentProject) ? currentProject : '';
       const pts = sp.pts && user && user.level <= 1 ? { bd: 0, bh: 0, bp: 0, op: sp.pts.on, ad: 0, ah: 0, ap: 0, lp: sp.pts.late || 0 } : null;
-      const r = await apiCall('assignSave', { id: '', title: (sp.title || text).trim(), notes: '', people: sp.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: sp.priority || 'Normal', project: sp.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null, principal: '', myDay: true, points: pts });
+      const r = await apiCall('assignSave', { id: '', title: (sp.title || text).trim(), notes: '', people: sp.people, mode: 'each', dueMs: dueMs, schedule: null, important: false, priority: sp.priority || 'Normal', project: sp.project || cp || (first && first.id) || DEFAULT_PROJECT, allow: null, remind: null, principal: '', myDay: !!(npMd || sp.myDay), points: pts });
       if (!r.ok) { npBusy = false; return toast(r.error || 'Could not save', true); }
-      toast('Assignment given to ' + sp.people.join(', ') + ' and put in your My Day.');
+      toast('Assignment given to ' + sp.people.join(', ') + (npMd || sp.myDay ? ' and put in your My Day.' : '.'));
     } else {
       const all = remParseAll(text);
       const p1 = all ? null : parseRemWhen(text);
@@ -14316,11 +14474,14 @@ async function npJobAdd() {
       const dueMs = when ? localMs(when.date, when.time || '12:00 AM') : 0;
       const r = await apiCall('remSave', { id: '', title: title, notes: '', group: all ? all.group : '', tags: all ? all.tags.join(', ') : '', priority: (all && all.priority) || 'Normal', dueMs: dueMs, allDay: !!(when && !when.time), repeat: null, remindMins: when ? '0' : '' });
       if (!r.ok) { npBusy = false; return toast(r.error || 'Could not save', true); }
-      if (r.item) { await apiCall('myDay', { id: 'r:' + r.item.id, on: true }).then(m2 => { if (remData && m2 && m2.ok) remData.myDay = m2.myDay; }).catch(() => {}); if (remData) remData.items.push(r.item); }
-      toast('Reminder added to your My Day' + (when ? ' · ' + when.label : '') + '.');
+      const toMd = npMd || !!(all && all.myDay);
+      if (r.item && toMd) { await apiCall('myDay', { id: 'r:' + r.item.id, on: true }).then(m2 => { if (remData && m2 && m2.ok) remData.myDay = m2.myDay; }).catch(() => {}); }
+      if (r.item && remData) remData.items.push(r.item);
+      toast((toMd ? 'Reminder added to your My Day' : 'Reminder added') + (when ? ' · ' + when.label : '') + '.');
     }
     el.value = '';
     slashHide();
+    npJobsTyped();
     if (remData) { apiCallRaw('remList', {}).then(x => { if (x && x.ok) { remData = x; remCountUpdate(); try { renderReminders(); } catch (e) {} } }).catch(() => {}); }
   } catch (e) { toast('Network error. Not saved.', true); }
   npBusy = false;
