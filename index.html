@@ -2257,6 +2257,21 @@ body.view-only .vo-note { display: inline-flex; align-items: center; gap: 6px; b
 .act-what b { color: var(--pine, #24533a); }
 .act-detail { grid-column: 2; color: var(--text-muted, #6b7280); font-size: 0.78rem; word-break: break-word; }
 .act-day { font-size: 0.74rem; font-weight: 800; color: var(--text-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.03em; margin: 12px 0 2px; }
+html.qa-html, body.qa-mode { background: transparent !important; }
+body.qa-mode > *:not(#qa-card):not(#toast):not(.slash-sug):not(script):not(style) { display: none !important; }
+body.qa-mode { min-height: 100vh; margin: 0; }
+.qa-card { position: fixed; left: 10px; right: 10px; bottom: 10px; background: #fff; border-radius: 20px; padding: 14px 14px 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); font-family: Manrope, Arial, sans-serif; z-index: 9000; }
+.qa-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qa-head img { width: 26px; height: 26px; }
+.qa-head b { flex: 1; color: #24533a; font-size: 1.02rem; }
+.qa-x { border: 0; background: transparent; color: #6b7a71; font-weight: 700; font-size: 0.9rem; padding: 6px; }
+.qa-card .np-box { position: relative; }
+.qa-card .np-in { width: 100%; height: 46px; font-size: 1rem; background: #fff; color: #1f2937; border: 2px solid #24533a; border-radius: 12px; box-sizing: border-box; padding: 0 12px; }
+.qa-card .np-in::placeholder { color: #9aa4af; }
+.qa-card .np-pop { position: static; width: auto; max-height: 34vh; box-shadow: none; border: 1px solid #e6ebe7; margin-top: 8px; }
+.qa-foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.qa-msg { flex: 1; font-size: 0.78rem; color: #6b7a71; }
+.qa-save { border-radius: 999px !important; padding: 10px 22px !important; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -3678,7 +3693,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R82";
+const APP_VERSION = "R83";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -9239,6 +9254,7 @@ function welcomeSwitch() {
 }
 
 function initGoogleSignIn() {
+  if (QUICK_MODE) return;
   if (isDashboardUrl()) { startDashboard(); return; }
   if (IS_NATIVE) { if (nativeSignInStarted) return; nativeSignInStarted = true; nativeSignInSetup(); return; }
   if (typeof google === 'undefined') { if (sessionToken) { if (wantWelcome()) { showWelcome(); return; } completeLogin(); return; } handleGsiLoadError(); return; }
@@ -9256,6 +9272,7 @@ function initGoogleSignIn() {
 }
 
 function handleGsiLoadError() {
+  if (QUICK_MODE) return;
   if (IS_NATIVE) { initGoogleSignIn(); return; }
   if (isDashboardUrl()) { startDashboard(); return; }
   if (sessionToken && !user) { if (wantWelcome()) { showWelcome(); return; } completeLogin(); return; }
@@ -9329,6 +9346,7 @@ async function completeLogin() {
     await Promise.all(early.length ? early : [loadChain(), loadProjects()]);
     startBellTimer();
     setTimeout(() => initPush(false), 1500);
+    nativeWidgetSession();
 
     window.addEventListener('hashchange', route);
 
@@ -9368,6 +9386,7 @@ function doLogout() {
   selectedIds = {}; rowEdits = {};
   nativeBadge(0);
   nativeSignOut();
+  try { const TW = nativePlugin('TaskandoWidget'); if (TW) TW.clearSession().catch(() => {}); } catch (e) {}
   try { google.accounts.id.disableAutoSelect(); } catch (e) {}
   history.replaceState(null, '', window.location.pathname);
   location.reload();
@@ -14965,7 +14984,7 @@ function npKey(e, which) {
   if (e.key !== 'Enter' || e.shiftKey) return;
   if (slashSt && slashSt.el === e.target) return;
   e.preventDefault();
-  if (which === 'jobs') npJobAdd(); else npDoneAdd();
+  if (which === 'jobs') { if (QUICK_MODE) quickSave(); else npJobAdd(); } else npDoneAdd();
 }
 
 const npMd = true;
@@ -17644,6 +17663,9 @@ let pushMessaging = null;
 let installPrompt = null;
 
 const IS_NATIVE = !!(window.Capacitor && window.androidBridge && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+const QUICK_MODE = !IS_NATIVE && /^#\/quickadd/.test(window.location.hash);
+let nativeGoPending = '';
+let nativeWidgetAt = 0;
 const APP_UPDATE_BASE = 'https://taskando.github.io/Taskando360/app/';
 const NATIVE_PLUGINS = {};
 let nativeSignInStarted = false;
@@ -17668,9 +17690,105 @@ function nativePlugin(name) {
   try { document.documentElement.classList.add('tk-native'); } catch (e) {}
   const U = nativePlugin('CapacitorUpdater');
   if (U) U.notifyAppReady().catch(() => {});
+  const AP = nativePlugin('App');
+  if (AP) {
+    try { AP.addListener('appUrlOpen', e => nativeGo(e && e.url)); } catch (e) {}
+    try { AP.getLaunchUrl().then(r => { if (r && r.url) nativeGo(r.url); }).catch(() => {}); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (user) nativeWidgetRefresh(document.hidden); });
   const start = () => { initGoogleSignIn(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
+
+function nativeWidgetSession() {
+  const TW = nativePlugin('TaskandoWidget');
+  if (!TW || !user) return;
+  try { TW.setSession({ session: sessionToken || '', url: APPS_SCRIPT_URL, name: user.name, level: user.tempAdminUntil ? 1 : user.level, version: APP_VERSION }).catch(() => {}); } catch (e) {}
+  nativeWidgetAt = Date.now();
+  if (nativeGoPending) { const g = nativeGoPending; nativeGoPending = ''; setTimeout(() => nativeGo(g), 400); }
+}
+
+function nativeWidgetRefresh(force) {
+  const TW = nativePlugin('TaskandoWidget');
+  if (!TW || !user) return;
+  if (!force && Date.now() - nativeWidgetAt < 60000) return;
+  nativeWidgetAt = Date.now();
+  try { TW.refresh().catch(() => {}); } catch (e) {}
+}
+
+function nativeGo(url) {
+  const s = String(url || '');
+  if (s.indexOf('taskando://') !== 0) return;
+  if (!user) { nativeGoPending = s; return; }
+  let q;
+  try { q = new URL(s.replace('taskando://', 'https://taskando.local/')).searchParams; } catch (e) { return; }
+  const go = q.get('go') || '';
+  try {
+    if (go === 'approvals') { if (jawadOnly()) { closePlusMenu(); if (fabWinKind !== 'approvals') fabWin('approvals'); } else openPanelTask('Time Requests'); }
+    else if (go === 'addcase') openAddCase();
+    else if (go === 'myday' || go === 'reminders' || go === 'assignments') { remWho = go === 'myday' ? 'myday' : go === 'reminders' ? 'mine' : 'assigned'; try { localStorage.setItem('tk_remWho', remWho); } catch (e) {} remPanelToggle(true); try { renderReminders(); } catch (e) {} }
+    else if (go === 'assigned') window.location.hash = '#/staff/' + encodeURIComponent(user.name) + '/' + encodeURIComponent(MY_ASSIGNED);
+    else if (go === 'case') openPendingItem(q.get('task') || '', q.get('ref') || '', q.get('cs') || '', '', '');
+  } catch (e) {}
+}
+
+function quickMsg(t) { const m = document.getElementById('qa-msg'); if (m) m.textContent = t; }
+
+async function quickStart() {
+  document.documentElement.classList.add('qa-html');
+  document.body.classList.add('qa-mode');
+  const card = document.createElement('div');
+  card.id = 'qa-card';
+  card.className = 'qa-card';
+  card.innerHTML = '<div class="qa-head"><img src="app-logo.png" alt=""><b>Add to Taskando</b><button type="button" class="qa-x" onclick="quickClose()">Cancel</button></div><div id="qa-slot"></div><div class="qa-foot"><span id="qa-msg" class="qa-msg">Signing in...</span><button type="button" class="btn btn-primary qa-save" id="qa-save" onclick="quickSave()" disabled>Save</button></div>';
+  document.body.appendChild(card);
+  const inp = document.getElementById('np-jobs');
+  const box = inp ? inp.closest('.np-box') : null;
+  if (box) document.getElementById('qa-slot').appendChild(box);
+  if (inp) inp.placeholder = 'Reminder, or a- for an assignment';
+  if (!sessionToken) { quickMsg('Open Taskando and sign in first, then try again.'); return; }
+  try {
+    const r = await apiCall('whoami', { device: 'Android widget' });
+    if (!r || !r.ok) { quickMsg((r && r.error) || 'Open Taskando and sign in again.'); return; }
+    user = { name: r.name, email: r.email, level: r.level, dailyViewer: !!r.dailyViewer, tempAdminUntil: r.tempAdminUntil || '' };
+    ACCESS = r.access || {};
+    applyUsers(r.users);
+    try { await loadProjects(); } catch (e) {}
+    document.getElementById('qa-save').disabled = false;
+    quickMsg('Type / for the day, time, person or priority.');
+    if (inp) {
+      if (/\?a$/.test(window.location.hash) && !inp.value) inp.value = 'a-';
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+      npJobsTyped();
+    }
+  } catch (e) { quickMsg('No connection. Check the internet and try again.'); }
+}
+
+async function quickSave() {
+  const el = document.getElementById('np-jobs');
+  if (!el || !user || !String(el.value || '').trim()) return;
+  const btn = document.getElementById('qa-save');
+  if (btn) btn.disabled = true;
+  quickMsg('Saving...');
+  await npJobAdd();
+  if (btn) btn.disabled = false;
+  if (!String(el.value || '').trim()) {
+    const t = document.getElementById('toast');
+    const msg = (t && (t.innerText || t.textContent)) || 'Saved';
+    try { if (window.TaskandoQuick) { window.TaskandoQuick.saved(msg); return; } } catch (e) {}
+    quickMsg(msg);
+  } else quickMsg('Not saved. Check the message above and try again.');
+}
+
+function quickClose() {
+  try { if (window.TaskandoQuick) { window.TaskandoQuick.close(); return; } } catch (e) {}
+  window.location.hash = '';
+}
+
+if (QUICK_MODE) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quickStart); else setTimeout(quickStart, 0);
+}
 
 function nativeSignInSetup() {
   const box = document.getElementById('g_id_signin');
@@ -17742,7 +17860,9 @@ function nativePushHook(P) {
   });
   P.addListener('registrationError', e => { if (nativePushShowDone) showPushBar('error', String(e && e.error || 'Firebase did not give a device code')); });
   P.addListener('pushNotificationReceived', n => {
-    toast((n && n.title ? n.title : 'Taskando') + (n && n.body ? ': ' + n.body : ''));
+    const dd = (n && n.data) || {};
+    const tt = (n && n.title) || dd.title || 'Taskando', bb = (n && n.body) || dd.body || '';
+    toast(tt + (bb ? ': ' + bb : ''));
     loadPending();
   });
   P.addListener('pushNotificationActionPerformed', a => {
@@ -17843,7 +17963,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream; }
 function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
 function pushPlatform() {
-  if (IS_NATIVE) return 'Android native app';
+  if (IS_NATIVE) { let v2 = false; try { v2 = !!(window.Capacitor.isPluginAvailable && window.Capacitor.isPluginAvailable('TaskandoWidget')); } catch (e) {} return v2 ? 'Android native app v2' : 'Android native app'; }
   const ua = navigator.userAgent;
   const dev = /Android/.test(ua) ? 'Android' : isIOS() ? 'iPhone' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'Other';
   return dev + (isStandalone() ? ' app' : ' browser');
