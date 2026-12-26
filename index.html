@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lora:ital,wght@1,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
+<script>if (window.Capacitor && window.androidBridge) document.write('<script src="capacitor.js"><\/script>');</script>
 <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"
 onerror="handleGsiLoadError()"></script>
 <style>
@@ -2226,6 +2227,20 @@ body.view-only .vo-note { display: inline-flex; align-items: center; gap: 6px; b
 .off-ph-all { margin-left: auto; border: 1px solid var(--border, #ddd); background: #fff; border-radius: 8px; font-size: 0.72rem; padding: 2px 8px; cursor: pointer; }
 .cr-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border, #e5e7eb); border-radius: 10px; margin-bottom: 6px; background: #fff; }
 .cr-rule input[type="text"] { width: 140px; }
+.native-gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 260px; max-width: 100%; height: 44px; border-radius: 22px; border: 1px solid #dadce0; background: #fff; color: #1f1f1f; font: 600 15px Manrope, Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.native-gbtn svg { width: 20px; height: 20px; }
+.native-gbtn:active { background: #f1f3f4; }
+.app-update-bar { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 99990; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #0f6b6b; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,0.28); font-size: 0.92rem; }
+.app-update-bar span { flex: 1 1 180px; }
+.app-update-bar .btn { margin: 0; }
+.app-update-bar .aub-go { background: #fff; color: #0f6b6b; border: 0; }
+.app-update-bar .aub-later { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); }
+.ios-a2hs { position: fixed; inset: 0; z-index: 99995; display: flex; align-items: flex-end; justify-content: center; background: rgba(15,30,30,0.45); padding: 16px; }
+.ios-a2hs-card { width: 100%; max-width: 420px; background: #fff; color: #1f2933; border-radius: 18px; padding: 20px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); margin-bottom: 8px; }
+.ios-a2hs-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #0f6b6b; }
+.ios-a2hs-card p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.45; }
+.ios-a2hs-card .ios-share { display: inline-block; vertical-align: -3px; width: 18px; height: 18px; }
+.ios-a2hs-card .btn { width: 100%; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -2992,7 +3007,7 @@ Start with <b>General</b>: those points apply to everyone who does the task. Pic
 
 <div id="form-devices" class="hidden">
 <p style="color:var(--text-dim); font-size:0.85rem; margin-top:0; margin-bottom:16px;">
-Everyone signs in with Google once on each phone or computer and then stays signed in for 30 days of use. Sign out a lost phone here. To put the dashboard on a TV or office screen, open <b>hayyairshad.github.io/Mahana360/#/dashboard</b> on that screen, then type the code it shows below. It then refreshes by itself.
+Everyone signs in with Google once on each phone or computer and then stays signed in for 30 days of use. Sign out a lost phone here. To put the dashboard on a TV or office screen, open <b>taskando.github.io/Taskando360/#/dashboard</b> on that screen, then type the code it shows below. It then refreshes by itself.
 </p>
 <div class="report-bar">
 <input type="text" id="dash-code" class="report-search" inputmode="numeric" placeholder="6-number code from the screen" style="max-width:220px;" onkeydown="if(event.key==='Enter')approveScreen()">
@@ -3645,7 +3660,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R79";
+const APP_VERSION = "R81";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -3653,6 +3668,7 @@ let serverVersion = null;
 function showVersionBanner() {
   const el = document.getElementById('version-banner');
   if (!el) return;
+  if (IS_NATIVE) { el.classList.add('hidden'); appUpdateCheck(); return; }
   el.classList.toggle('hidden', serverVersion === APP_VERSION);
   const v = document.getElementById('version-detail');
   if (v) v.innerText = ' (website ' + APP_VERSION + ', script ' + (serverVersion || '?') + ')';
@@ -9112,6 +9128,7 @@ function welcomeSwitch() {
 
 function initGoogleSignIn() {
   if (isDashboardUrl()) { startDashboard(); return; }
+  if (IS_NATIVE) { if (nativeSignInStarted) return; nativeSignInStarted = true; nativeSignInSetup(); return; }
   if (typeof google === 'undefined') { if (sessionToken) { if (wantWelcome()) { showWelcome(); return; } completeLogin(); return; } handleGsiLoadError(); return; }
   google.accounts.id.initialize({
     client_id: GOOGLE_CLIENT_ID,
@@ -9127,6 +9144,7 @@ function initGoogleSignIn() {
 }
 
 function handleGsiLoadError() {
+  if (IS_NATIVE) { initGoogleSignIn(); return; }
   if (isDashboardUrl()) { startDashboard(); return; }
   if (sessionToken && !user) { if (wantWelcome()) { showWelcome(); return; } completeLogin(); return; }
   document.getElementById('login-status').innerText =
@@ -9236,7 +9254,9 @@ function doLogout() {
   chainList = []; recurringList = []; chains = []; chainLoaded = false; allChains = []; allRecurring = []; PROJECTS = []; currentProject = null; currentChain = null;
   pendingItems = []; TASKS = []; tasksLoaded = false;
   selectedIds = {}; rowEdits = {};
-  google.accounts.id.disableAutoSelect();
+  nativeBadge(0);
+  nativeSignOut();
+  try { google.accounts.id.disableAutoSelect(); } catch (e) {}
   history.replaceState(null, '', window.location.pathname);
   location.reload();
 }
@@ -10484,6 +10504,7 @@ function pendingForTask(taskName) {
 function updateBell() {
   const badge = document.getElementById('notif-count');
   const n = pendingItems.length + assignedMine.length + assignedDone.length + timeReqWaiting;
+  nativeBadge(n);
   if (n === 0) badge.classList.add('hidden');
   else {
     badge.classList.remove('hidden');
@@ -17510,11 +17531,207 @@ const PUSH_LATER_KEY = 'taskando_push_later';
 let pushMessaging = null;
 let installPrompt = null;
 
+const IS_NATIVE = !!(window.Capacitor && window.androidBridge && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+const APP_UPDATE_BASE = 'https://taskando.github.io/Taskando360/app/';
+const NATIVE_PLUGINS = {};
+let nativeSignInStarted = false;
+let nativeSocialReady = false;
+let nativePushHooked = false;
+let nativePushShowDone = false;
+let appUpdateBusy = false;
+
+function nativePlugin(name) {
+  if (!IS_NATIVE) return null;
+  if (NATIVE_PLUGINS[name]) return NATIVE_PLUGINS[name];
+  const C = window.Capacitor;
+  try {
+    if (C.Plugins && C.Plugins[name]) NATIVE_PLUGINS[name] = C.Plugins[name];
+    else if (typeof C.registerPlugin === 'function') NATIVE_PLUGINS[name] = C.registerPlugin(name);
+  } catch (e) {}
+  return NATIVE_PLUGINS[name] || null;
+}
+
+(function () {
+  if (!IS_NATIVE) return;
+  try { document.documentElement.classList.add('tk-native'); } catch (e) {}
+  const U = nativePlugin('CapacitorUpdater');
+  if (U) U.notifyAppReady().catch(() => {});
+  const start = () => { initGoogleSignIn(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+})();
+
+function nativeSignInSetup() {
+  const box = document.getElementById('g_id_signin');
+  if (box) box.innerHTML = '<button type="button" class="native-gbtn" id="native-gbtn" onclick="nativeGoogleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>Sign in with Google</span></button>';
+  if (wantWelcome()) showWelcome();
+  else if (idToken || sessionToken) completeLogin();
+}
+
+async function nativeGoogleSignIn() {
+  const st = document.getElementById('login-status');
+  const SL = nativePlugin('SocialLogin');
+  if (!SL) { st.innerText = 'Google sign-in is not ready in this app. Close Taskando and open it again.'; return; }
+  const btn = document.getElementById('native-gbtn');
+  if (btn) btn.disabled = true;
+  st.innerText = 'Opening Google...';
+  try {
+    if (!nativeSocialReady) {
+      await SL.initialize({ google: { webClientId: GOOGLE_CLIENT_ID, skipAuthOnlyAuthorizationAfterSignIn: true } });
+      nativeSocialReady = true;
+    }
+    const r = await SL.login({ provider: 'google', options: {} });
+    const tok = r && r.result && r.result.idToken;
+    if (!tok) throw new Error('Google did not send back a sign-in token');
+    st.innerText = '';
+    handleCredentialResponse({ credential: tok });
+  } catch (e) {
+    const m = String(e && e.message || e || '');
+    st.innerText = /cancel/i.test(m) ? '' : 'Google sign-in did not work: ' + m;
+  }
+  if (btn) btn.disabled = false;
+}
+
+function nativeSignOut() {
+  const SL = nativePlugin('SocialLogin');
+  if (!SL) return;
+  try { SL.logout({ provider: 'google' }).catch(() => {}); } catch (e) {}
+}
+
+function nativeBadge(n) {
+  const B = nativePlugin('Badge');
+  if (!B) return;
+  try { (n > 0 ? B.set({ count: n }) : B.clear()).catch(() => {}); } catch (e) {}
+}
+
+function openPushLink(link) {
+  const s = String(link || '');
+  const i = s.indexOf('#');
+  if (i === -1) return;
+  const h = s.slice(i);
+  if (h.length > 1 && window.location.hash !== h) window.location.hash = h;
+}
+
+function nativePushHook(P) {
+  if (nativePushHooked) return;
+  nativePushHooked = true;
+  P.addListener('registration', async t => {
+    const token = t && t.value;
+    if (!token) return;
+    const old = localStorage.getItem(PUSH_TOKEN_KEY);
+    try {
+      const r = await apiCall('pushRegister', { token: token, platform: pushPlatform() });
+      if (!r.ok) throw new Error(r.error || 'Could not save this phone');
+      try { localStorage.setItem(PUSH_TOKEN_KEY, token); } catch (e) {}
+      if (old && old !== token) apiCall('pushUnregister', { token: old }).catch(() => {});
+      if (nativePushShowDone || !old) showPushBar('done'); else hidePushBar();
+    } catch (e) {
+      if (nativePushShowDone) showPushBar('error', String(e && e.message || e));
+    }
+  });
+  P.addListener('registrationError', e => { if (nativePushShowDone) showPushBar('error', String(e && e.error || 'Firebase did not give a device code')); });
+  P.addListener('pushNotificationReceived', n => {
+    toast((n && n.title ? n.title : 'Taskando') + (n && n.body ? ': ' + n.body : ''));
+    loadPending();
+  });
+  P.addListener('pushNotificationActionPerformed', a => {
+    const d = a && a.notification && a.notification.data || {};
+    openPushLink(d.link);
+    if (user) loadPending();
+  });
+}
+
+async function initPushNative(interactive) {
+  const P = nativePlugin('PushNotifications');
+  if (!P) return;
+  nativePushShowDone = !!interactive;
+  try {
+    let perm = await P.checkPermissions();
+    if (perm.receive !== 'granted') {
+      let asked = false;
+      try { asked = localStorage.getItem('tk_native_push_asked') === '1'; } catch (e) {}
+      if (!interactive && asked) { if (!pushSnoozed()) showPushBar(perm.receive === 'denied' ? 'denied-app' : 'ask'); return; }
+      try { localStorage.setItem('tk_native_push_asked', '1'); } catch (e) {}
+      if (interactive) showPushBar('working');
+      perm = await P.requestPermissions();
+      if (perm.receive !== 'granted') { showPushBar(perm.receive === 'denied' ? 'denied-app' : 'ask'); return; }
+      nativePushShowDone = true;
+    }
+    if (interactive) showPushBar('working');
+    nativePushHook(P);
+    try { await P.createChannel({ id: 'taskando', name: 'Taskando', description: 'Work that comes to you in Taskando', importance: 5, visibility: 1, vibration: true, lights: true, lightColor: '#0F6B6B' }); } catch (e) {}
+    await P.register();
+  } catch (e) {
+    if (interactive) showPushBar('error', String(e && e.message || e));
+  }
+}
+
+function versionNum(v) { const m = String(v || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; }
+
+function appUpdateCheck() {
+  if (!IS_NATIVE || !serverVersion || serverVersion === 'old' || serverVersion === APP_VERSION) return;
+  if (versionNum(serverVersion) <= versionNum(APP_VERSION)) return;
+  try { if (sessionStorage.getItem('tk_upd_later') === serverVersion) return; } catch (e) {}
+  appUpdateBar('ready', serverVersion);
+}
+
+function appUpdateBar(state, v) {
+  let bar = document.getElementById('app-update-bar');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'app-update-bar'; bar.className = 'app-update-bar'; document.body.appendChild(bar); }
+  const vv = escapeHtml(v);
+  if (state === 'ready') bar.innerHTML = `<span>&#10024; A new version of Taskando (${vv}) is ready.</span><button class="btn btn-small aub-go" onclick="appUpdateNow('${vv}')">Update now</button><button class="btn btn-small aub-later" onclick="appUpdateLater('${vv}')">Later</button>`;
+  else if (state === 'working') bar.innerHTML = `<span>Downloading the new version (${vv})... Taskando will restart by itself.</span>`;
+  else if (state === 'failed') bar.innerHTML = `<span>&#9888;&#65039; The new version (${vv}) could not be downloaded yet. Please try again in a few minutes.</span><button class="btn btn-small aub-go" onclick="appUpdateNow('${vv}')">Try again</button><button class="btn btn-small aub-later" onclick="appUpdateLater('${vv}')">Later</button>`;
+  bar.classList.remove('hidden');
+}
+
+function appUpdateLater(v) {
+  try { sessionStorage.setItem('tk_upd_later', v); } catch (e) {}
+  const bar = document.getElementById('app-update-bar');
+  if (bar) bar.classList.add('hidden');
+}
+
+async function appUpdateNow(v) {
+  if (appUpdateBusy) return;
+  const U = nativePlugin('CapacitorUpdater');
+  if (!U) return appUpdateBar('failed', v);
+  appUpdateBusy = true;
+  appUpdateBar('working', v);
+  try {
+    const b = await U.download({ url: APP_UPDATE_BASE + 'www-' + encodeURIComponent(v) + '.zip', version: v });
+    await U.set({ id: b.id });
+  } catch (e) {
+    appUpdateBar('failed', v);
+  }
+  appUpdateBusy = false;
+}
+
+function iosAddToHomePopup() {
+  if (IS_NATIVE || isDashboardUrl() || !isIOS() || isStandalone()) return;
+  const ua = navigator.userAgent;
+  if (!/Safari/.test(ua) || /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua)) return;
+  try { if (localStorage.getItem('tk_ios_a2hs') === '1') return; localStorage.setItem('tk_ios_a2hs', '1'); } catch (e) { return; }
+  const wrap = document.createElement('div');
+  wrap.className = 'ios-a2hs';
+  wrap.id = 'ios-a2hs';
+  wrap.innerHTML = `<div class="ios-a2hs-card"><h3>Add Taskando to your Home Screen</h3><p>1. Tap the <b>Share</b> button <svg class="ios-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6v10h12V11h-2" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of Safari.</p><p>2. Tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p>3. Open Taskando from the new icon. Notifications work from there.</p><button class="btn btn-primary" onclick="iosAddToHomeClose()">Got it</button></div>`;
+  wrap.addEventListener('click', e => { if (e.target === wrap) iosAddToHomeClose(); });
+  document.body.appendChild(wrap);
+}
+
+function iosAddToHomeClose() {
+  const w = document.getElementById('ios-a2hs');
+  if (w) w.remove();
+  pushLater();
+}
+
+setTimeout(iosAddToHomePopup, 2500);
+
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; renderInstallButton(); });
 
 function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream; }
 function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
 function pushPlatform() {
+  if (IS_NATIVE) return 'Android native app';
   const ua = navigator.userAgent;
   const dev = /Android/.test(ua) ? 'Android' : isIOS() ? 'iPhone' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'Other';
   return dev + (isStandalone() ? ' app' : ' browser');
@@ -17530,6 +17747,7 @@ function showPushBar(state, extra) {
   let html = '';
   if (state === 'ask') html = `<span>&#128276; Get Taskando notifications on this ${/Android|iPhone/.test(pushPlatform()) ? 'phone' : 'computer'} when work comes to you.</span><button class="btn btn-small btn-primary" onclick="initPush(true)">Turn on</button><button class="btn btn-small push-later" onclick="pushLater()">Later</button>`;
   else if (state === 'ios') html = `<span>&#128276; On iPhone: tap <b>Share</b> &#8679; then <b>Add to Home Screen</b>, open Taskando from the new icon, then turn on notifications.</span><button class="btn btn-small push-later" onclick="pushLater()">OK</button>`;
+  else if (state === 'denied-app') html = `<span>&#128277; Notifications are off for the Taskando app. Open your phone <b>Settings</b>, then <b>Apps</b>, <b>Taskando</b>, <b>Notifications</b>, and turn them on.</span><button class="btn btn-small" onclick="initPush(true)">Try again</button><button class="btn btn-small push-later" onclick="pushLater()">Later</button>`;
   else if (state === 'denied') html = `<span>&#128277; Notifications are blocked for Taskando. Tap the &#128274; next to the web address, open <b>Permissions</b> or <b>Site settings</b>, set <b>Notifications</b> to <b>Allow</b>, then reload.</span><button class="btn btn-small push-later" onclick="pushLater()">Later</button>`;
   else if (state === 'working') html = `<span>Turning on notifications...</span>`;
   else if (state === 'done') html = `<span>&#9989; Notifications are on for this ${/Android|iPhone/.test(pushPlatform()) ? 'phone' : 'computer'}.</span><button class="btn btn-small" onclick="sendPushTest()">Send me a test</button><span id="install-slot"></span><button class="btn btn-small push-later" onclick="hidePushBar()">Close</button>`;
@@ -17563,6 +17781,7 @@ async function installApp() {
 
 async function initPush(interactive) {
   if (!user) return;
+  if (IS_NATIVE) return initPushNative(interactive);
   if (!pushSupported()) {
     if (isIOS() && !isStandalone()) { if (interactive || !pushSnoozed()) showPushBar('ios'); }
     return;
