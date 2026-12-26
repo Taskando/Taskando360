@@ -2241,6 +2241,22 @@ body.view-only .vo-note { display: inline-flex; align-items: center; gap: 6px; b
 .ios-a2hs-card p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.45; }
 .ios-a2hs-card .ios-share { display: inline-block; vertical-align: -3px; width: 18px; height: 18px; }
 .ios-a2hs-card .btn { width: 100%; margin-top: 8px; }
+.rd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rd-top .report-search { flex: 1 1 160px; margin: 0; }
+.rd-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border-color, #e5e7eb); border-radius: 12px; background: #fff; margin-bottom: 8px; }
+.rd-ico { font-size: 1.15rem; line-height: 1.4; width: 24px; text-align: center; flex: none; }
+.rd-main { flex: 1; min-width: 0; }
+.rd-label { font-weight: 700; font-size: 0.9rem; color: var(--text-main, #1f2937); word-break: break-word; }
+.rd-meta { font-size: 0.76rem; color: var(--text-muted, #6b7280); margin-top: 2px; }
+.rd-item .btn { flex: none; margin: 0; }
+.rd-item.rd-done { opacity: 0.55; }
+.act-chips { display: inline-flex; gap: 4px; }
+.act-chips .btn.on { background: var(--pine, #24533a); color: #fff; border-color: var(--pine, #24533a); }
+.act-row { display: grid; grid-template-columns: 74px 1fr; gap: 2px 10px; padding: 8px 4px; border-bottom: 1px solid var(--border-color, #eef0f2); font-size: 0.85rem; }
+.act-time { color: var(--text-muted, #6b7280); font-size: 0.76rem; padding-top: 2px; white-space: nowrap; }
+.act-what b { color: var(--pine, #24533a); }
+.act-detail { grid-column: 2; color: var(--text-muted, #6b7280); font-size: 0.78rem; word-break: break-word; }
+.act-day { font-size: 0.74rem; font-weight: 800; color: var(--text-muted, #6b7280); text-transform: uppercase; letter-spacing: 0.03em; margin: 12px 0 2px; }
 </style>
 </head>
 <body>
@@ -3142,6 +3158,8 @@ style="margin:0; padding:8px 12px 8px 30px; width:180px; font-size:0.8rem;">
 <div class="report-bar"><button class="btn btn-primary" id="shipq-save" onclick="shipQuickSave()">Save</button><span class="report-meta">Shown in Shipment status and Rola days. ETA can't be before ETD.</span></div>
 </div>
 </div>
+<div id="form-recdel" class="hidden"><div class="rd-top"><input type="text" id="rd-q" class="report-search" placeholder="Find by name, Ref No, person" oninput="recDelRender()"><button class="btn btn-small" onclick="recDelLoad()">Refresh</button></div><div id="rd-list" class="report-meta">Loading...</div></div>
+<div id="form-activity" class="hidden"><div class="rd-top"><span class="act-chips" id="act-chips"></span><select id="act-who" style="width:auto;margin:0" onchange="actRender()"><option value="">Everyone</option></select><input type="text" id="act-q" class="report-search" placeholder="Find" oninput="actRender()"><button class="btn btn-small" onclick="actLoad()">Refresh</button></div><div id="act-list" class="report-meta">Loading...</div></div>
 <div id="fab-stack" class="fab-stack hidden"></div>
 <div id="fab-win" class="rem-drawer fab-win hidden"><div class="rem-drawer-h"><b id="fab-win-title"></b><button class="btn btn-small" onclick="fabWinClose()" title="Close">&times;</button></div><div id="fab-win-body"></div></div>
 <button id="fab-rem" class="fab-plus fab-rem hidden" onclick="closePlusMenu(); remPanelToggle()" title="Reminders and assignments — stays open until you press this again" aria-label="Reminders and assignments">&#9200;<span class="fab-rem-lbl">Reminders &amp; Assignments</span></button>
@@ -3660,7 +3678,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R81";
+const APP_VERSION = "R82";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -8912,7 +8930,9 @@ let fabWinHome = null;
 const FAB_WIN = {
   board: { id: 'form-board', title: '&#128203; Taskboard', load: () => { if (boardData) renderBoard(); loadBoard(); } },
   late: { id: 'report-late', title: '&#127939; Late', load: () => { lateMode = 'open'; loadLate(); } },
-  approvals: { id: 'form-approvals', title: '&#9989; Approvals', load: () => { try { loadApprovals(); } catch (e) {} } }
+  approvals: { id: 'form-approvals', title: '&#9989; Approvals', load: () => { try { loadApprovals(); } catch (e) {} } },
+  recdel: { id: 'form-recdel', title: '&#128465;&#65039; Recently deleted', load: () => recDelLoad() },
+  activity: { id: 'form-activity', title: '&#128338; Activity', load: () => actLoad() }
 };
 
 function fabWin(kind) {
@@ -8977,7 +8997,99 @@ function fabStackRender() {
   box.innerHTML = `
     ${adm ? `<button class="fab-pill${fabWinKind === 'approvals' ? ' on' : ''}" onclick="fabPick('approvals')" aria-label="Approvals"><span class="fab-lbl">Approvals</span><span class="fab-ico fab-ico-red">&#9989;${waiting ? `<b class="fab-badge">${waiting}</b>` : ''}</span></button>` : ''}
     ${fb ? `<button class="fab-pill${fabWinKind === 'board' ? ' on' : ''}" onclick="fabPick('board')" aria-label="Taskboard"><span class="fab-lbl">Taskboard</span><span class="fab-ico">&#128203;</span></button>` : ''}
-    ${fl ? `<button class="fab-pill${fabWinKind === 'late' ? ' on' : ''}" onclick="fabPick('late')" aria-label="Late"><span class="fab-lbl">Late</span><span class="fab-ico">&#127939;</span></button>` : ''}`;
+    ${fl ? `<button class="fab-pill${fabWinKind === 'late' ? ' on' : ''}" onclick="fabPick('late')" aria-label="Late"><span class="fab-lbl">Late</span><span class="fab-ico">&#127939;</span></button>` : ''}
+    ${jawadOnly() ? `<button class="fab-pill${fabWinKind === 'activity' ? ' on' : ''}" onclick="fabPick('activity')" aria-label="Activity"><span class="fab-lbl">Activity</span><span class="fab-ico">&#128338;</span></button>
+    <button class="fab-pill${fabWinKind === 'recdel' ? ' on' : ''}" onclick="fabPick('recdel')" aria-label="Recently deleted"><span class="fab-lbl">Recently deleted</span><span class="fab-ico">&#128465;&#65039;</span></button>` : ''}`;
+}
+
+function jawadOnly() { return !!(user && user.level === 0 && !user.tempAdminUntil); }
+
+const RD_ICONS = { case: '&#128230;', caseoff: '&#8617;&#65039;', partial: '&#128221;', draft: '&#128221;', template: '&#128196;', comment: '&#128172;', consignment: '&#128674;', reminder: '&#9200;', assignment: '&#9873;' };
+const RD_KINDS = { case: 'Removed everywhere', caseoff: 'Taken off a task', partial: 'Partial save', draft: 'Draft', template: 'Template', comment: 'Comment', consignment: 'Consignment', reminder: 'Reminder', assignment: 'Assigned task' };
+let recDelData = null;
+let actData = null;
+let actHours = 2;
+
+async function recDelLoad() {
+  const box = document.getElementById('rd-list');
+  if (!box) return;
+  if (!recDelData) box.innerHTML = '<div class="report-meta">Loading...</div>';
+  try {
+    const r = await apiCall('recentDeleted', {});
+    if (!r || !r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml((r && r.error) || 'Could not load')}</div>`; return; }
+    recDelData = r;
+    recDelRender();
+  } catch (e) { box.innerHTML = '<div class="report-meta">Network error</div>'; }
+}
+
+function recDelRender() {
+  const box = document.getElementById('rd-list');
+  if (!box || !recDelData) return;
+  const q = String(valOf('rd-q') || '').trim().toLowerCase();
+  const list = (recDelData.items || []).filter(x => !q || [x.label, x.key, x.by, x.tabs, RD_KINDS[x.kind] || ''].join(' ').toLowerCase().indexOf(q) !== -1);
+  if (!list.length) { box.innerHTML = `<div class="report-meta">${q ? 'Nothing matches.' : 'Nothing deleted in the last ' + (recDelData.days || 45) + ' days.'}</div>`; return; }
+  box.innerHTML = `<div class="report-meta" style="margin-bottom:8px">${list.length} item${list.length === 1 ? '' : 's'} from the last ${recDelData.days || 45} days. Bring back puts it where it was.</div>` + list.map(x => `<div class="rd-item" data-id="${escapeHtml(x.id)}"><span class="rd-ico">${RD_ICONS[x.kind] || '&#128465;&#65039;'}</span><div class="rd-main"><div class="rd-label">${escapeHtml(x.label || x.key || '')}</div><div class="rd-meta">${escapeHtml(RD_KINDS[x.kind] || 'Deleted')} &middot; by ${escapeHtml(x.by || '?')} &middot; ${escapeHtml(x.at || '')}${x.tabs ? ' &middot; ' + escapeHtml(x.tabs) : ''}</div></div><button class="btn btn-small btn-primary" onclick="recDelRestore(this)">Bring back</button></div>`).join('');
+}
+
+async function recDelRestore(btn) {
+  const row = btn.closest('.rd-item');
+  const id = row && row.getAttribute('data-id');
+  if (!id) return;
+  btn.disabled = true;
+  btn.textContent = 'Bringing back...';
+  try {
+    const r = await apiCall('recentRestore', { id: id });
+    if (!r || !r.ok) { btn.disabled = false; btn.textContent = 'Bring back'; return toast((r && r.error) || 'Could not bring it back', true); }
+    if (recDelData) recDelData.items = (recDelData.items || []).filter(x => x.id !== id);
+    row.classList.add('rd-done');
+    btn.textContent = 'Brought back';
+    btn.disabled = true;
+    toast('Brought back' + (r.label ? ': ' + r.label : ''));
+    setTimeout(recDelRender, 1200);
+    try { loadPending(); } catch (e) {}
+    try { apiCallRaw('remList', {}).then(x => { if (x && x.ok) { remData = x; remCountUpdate(); } }).catch(() => {}); } catch (e) {}
+  } catch (e) { btn.disabled = false; btn.textContent = 'Bring back'; toast('Network error. Nothing changed.', true); }
+}
+
+function actChips() {
+  const c = document.getElementById('act-chips');
+  if (c) c.innerHTML = [2, 6, 24].map(h => `<button class="btn btn-small${actHours === h ? ' on' : ''}" onclick="actHours=${h};actLoad()">${h} hours</button>`).join('');
+}
+
+async function actLoad() {
+  const box = document.getElementById('act-list');
+  if (!box) return;
+  actChips();
+  box.innerHTML = '<div class="report-meta">Loading...</div>';
+  try {
+    const r = await apiCall('activityList', { hours: actHours });
+    if (!r || !r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml((r && r.error) || 'Could not load')}</div>`; return; }
+    actData = r;
+    const sel = document.getElementById('act-who');
+    if (sel) {
+      const cur = sel.value;
+      const names = Array.from(new Set((r.items || []).map(x => x.who).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="">Everyone</option>' + names.map(n => `<option${n === cur ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('');
+    }
+    actRender();
+  } catch (e) { box.innerHTML = '<div class="report-meta">Network error</div>'; }
+}
+
+function actRender() {
+  const box = document.getElementById('act-list');
+  if (!box || !actData) return;
+  const who = valOf('act-who') || '';
+  const q = String(valOf('act-q') || '').trim().toLowerCase();
+  const list = (actData.items || []).filter(x => (!who || x.who === who) && (!q || [x.who, x.what, x.detail].join(' ').toLowerCase().indexOf(q) !== -1));
+  if (!list.length) { box.innerHTML = `<div class="report-meta">Nothing done in the past ${actData.hours} hours${who ? ' by ' + escapeHtml(who) : ''}.</div>`; return; }
+  let lastDay = '';
+  box.innerHTML = `<div class="report-meta">${list.length} thing${list.length === 1 ? '' : 's'} done in the past ${actData.hours} hours${actData.total > (actData.items || []).length ? ' (newest ' + actData.items.length + ' shown)' : ''}.</div>` + list.map(x => {
+    const d = new Date(x.ms);
+    const day = d.toDateString();
+    const head = day !== lastDay ? `<div class="act-day">${day === new Date().toDateString() ? 'Today' : escapeHtml(d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }))}</div>` : '';
+    lastDay = day;
+    return `${head}<div class="act-row"><span class="act-time">${escapeHtml(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))}</span><span class="act-what"><b>${escapeHtml(x.who || '?')}</b> ${escapeHtml(x.what)}</span>${x.detail ? `<span class="act-detail">${escapeHtml(x.detail)}</span>` : ''}</div>`;
+  }).join('');
 }
 
 function fabPick(kind) { closePlusMenu(); fabWin(kind); }
