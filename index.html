@@ -17906,13 +17906,13 @@ function appUpdateCheck() {
   appUpdateBar('ready', serverVersion);
 }
 
-function appUpdateBar(state, v) {
+function appUpdateBar(state, v, why) {
   let bar = document.getElementById('app-update-bar');
   if (!bar) { bar = document.createElement('div'); bar.id = 'app-update-bar'; bar.className = 'app-update-bar'; document.body.appendChild(bar); }
   const vv = escapeHtml(v);
   if (state === 'ready') bar.innerHTML = `<span>&#10024; A new version of Taskando (${vv}) is ready.</span><button class="btn btn-small aub-go" onclick="appUpdateNow('${vv}')">Update now</button><button class="btn btn-small aub-later" onclick="appUpdateLater('${vv}')">Later</button>`;
   else if (state === 'working') bar.innerHTML = `<span>Downloading the new version (${vv})... Taskando will restart by itself.</span>`;
-  else if (state === 'failed') bar.innerHTML = `<span>&#9888;&#65039; The new version (${vv}) could not be downloaded yet. Please try again in a few minutes.</span><button class="btn btn-small aub-go" onclick="appUpdateNow('${vv}')">Try again</button><button class="btn btn-small aub-later" onclick="appUpdateLater('${vv}')">Later</button>`;
+  else if (state === 'failed') bar.innerHTML = `<span>&#9888;&#65039; The new version (${vv}) could not be installed yet.${why ? ' <small style="display:block;opacity:0.85">' + escapeHtml(String(why).slice(0, 220)) + '</small>' : ' Please try again in a few minutes.'}</span><button class="btn btn-small aub-go" onclick="appUpdateNow('${vv}')">Try again</button><button class="btn btn-small aub-later" onclick="appUpdateLater('${vv}')">Later</button>`;
   bar.classList.remove('hidden');
 }
 
@@ -17925,14 +17925,24 @@ function appUpdateLater(v) {
 async function appUpdateNow(v) {
   if (appUpdateBusy) return;
   const U = nativePlugin('CapacitorUpdater');
-  if (!U) return appUpdateBar('failed', v);
+  if (!U) return appUpdateBar('failed', v, 'The updater is missing in this app. Install the latest Taskando app.');
   appUpdateBusy = true;
   appUpdateBar('working', v);
+  const url = APP_UPDATE_BASE + 'www-' + encodeURIComponent(v) + '.zip';
+  let step = 'checking the file';
   try {
-    const b = await U.download({ url: APP_UPDATE_BASE + 'www-' + encodeURIComponent(v) + '.zip', version: v });
+    const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('The update file is not online yet (' + res.status + ').');
+    const buf = await res.arrayBuffer();
+    const h = await crypto.subtle.digest('SHA-256', buf);
+    const checksum = Array.from(new Uint8Array(h)).map(x => x.toString(16).padStart(2, '0')).join('');
+    step = 'downloading';
+    const b = await U.download({ url: url, version: v, checksum: checksum });
+    step = 'switching';
     await U.set({ id: b.id });
   } catch (e) {
-    appUpdateBar('failed', v);
+    const m = String((e && (e.message || e.errorMessage)) || e || 'unknown problem');
+    appUpdateBar('failed', v, 'Stopped while ' + step + ': ' + m);
   }
   appUpdateBusy = false;
 }
