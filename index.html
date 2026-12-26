@@ -2368,6 +2368,14 @@ body.qa-mode { min-height: 100vh; margin: 0; }
 .news-sw.on { box-shadow: 0 0 0 3px #1f2a24; }
 .news-sw.teal { background: linear-gradient(135deg, #0f6b6b, #24533a); } .news-sw.gold { background: linear-gradient(135deg, #b98a2e, #6b4609); } .news-sw.red { background: linear-gradient(135deg, #e24b4a, #7a271a); } .news-sw.purple { background: linear-gradient(135deg, #8b5cf6, #4c1d95); } .news-sw.blue { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
 .news-optrow { display: flex; gap: 6px; margin: 4px 0; } .news-optrow input { margin: 0; }
+.rf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; background: #f4f8f5; border: 1px solid #dbe7df; border-radius: 12px; padding: 6px 10px; margin: 4px 0 10px; font-size: 0.82rem; }
+.rf-bar select { width: auto; max-width: 190px; margin: 0; padding: 4px 8px; font-size: 0.82rem; border-radius: 8px; }
+.rf-bar .rf-ico { font-weight: 800; color: #24533a; }
+.rf-bar .rf-mode { background: #24533a; color: #fff; border-color: #24533a; font-weight: 700; }
+.rf-bar .rf-grp { display: inline-flex; align-items: center; gap: 5px; }
+.rf-bar .rf-grp b { color: var(--text-dim); font-weight: 700; }
+.rf-bar.on { background: #fff7e6; border-color: #f3d9a4; }
+.rf-bar .rf-n { margin-left: auto; color: #7a5200; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -3796,7 +3804,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R84";
+const APP_VERSION = "R85";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -6306,8 +6314,10 @@ function renderImports() {
   else if (impView === 'rows') body.innerHTML = impRowsHtml(B);
   else if (impView === 'diff') body.innerHTML = impDiffHtml(B);
   else if (impView === 'cost') body.innerHTML = impCostHtml(B);
-  else if (impView === 'ship') body.innerHTML = repWinNotes(impWinTasks(B.shown)) + impShipHtml(Object.assign({}, B, { shown: B.shown.filter(impWinPass) }));
-  else if (impView === 'duty') body.innerHTML = repWinNotes(impWinTasks(B.shown)) + impDutyHtml(Object.assign({}, B, { shown: B.shown.filter(impWinPass) }));
+  else if (impView === 'ship' || impView === 'duty') {
+    const shownW = B.shown.filter(impWinPass).filter(g => impRfPass(impView, g));
+    body.innerHTML = rfBarHtml(impView, impRfPid(B.shown), 'renderImports()', shownW.length) + repWinNotes(impWinTasks(B.shown)) + (impView === 'ship' ? impShipHtml(Object.assign({}, B, { shown: shownW })) : impDutyHtml(Object.assign({}, B, { shown: shownW })));
+  }
   else if (impView === 'group') body.innerHTML = B.shown.map(g => impLineHtml(g, B)).join('') || '<div class="report-meta">Nothing matches.</div>';
   else {
     const bySup = {}, sorder = [];
@@ -6491,13 +6501,13 @@ function lateListHtml(allLines, click, rerender) {
   const people = uniqueSorted([].concat.apply([], allLines.map(x => String(x.who || '').split(',').map(y => y.trim()).filter(Boolean))));
   if (lateWho && people.indexOf(lateWho) === -1) lateWho = '';
   const q = lateQ.trim().toLowerCase();
-  allLines = allLines.filter(x => repWinPass(x.project || '', [x.task], [], false));
+  allLines = allLines.filter(x => repWinPass(x.project || '', [x.task], [], false) && rfPass('late', x.project || '', [x.task], [], false));
   const phOf = x => String(x.phase || 'Other');
   const phs = uniqueSorted(allLines.map(phOf));
   if (latePh && phs.indexOf(latePh) === -1) latePh = '';
   const lines = allLines.filter(x => (!latePh || phOf(x) === latePh) && (!lateWho || String(x.who || '').split(',').map(y => y.trim()).indexOf(lateWho) !== -1) && (!q || [x.task, x.phase, x.key, x.name, x.who, x.projectName].join(' ').toLowerCase().indexOf(q) !== -1));
   const phBar = rerender && phs.length > 1 ? `<div class="late-phf"><button class="${latePh ? '' : 'on'}" onclick="lateFilterSet('ph', '')">All phases<b>${allLines.length}</b></button>${phs.map(p => `<button class="${latePh === p ? 'on' : ''}" style="--ph:${phaseColor(p)}" onclick="lateFilterSet('ph', '${escapeHtml(p).replace(/'/g, "\\'")}')">${escapeHtml(p)}<b>${allLines.filter(x => phOf(x) === p).length}</b></button>`).join('')}</div>` : '';
-  const filt = phBar + (rerender ? repWinNotes(allLines.map(x => x.task)) : '') + (rerender ? `<div class="late-filter"><select onchange="lateFilterSet('who', this.value)"><option value="">Everyone (${allLines.length})</option>${people.map(n => `<option value="${escapeHtml(n)}"${n === lateWho ? ' selected' : ''}>${escapeHtml(n)} (${allLines.filter(x => String(x.who || '').split(',').map(y => y.trim()).indexOf(n) !== -1).length})</option>`).join('')}</select><input type="text" id="late-q" placeholder="Filter by task, phase, case or name" value="${escapeHtml(lateQ)}" oninput="lateFilterSet('q', this.value)">${lateWho || lateQ || latePh ? `<button class="btn btn-small" onclick="lateWho = ''; lateQ = ''; latePh = ''; lateFilterSet('who', '')">Clear</button>` : ''}</div>` : '');
+  const filt = (rerender ? rfBarHtml('late', '', rerender, allLines.length) : '') + phBar + (rerender ? repWinNotes(allLines.map(x => x.task)) : '') + (rerender ? `<div class="late-filter"><select onchange="lateFilterSet('who', this.value)"><option value="">Everyone (${allLines.length})</option>${people.map(n => `<option value="${escapeHtml(n)}"${n === lateWho ? ' selected' : ''}>${escapeHtml(n)} (${allLines.filter(x => String(x.who || '').split(',').map(y => y.trim()).indexOf(n) !== -1).length})</option>`).join('')}</select><input type="text" id="late-q" placeholder="Filter by task, phase, case or name" value="${escapeHtml(lateQ)}" oninput="lateFilterSet('q', this.value)">${lateWho || lateQ || latePh ? `<button class="btn btn-small" onclick="lateWho = ''; lateQ = ''; latePh = ''; lateFilterSet('who', '')">Clear</button>` : ''}</div>` : '');
   const late = lines.filter(x => x.state === 'late'), rdl = lines.filter(x => x.state === 'rdays'), soon = lines.filter(x => x.state === 'soon');
   late.sort((a, b) => (b.lateMs || 0) - (a.lateMs || 0));
   soon.sort((a, b) => (a.leftMs || 0) - (b.leftMs || 0));
@@ -9354,8 +9364,10 @@ function pendBubble(list) {
 
 function pendDots(n, nLate, cls) {
   if (!n) return '';
-  const tip = n + ' pending in all' + (nLate ? ' · ' + nLate + ' of them late' : '');
-  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late" aria-label="${nLate} late">${nLate}</span>` : ''}</span>`;
+  nLate = Math.min(Number(nLate) || 0, n);
+  const inTime = n - nLate;
+  const tip = n + ' pending: ' + inTime + ' within time' + (nLate ? ', ' + nLate + ' late' : '');
+  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}">${inTime ? `<span class="sidebar-count pc-pend" aria-label="${inTime} within time">${inTime}</span>` : ''}${nLate ? `<span class="sidebar-count pc-late" aria-label="${nLate} late">${nLate}</span>` : ''}</span>`;
 }
 
 function pendingCountForProject(pid) {
@@ -14038,7 +14050,8 @@ function reportRowsFiltered() {
   const rwTasks = reportData.tasks || [];
   const rwPid = reportData.project || DEFAULT_PROJECT;
   return rows.filter(r => {
-    if (!repWinPass(rwPid, rwTasks.filter((t, i) => r.cells[i] === '?' || r.cells[i] === '✓'), rwTasks.filter((t, i) => r.cells[i] === '●' || r.cells[i] === '≡' || r.cells[i] === '○'), false)) return false;
+    const rwOpen = rwTasks.filter((t, i) => r.cells[i] === '?' || r.cells[i] === '✓'), rwDone = rwTasks.filter((t, i) => r.cells[i] === '●' || r.cells[i] === '≡' || r.cells[i] === '○');
+    if (!repWinPass(rwPid, rwOpen, rwDone, false) || !rfPass('pres', rwPid, rwOpen, rwDone, false)) return false;
     if (q && ![r.refNo, r.caseNo, r.name, r.mobile].some(x => String(x || '').toLowerCase().includes(q))) return false;
     const d = Number(r.days);
     if (dmin !== '' && !(d >= Number(dmin))) return false;
@@ -14151,7 +14164,7 @@ function renderSimpleReport() {
   document.getElementById('report-filter-btn').classList.toggle('btn-primary', filtered);
   table.innerHTML = head + '<tbody>' + body + '</tbody>';
   const rwn = document.getElementById('report-win-note');
-  if (rwn) rwn.innerHTML = repWinNoteFor(reportData.project || DEFAULT_PROJECT);
+  if (rwn) rwn.innerHTML = rfBarHtml('pres', reportData.project || DEFAULT_PROJECT, 'renderSimpleReport()', rows.length) + repWinNoteFor(reportData.project || DEFAULT_PROJECT);
 }
 
 function reportRowTip(r) {
@@ -17106,7 +17119,7 @@ function rdmRows() {
   const rsI = P.findIndex(p => p.name === rs);
   const rwPid = valOf('rdm-proj');
   return d.rows.filter(x => {
-    if (!repWinPass(rwPid, x.tasks || [], [], !!x.finished)) return false;
+    if (!repWinPass(rwPid, x.tasks || [], [], !!x.finished) || !rfPass('rola', rwPid, x.tasks || [], [], !!x.finished)) return false;
     if (q && (x.key + ' ' + x.name + ' ' + x.now).toLowerCase().indexOf(q) === -1) return false;
     if (!rdmPass(x.state, x)) return false;
     if (rdmMode === 'check' && x.beforeCost === false) return false;
@@ -17173,16 +17186,16 @@ function renderRdm() {
     const r = rdmList;
     if (!r) return;
     if (!r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
-    const lines = (r.lines || []).filter(x => repWinPass(valOf('rdm-proj'), x.tasks || [], [], false) && (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke, x) && x.beforeCost !== false);
+    const lines = (r.lines || []).filter(x => repWinPass(valOf('rdm-proj'), x.tasks || [], [], false) && rfPass('rola', valOf('rdm-proj'), x.tasks || [], [], false) && (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke, x) && x.beforeCost !== false);
     document.getElementById('rdm-meta').innerText = lines.length + ' over the limit now · as of ' + shortWhen(r.at || '');
-    box.innerHTML = repWinNoteFor(valOf('rdm-proj')) + rolaTableHtml(lines, r.noLimits);
+    box.innerHTML = rfBarHtml('rola', valOf('rdm-proj'), 'renderRdm()', lines.length) + repWinNoteFor(valOf('rdm-proj')) + rolaTableHtml(lines, r.noLimits);
     return;
   }
   const d = rdmData;
   if (!d) return;
   const rows = rdmRows();
   const nOver = rows.filter(x => x.worst > 0).length;
-  const rwNote = repWinNoteFor(valOf('rdm-proj'));
+  const rwNote = rfBarHtml('rola', valOf('rdm-proj'), 'renderRdm()', rows.length) + repWinNoteFor(valOf('rdm-proj'));
   document.getElementById('rdm-meta').innerText = rows.length + ' consignments · ' + nOver + ' over the limit now · as of ' + shortWhen(d.at || '');
   if (!d.phases.length) { box.innerHTML = '<div class="report-meta">This project has no phases.</div>'; return; }
   if (!rows.length) { box.innerHTML = rwNote + '<div class="report-meta">Nothing to show.</div>'; return; }
@@ -18029,6 +18042,102 @@ function repWinNotes(tasks) {
   const pids = [];
   (tasks || []).forEach(n => { const t = taskByName(n); const pid = t ? (t.project || DEFAULT_PROJECT) : ''; if (pid && pids.indexOf(pid) === -1) pids.push(pid); });
   return pids.map(repWinNoteFor).join('');
+}
+
+const RF_NAMES = { pres: 'Presentation Report', ship: 'Shipment status', duty: 'Duties calendar', rola: 'Rola Days', late: 'Late' };
+let RF = (() => { try { return JSON.parse(localStorage.getItem('tk_rf') || '{}') || {}; } catch (e) { return {}; } })();
+const RF_RR = {};
+
+function rfState(key) {
+  const st = RF[key] || {};
+  return { mode: st.mode === 'task' || st.mode === 'both' ? st.mode : 'phase', pf: st.pf || '', pt: st.pt || '', tf: st.tf || '', tt: st.tt || '' };
+}
+
+function rfSave() { try { localStorage.setItem('tk_rf', JSON.stringify(RF)); } catch (e) {} }
+
+function rfSet(key, k, v) {
+  RF[key] = Object.assign(rfState(key), { [k]: v });
+  if (k === 'mode') { if (v === 'phase') { RF[key].tf = ''; RF[key].tt = ''; } if (v === 'task') { RF[key].pf = ''; RF[key].pt = ''; } }
+  rfSave();
+  try { new Function(RF_RR[key] || '')(); } catch (e) {}
+}
+
+function rfClear(key) {
+  RF[key] = { mode: rfState(key).mode };
+  rfSave();
+  try { new Function(RF_RR[key] || '')(); } catch (e) {}
+}
+
+function rfOrder(pid) {
+  if (pid) return projTaskOrder(pid);
+  const out = [];
+  PROJECTS.forEach(p => projTaskOrder(p.id).forEach(t => { if (out.indexOf(t) === -1) out.push(t); }));
+  return out;
+}
+
+function rfPhaseOf(t) { const k = taskByName(t); return k ? (k.phase || 'Other') : (taskPhaseOf(t) || 'Other'); }
+
+function rfPhases(order) {
+  const out = [];
+  order.forEach(t => { const p = rfPhaseOf(t); if (out.indexOf(p) === -1) out.push(p); });
+  return out;
+}
+
+function rfRange(key, order) {
+  const st = rfState(key);
+  let a = 0, b = order.length - 1, noLast = true, any = false;
+  const useP = st.mode !== 'task', useT = st.mode !== 'phase';
+  if (useP && st.pf) { const i = order.findIndex(t => rfPhaseOf(t) === st.pf); if (i >= 0) { a = Math.max(a, i); any = true; } }
+  if (useP && st.pt) { let i = -1; order.forEach((t, k) => { if (rfPhaseOf(t) === st.pt) i = k; }); if (i >= 0) { b = Math.min(b, i); noLast = false; any = true; } }
+  if (useT && st.tf) { const i = order.indexOf(st.tf); if (i >= 0) { a = Math.max(a, i); any = true; } }
+  if (useT && st.tt) { const i = order.indexOf(st.tt); if (i >= 0) { b = Math.min(b, i); noLast = false; any = true; } }
+  return any ? { a: a, b: b, noLast: noLast } : null;
+}
+
+function rfPos(order, R, open, done, finished) {
+  const ix = l => (l || []).map(t => order.indexOf(t)).filter(i => i >= 0);
+  const oi = ix(open);
+  if (oi.length) { const pos = Math.max.apply(null, oi); return pos >= R.a && pos <= R.b; }
+  if (finished) return R.noLast;
+  const di = ix(done);
+  if (!di.length) return R.a === 0;
+  const pos = Math.max.apply(null, di);
+  return pos + 1 >= R.a && (R.noLast || pos < R.b);
+}
+
+function rfPass(key, pid, open, done, finished) {
+  if (!RF[key]) return true;
+  const all = (open || []).concat(done || []);
+  let order = rfOrder(pid);
+  if (all.length && !order.some(t => all.indexOf(t) !== -1)) order = rfOrder(repWinPidOf(all));
+  const R = rfRange(key, order);
+  if (!R) return true;
+  return rfPos(order, R, open, done, finished);
+}
+
+function rfBarHtml(key, pid, rerender, shown) {
+  RF_RR[key] = rerender || '';
+  const order = rfOrder(pid);
+  if (!order.length) return '';
+  const st = rfState(key);
+  const phs = rfPhases(order);
+  const R = rfRange(key, order);
+  const kq = "'" + key + "'";
+  const sel = (k, list, first) => `<select onchange="rfSet(${kq}, '${k}', this.value)"><option value="">${first}</option>${list.map(x => `<option value="${escapeHtml(x)}"${st[k] === x ? ' selected' : ''}>${escapeHtml(x)}</option>`).join('')}</select>`;
+  const pGrp = `<span class="rf-grp"><b>Phase</b>${sel('pf', phs, 'from the start')}<b>to</b>${sel('pt', phs, 'to the end')}</span>`;
+  const tGrp = `<span class="rf-grp"><b>Task</b>${sel('tf', order, 'from the start')}<b>to</b>${sel('tt', order, 'to the end')}</span>`;
+  return `<div class="rf-bar${R ? ' on' : ''}"><span class="rf-ico">&#9881; Filter ${escapeHtml(RF_NAMES[key] || '')}</span><select class="rf-mode" title="What this report filters by. It is kept for this report." onchange="rfSet(${kq}, 'mode', this.value)"><option value="phase"${st.mode === 'phase' ? ' selected' : ''}>Phase to phase</option><option value="task"${st.mode === 'task' ? ' selected' : ''}>Task to task</option><option value="both"${st.mode === 'both' ? ' selected' : ''}>Both</option></select>${st.mode !== 'task' ? pGrp : ''}${st.mode !== 'phase' ? tGrp : ''}${R ? `<button class="btn btn-small" onclick="rfClear(${kq})">Clear</button>${shown !== undefined ? `<span class="rf-n">${R.a > R.b ? 'The start is after the end' : shown + ' shown'}</span>` : ''}` : ''}</div>`;
+}
+
+function impRfPid(list) {
+  const t = impWinTasks(list);
+  return repWinPidOf(t) || '';
+}
+
+function impRfPass(key, g) {
+  const P = g && g.prog;
+  if (!P) return true;
+  return rfPass(key, '', (P.open || []).map(x => x.task), (P.done || []).map(x => x.task), !(P.open || []).length && g.state === 'Closed');
 }
 
 function impWinTasks(list) {
