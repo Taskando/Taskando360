@@ -2272,6 +2272,102 @@ body.qa-mode { min-height: 100vh; margin: 0; }
 .qa-foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .qa-msg { flex: 1; font-size: 0.78rem; color: #6b7a71; }
 .qa-save { border-radius: 999px !important; padding: 10px 22px !important; font-weight: 800; }
+
+.pc-pair { display: inline-flex; align-items: stretch; gap: 0 !important; margin-left: 6px; vertical-align: 1px; white-space: nowrap; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.18); line-height: 1; }
+.pc-pair .sidebar-count { margin: 0 !important; border-radius: 0 !important; min-width: 20px; padding: 3px 6px !important; text-align: center; font-size: 0.72rem; font-weight: 800; box-shadow: none !important; }
+.pc-pair .sidebar-count.pc-late::after { content: none !important; }
+.pc-pair .sidebar-count.pc-late { border-left: 1px solid rgba(255,255,255,0.55); }
+.pc-pair.project-bubble { border-radius: 7px; }
+.tb-people { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.tb-who { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #eef4f0; color: #24533a; font-weight: 600; font-size: 0.78rem; }
+.tb-who.vw { background: #eef2ff; color: #3730a3; }
+.tb-ptsrow { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tb-ptsrow .pts4 { font-size: 0.8rem; }
+.tb-ptsrow small { color: var(--text-dim); font-weight: 600; }
+.owner-pick.vw.on { background: #eef2ff; border-color: #6366f1; color: #3730a3; }
+.late-phf { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.late-phf button { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-main); }
+.late-phf button.on { background: var(--ph, #24533a); border-color: var(--ph, #24533a); color: #fff; }
+.late-phf button b { margin-left: 4px; }
+.repwin-note { display: inline-flex; align-items: center; gap: 6px; background: #fff7e6; border: 1px solid #f3d9a4; color: #7a5200; border-radius: 10px; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; margin: 4px 0 8px; }
+.repwin-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 0.85rem; }
+.repwin-row select { width: auto; margin: 0; }
+.fw-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.fw-step { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eef2ef; color: #4b5a51; cursor: pointer; border: none; }
+.fw-step.on { background: var(--pine, #24533a); color: #fff; }
+.fw-step.done { background: #dcebe1; color: #24533a; }
+.fw-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.fw-pick { border: 1px solid var(--border-color); background: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; text-align: left; font-size: 0.9rem; }
+.fw-pick small { display: block; font-weight: 500; color: var(--text-dim); margin-top: 2px; }
+.fw-pick:hover { border-color: var(--pine, #24533a); }
+.fw-card { border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #fff; }
+.fw-card h4 { margin: 0 0 8px; font-size: 0.95rem; }
+.fw-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.82rem; margin: 4px 0; }
+.fw-chain span { padding: 2px 8px; border-radius: 8px; background: #f1f4f2; }
+.fw-chain span.me { background: var(--pine, #24533a); color: #fff; font-weight: 700; }
+.fw-field { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #eef1ef; font-size: 0.88rem; }
+.fw-field:first-child { border-top: none; }
+.fw-field .fw-fl { flex: 1; min-width: 0; }
+.fw-field .fw-fl small { display: block; color: var(--text-dim); }
+.fw-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #eef2ff; color: #3730a3; margin: 2px 4px 0 0; }
+.fw-tag.req { background: #fdeceb; color: #b42318; }
+.fw-rule { border: 1px dashed #cfd8d2; border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.fw-rule > label { font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.fw-sum { background: #f6faf7; border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.5; margin-bottom: 10px; }
+.fw-person { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-color); border-radius: 999px; padding: 4px 6px 4px 12px; margin: 3px; font-size: 0.85rem; font-weight: 600; background: #fff; }
+.fw-person select { width: auto; margin: 0; padding: 2px 6px; font-size: 0.8rem; border-radius: 999px; }
+.fw-person.ex { border-color: #24533a; background: #eef4f0; }
+.fw-person.vw { border-color: #6366f1; background: #eef2ff; }
+#btn-news { position: relative; }
+.news-pop-bg { position: fixed; inset: 0; background: rgba(10,25,18,0.55); backdrop-filter: blur(3px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 18px; animation: newsFade 0.25s ease; }
+@keyframes newsFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes newsUp { from { transform: translateY(24px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.news-card { width: 100%; max-width: 460px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,0.35); animation: newsUp 0.35s cubic-bezier(.2,.9,.3,1.2); }
+.news-hero { position: relative; padding: 22px 22px 18px; color: #fff; background: linear-gradient(135deg, #0f6b6b, #24533a 60%, #1c4430); overflow: hidden; }
+.news-hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.10); }
+.news-hero::before { content: ""; position: absolute; right: 40px; bottom: -60px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+.news-st-gold .news-hero { background: linear-gradient(135deg, #b98a2e, #8a5d12 65%, #6b4609); }
+.news-st-red .news-hero { background: linear-gradient(135deg, #e24b4a, #b42318 60%, #7a271a); }
+.news-st-purple .news-hero { background: linear-gradient(135deg, #8b5cf6, #6d28d9 60%, #4c1d95); }
+.news-st-blue .news-hero { background: linear-gradient(135deg, #3b82f6, #1d4ed8 60%, #1e3a8a); }
+.news-kicker { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; }
+.news-title { position: relative; z-index: 1; font-size: 1.35rem; font-weight: 800; line-height: 1.25; margin: 12px 0 6px; }
+.news-from { position: relative; z-index: 1; font-size: 0.8rem; opacity: 0.85; }
+.news-body { padding: 16px 22px 6px; font-size: 0.95rem; line-height: 1.55; color: #1f2a24; white-space: pre-wrap; word-break: break-word; max-height: 40vh; overflow: auto; }
+.news-opts { padding: 8px 22px 4px; display: flex; flex-direction: column; gap: 8px; }
+.news-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 2px solid #e3e9e5; background: #fff; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; color: #1f2a24; transition: border-color 0.15s, transform 0.1s; }
+.news-opt:hover { border-color: #24533a; }
+.news-opt:active { transform: scale(0.98); }
+.news-opt.on { border-color: #24533a; background: #eef6f1; }
+.news-opt.on::after { content: "\2713"; color: #24533a; font-weight: 900; }
+.news-st-gold .news-opt.on { border-color: #b98a2e; background: #fbf4e4; } .news-st-red .news-opt.on { border-color: #b42318; background: #fdeceb; } .news-st-purple .news-opt.on { border-color: #6d28d9; background: #f3eeff; } .news-st-blue .news-opt.on { border-color: #1d4ed8; background: #eef3ff; }
+.news-note { margin: 4px 22px 0; width: calc(100% - 44px); }
+.news-foot { display: flex; gap: 10px; justify-content: flex-end; align-items: center; padding: 14px 22px 18px; }
+.news-foot .report-meta { margin-right: auto; }
+.news-list { display: flex; flex-direction: column; gap: 12px; }
+.news-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); background: #fff; }
+.news-item .news-hero { padding: 14px 16px 12px; }
+.news-item .news-title { font-size: 1.05rem; margin: 8px 0 4px; }
+.news-item .news-body { padding: 10px 16px 4px; max-height: none; font-size: 0.9rem; }
+.news-item .news-opts { padding: 6px 16px 4px; }
+.news-item .news-foot { padding: 8px 16px 12px; }
+.news-item.unseen { box-shadow: 0 0 0 3px #f5c451; }
+.news-new { position: relative; z-index: 1; margin-left: 6px; background: #f5c451; color: #3d2a00; border-radius: 999px; padding: 1px 8px; font-size: 0.7rem; font-weight: 800; }
+.news-bar { display: flex; align-items: center; gap: 8px; margin: 2px 0; font-size: 0.82rem; }
+.news-bar .nb-l { width: 38%; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news-bar .nb-t { flex: 1; height: 10px; background: #eef1ef; border-radius: 999px; overflow: hidden; }
+.news-bar .nb-t i { display: block; height: 100%; background: linear-gradient(90deg, #5e8c3a, #24533a); border-radius: 999px; }
+.news-bar .nb-n { width: 52px; text-align: right; font-weight: 700; }
+.news-stats { padding: 4px 16px 6px; font-size: 0.82rem; }
+.news-stats details { margin-top: 4px; } .news-stats summary { cursor: pointer; font-weight: 700; color: var(--text-dim); }
+.news-vote { padding: 3px 0; border-top: 1px solid #f0f2f1; } .news-vote:first-child { border-top: none; }
+.news-comp { border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; margin-bottom: 14px; background: #fbfcfb; }
+.news-comp label { font-weight: 700; font-size: 0.82rem; margin-top: 8px; display: block; }
+.news-swatches { display: flex; gap: 8px; margin: 6px 0; }
+.news-sw { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #cfd8d2; cursor: pointer; }
+.news-sw.on { box-shadow: 0 0 0 3px #1f2a24; }
+.news-sw.teal { background: linear-gradient(135deg, #0f6b6b, #24533a); } .news-sw.gold { background: linear-gradient(135deg, #b98a2e, #6b4609); } .news-sw.red { background: linear-gradient(135deg, #e24b4a, #7a271a); } .news-sw.purple { background: linear-gradient(135deg, #8b5cf6, #4c1d95); } .news-sw.blue { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
+.news-optrow { display: flex; gap: 6px; margin: 4px 0; } .news-optrow input { margin: 0; }
 </style>
 </head>
 <body>
@@ -2291,6 +2387,10 @@ body.qa-mode { min-height: 100vh; margin: 0; }
 <span id="active-user-display" class="user-meta hidden"></span>
 <button id="btn-search" class="icon-action hidden" onclick="openUniSearch()" title="Search any Ref No, Case No, consignment, name or mobile" aria-label="Search">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+</button>
+<button id="btn-news" class="icon-action hidden" onclick="newsOpen()" title="Announcements and polls" aria-label="Announcements and polls">
+<svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+<span id="news-count" class="notif-dot hidden">0</span>
 </button>
 <button id="btn-rem" class="icon-action hidden" onclick="remPanelToggle()" title="My reminders" aria-label="My reminders">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3L2 6M19 3l3 3"/></svg>
@@ -2417,7 +2517,7 @@ oninput="runSearch('workspace')" onfocus="runSearch('workspace')">
 <button class="btn" id="btn-partial-save-dynamic" onclick="savePartial()">Partial Save</button>
 <button class="btn" id="btn-paste-excel" onclick="openPaste()" title="Close this task for many cases at once by pasting rows from Excel">Paste from Excel</button>
 <span id="partial-editing" class="partial-editing hidden"></span>
-<span class="vo-note">&#128065; View only: you can see this task but not close it.</span>
+<span class="vo-note">&#128065; View only: you can see this task but not change it.</span>
 </div>
 </div>
 
@@ -2555,6 +2655,7 @@ Each chain is its own order of tasks. A case enters a chain when that chain's fi
 <span class="report-meta">Starts on the 1st of this month up to today. Change the dates and press Apply.</span>
 </div>
 <div id="report-simple">
+<div id="report-win-note"></div>
 <div class="report-bar">
 <label class="inline-label">Chain <select id="report-chain" onchange="onReportChain()"></select></label>
 <input type="text" id="report-search" class="report-search" placeholder="Search ref, name or mobile" oninput="renderSimpleReport()">
@@ -3174,6 +3275,8 @@ style="margin:0; padding:8px 12px 8px 30px; width:180px; font-size:0.8rem;">
 </div>
 </div>
 <div id="form-recdel" class="hidden"><div class="rd-top"><input type="text" id="rd-q" class="report-search" placeholder="Find by name, Ref No, person" oninput="recDelRender()"><button class="btn btn-small" onclick="recDelLoad()">Refresh</button></div><div id="rd-list" class="report-meta">Loading...</div></div>
+<div id="form-news" class="hidden"><div id="news-comp-slot"></div><div id="news-list" class="news-list"><div class="report-meta">Loading...</div></div></div>
+<div id="form-fields" class="hidden"><div id="fw-body"></div></div>
 <div id="form-activity" class="hidden"><div class="rd-top"><span class="act-chips" id="act-chips"></span><select id="act-who" style="width:auto;margin:0" onchange="actRender()"><option value="">Everyone</option></select><input type="text" id="act-q" class="report-search" placeholder="Find" oninput="actRender()"><button class="btn btn-small" onclick="actLoad()">Refresh</button></div><div id="act-list" class="report-meta">Loading...</div></div>
 <div id="fab-stack" class="fab-stack hidden"></div>
 <div id="fab-win" class="rem-drawer fab-win hidden"><div class="rem-drawer-h"><b id="fab-win-title"></b><button class="btn btn-small" onclick="fabWinClose()" title="Close">&times;</button></div><div id="fab-win-body"></div></div>
@@ -3693,7 +3796,7 @@ let builderDirty = false;
 let selectedIds = {};
 let rowEdits = {};
 
-const APP_VERSION = "R83";
+const APP_VERSION = "R84";
 const ASG_ICON = '<svg class="asg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.6l2.3 2.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="3"/><path d="M6.6 21.5v-2.2c0-3.1 2.4-5.4 5.4-5.4s5.4 2.3 5.4 5.4v2.2z"/><circle cx="5.2" cy="11.3" r="2.2"/><path d="M1 20.5v-1.4c0-2.3 1.8-4 4.2-4 .7 0 1.3.1 1.9.4-1 1.2-1.6 2.7-1.6 4.4v.6z"/><circle cx="18.8" cy="11.3" r="2.2"/><path d="M23 20.5v-1.4c0-2.3-1.8-4-4.2-4-.7 0-1.3.1-1.9.4 1 1.2 1.6 2.7 1.6 4.4v.6z"/></svg>';
 (function () { try { if (localStorage.getItem('tk_appver') !== APP_VERSION) { Object.keys(localStorage).filter(k => k.indexOf('rc|') === 0 || k === 'tk_imp_cache').forEach(k => localStorage.removeItem(k)); localStorage.setItem('tk_appver', APP_VERSION); } } catch (e) {} })();
 let serverVersion = null;
@@ -6203,8 +6306,8 @@ function renderImports() {
   else if (impView === 'rows') body.innerHTML = impRowsHtml(B);
   else if (impView === 'diff') body.innerHTML = impDiffHtml(B);
   else if (impView === 'cost') body.innerHTML = impCostHtml(B);
-  else if (impView === 'ship') body.innerHTML = impShipHtml(B);
-  else if (impView === 'duty') body.innerHTML = impDutyHtml(B);
+  else if (impView === 'ship') body.innerHTML = repWinNotes(impWinTasks(B.shown)) + impShipHtml(Object.assign({}, B, { shown: B.shown.filter(impWinPass) }));
+  else if (impView === 'duty') body.innerHTML = repWinNotes(impWinTasks(B.shown)) + impDutyHtml(Object.assign({}, B, { shown: B.shown.filter(impWinPass) }));
   else if (impView === 'group') body.innerHTML = B.shown.map(g => impLineHtml(g, B)).join('') || '<div class="report-meta">Nothing matches.</div>';
   else {
     const bySup = {}, sorder = [];
@@ -6373,10 +6476,11 @@ function lateLineHtml(x, click) {
 
 let lateWho = '';
 let lateQ = '';
+let latePh = '';
 let lateRerender = '';
 
 function lateFilterSet(k, v) {
-  if (k === 'who') lateWho = v; else lateQ = v;
+  if (k === 'who') lateWho = v; else if (k === 'ph') latePh = v; else lateQ = v;
   const typing = k === 'q';
   new Function(lateRerender)();
   if (typing) { const i = document.getElementById('late-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
@@ -6387,12 +6491,17 @@ function lateListHtml(allLines, click, rerender) {
   const people = uniqueSorted([].concat.apply([], allLines.map(x => String(x.who || '').split(',').map(y => y.trim()).filter(Boolean))));
   if (lateWho && people.indexOf(lateWho) === -1) lateWho = '';
   const q = lateQ.trim().toLowerCase();
-  const lines = allLines.filter(x => (!lateWho || String(x.who || '').split(',').map(y => y.trim()).indexOf(lateWho) !== -1) && (!q || [x.task, x.phase, x.key, x.name, x.who, x.projectName].join(' ').toLowerCase().indexOf(q) !== -1));
-  const filt = rerender ? `<div class="late-filter"><select onchange="lateFilterSet('who', this.value)"><option value="">Everyone (${allLines.length})</option>${people.map(n => `<option value="${escapeHtml(n)}"${n === lateWho ? ' selected' : ''}>${escapeHtml(n)} (${allLines.filter(x => String(x.who || '').split(',').map(y => y.trim()).indexOf(n) !== -1).length})</option>`).join('')}</select><input type="text" id="late-q" placeholder="Filter by task, phase, case or name" value="${escapeHtml(lateQ)}" oninput="lateFilterSet('q', this.value)">${lateWho || lateQ ? `<button class="btn btn-small" onclick="lateWho = ''; lateQ = ''; lateFilterSet('who', '')">Clear</button>` : ''}</div>` : '';
+  allLines = allLines.filter(x => repWinPass(x.project || '', [x.task], [], false));
+  const phOf = x => String(x.phase || 'Other');
+  const phs = uniqueSorted(allLines.map(phOf));
+  if (latePh && phs.indexOf(latePh) === -1) latePh = '';
+  const lines = allLines.filter(x => (!latePh || phOf(x) === latePh) && (!lateWho || String(x.who || '').split(',').map(y => y.trim()).indexOf(lateWho) !== -1) && (!q || [x.task, x.phase, x.key, x.name, x.who, x.projectName].join(' ').toLowerCase().indexOf(q) !== -1));
+  const phBar = rerender && phs.length > 1 ? `<div class="late-phf"><button class="${latePh ? '' : 'on'}" onclick="lateFilterSet('ph', '')">All phases<b>${allLines.length}</b></button>${phs.map(p => `<button class="${latePh === p ? 'on' : ''}" style="--ph:${phaseColor(p)}" onclick="lateFilterSet('ph', '${escapeHtml(p).replace(/'/g, "\\'")}')">${escapeHtml(p)}<b>${allLines.filter(x => phOf(x) === p).length}</b></button>`).join('')}</div>` : '';
+  const filt = phBar + (rerender ? repWinNotes(allLines.map(x => x.task)) : '') + (rerender ? `<div class="late-filter"><select onchange="lateFilterSet('who', this.value)"><option value="">Everyone (${allLines.length})</option>${people.map(n => `<option value="${escapeHtml(n)}"${n === lateWho ? ' selected' : ''}>${escapeHtml(n)} (${allLines.filter(x => String(x.who || '').split(',').map(y => y.trim()).indexOf(n) !== -1).length})</option>`).join('')}</select><input type="text" id="late-q" placeholder="Filter by task, phase, case or name" value="${escapeHtml(lateQ)}" oninput="lateFilterSet('q', this.value)">${lateWho || lateQ || latePh ? `<button class="btn btn-small" onclick="lateWho = ''; lateQ = ''; latePh = ''; lateFilterSet('who', '')">Clear</button>` : ''}</div>` : '');
   const late = lines.filter(x => x.state === 'late'), rdl = lines.filter(x => x.state === 'rdays'), soon = lines.filter(x => x.state === 'soon');
   late.sort((a, b) => (b.lateMs || 0) - (a.lateMs || 0));
   soon.sort((a, b) => (a.leftMs || 0) - (b.leftMs || 0));
-  if (!lines.length) return filt + `<div class="late-none">${lateWho || q ? 'Nothing matches this filter.' : lateMode === 'closed' ? '&#10003; Nothing was closed late in these dates.' : '&#10003; Nothing is late or about to be late right now.'}</div>`;
+  if (!lines.length) return filt + `<div class="late-none">${lateWho || q || latePh ? 'Nothing matches this filter.' : lateMode === 'closed' ? '&#10003; Nothing was closed late in these dates.' : '&#10003; Nothing is late or about to be late right now.'}</div>`;
   const sec = (title, list, cls) => list.length ? `<div class="late-head ${cls}">${title} <b>${list.length}</b></div>${list.map(x => lateLineHtml(x, click(x))).join('')}` : '';
   return filt + (lateMode === 'closed' ? sec('Closed late', late, 'st-late') : lateMode === 'rdays' ? sec('&#9201; Over its R-DAYS', rdl, 'st-late') : sec('&#128308; Late now', late, 'st-late') + sec('&#9201; Over its R-DAYS', rdl, 'st-late') + sec('&#128992; About to be late (less than 1 hour left)', soon, 'st-soon'));
 }
@@ -6402,7 +6511,7 @@ function impLateHtml() {
   const B = impBuild(true);
   const lines = [];
   const f = new Date(lateFrom + 'T00:00:00').getTime(), t = new Date(lateTo + 'T23:59:59').getTime();
-  B.shown.forEach(g => {
+  B.shown.filter(impWinPass).forEach(g => {
     if (lateMode !== 'closed') g.prog.open.forEach(x => { let c = impLateCls(x); if (c !== 'late' && x.rdays && x.rdays.over) c = 'rdays'; if (c === 'ok' || (lateMode === 'rdays' && c !== 'rdays')) return; lines.push({ g: g, key: g.title || g.name, name: g.supplier, task: x.task, phase: x.phase || taskPhaseOf(x.task), who: x.who, state: c, lateBy: x.lateBy, left: x.left, leftMs: x.leftMs, lateMs: x.late ? 1 : 0, arrived: x.arrived, took: x.took, allowed: x.allowed, rdays: x.rdays }); });
     else g.prog.done.forEach(x => { if (x.state !== 'late' || !x.doneMs || x.doneMs < f || x.doneMs > t) return; lines.push({ g: g, key: g.name, name: g.supplier, task: x.task, phase: x.phase || taskPhaseOf(x.task), who: x.by, state: 'late', lateBy: String(x.stateTxt || '').replace(/^Late /, ''), done: x.done, took: x.took, allowed: x.allowed }); });
   });
@@ -8763,7 +8872,7 @@ function taskListFor(staffName, all) {
   }
   const covering = coveredBy(staffName);
   const meKey = String(staffName || '').trim().toLowerCase();
-  let list = TASKS.filter(t => t.active && (t.owners.some(o => String(o).trim().toLowerCase() === meKey) || t.owners.some(o => covering.indexOf(o) !== -1)));
+  let list = TASKS.filter(t => t.active && (t.owners.some(o => String(o).trim().toLowerCase() === meKey) || t.owners.some(o => covering.indexOf(o) !== -1) || (t.viewers || []).some(o => String(o).trim().toLowerCase() === meKey)));
   if (!all && !(user && user.level === 0)) list = list.filter(t => !recurringHidden(t) || pendingItems.some(p => p.taskName === t.name));
   return list.map(t => t.name).concat(canAssigned() ? [MY_ASSIGNED] : []).concat([BOARD_NAME]).concat(user && staffName === user.name ? (canRem() ? [MY_REMINDERS] : []).concat(canDash() ? [DASH_NAME] : []) : (user && user.level <= 1 ? [DASH_NAME] : [])).concat(canSeeImports(staffName) ? [IMPORTS_NAME] : []).concat(canSeeHp(staffName) ? [HP_NAME] : []).concat(extraPanelsFor(staffName));
 }
@@ -8947,7 +9056,9 @@ const FAB_WIN = {
   late: { id: 'report-late', title: '&#127939; Late', load: () => { lateMode = 'open'; loadLate(); } },
   approvals: { id: 'form-approvals', title: '&#9989; Approvals', load: () => { try { loadApprovals(); } catch (e) {} } },
   recdel: { id: 'form-recdel', title: '&#128465;&#65039; Recently deleted', load: () => recDelLoad() },
-  activity: { id: 'form-activity', title: '&#128338; Activity', load: () => actLoad() }
+  activity: { id: 'form-activity', title: '&#128338; Activity', load: () => actLoad() },
+  news: { id: 'form-news', title: '&#128227; Announcements &amp; polls', load: () => newsLoad(true) },
+  fields: { id: 'form-fields', title: '&#129513; Task fields', load: () => fwStart() }
 };
 
 function fabWin(kind) {
@@ -9014,7 +9125,9 @@ function fabStackRender() {
     ${fb ? `<button class="fab-pill${fabWinKind === 'board' ? ' on' : ''}" onclick="fabPick('board')" aria-label="Taskboard"><span class="fab-lbl">Taskboard</span><span class="fab-ico">&#128203;</span></button>` : ''}
     ${fl ? `<button class="fab-pill${fabWinKind === 'late' ? ' on' : ''}" onclick="fabPick('late')" aria-label="Late"><span class="fab-lbl">Late</span><span class="fab-ico">&#127939;</span></button>` : ''}
     ${jawadOnly() ? `<button class="fab-pill${fabWinKind === 'activity' ? ' on' : ''}" onclick="fabPick('activity')" aria-label="Activity"><span class="fab-lbl">Activity</span><span class="fab-ico">&#128338;</span></button>
-    <button class="fab-pill${fabWinKind === 'recdel' ? ' on' : ''}" onclick="fabPick('recdel')" aria-label="Recently deleted"><span class="fab-lbl">Recently deleted</span><span class="fab-ico">&#128465;&#65039;</span></button>` : ''}`;
+    <button class="fab-pill${fabWinKind === 'recdel' ? ' on' : ''}" onclick="fabPick('recdel')" aria-label="Recently deleted"><span class="fab-lbl">Recently deleted</span><span class="fab-ico">&#128465;&#65039;</span></button>
+    <button class="fab-pill${fabWinKind === 'fields' ? ' on' : ''}" onclick="fabPick('fields')" aria-label="Task fields"><span class="fab-lbl">Task fields</span><span class="fab-ico">&#129513;</span></button>
+    <button class="fab-pill${fabWinKind === 'news' ? ' on' : ''}" onclick="fabPick('news')" aria-label="Announce"><span class="fab-lbl">Announce / poll</span><span class="fab-ico">&#128227;</span></button>` : ''}`;
 }
 
 function jawadOnly() { return !!(user && user.level === 0 && !user.tempAdminUntil); }
@@ -9187,15 +9300,49 @@ function taskOnPoints(t) {
   return 0;
 }
 
+let TASK_PTS = {};
+
+function ptsCellsHtml(p) {
+  if (!p) return '';
+  const cell = (k, v, tip) => `<i class="${k}" title="${escapeHtml(tip)}">${escapeHtml(String(v))}</i>`;
+  const dur = (d, h) => [d ? d + ' day' + (d === 1 ? '' : 's') : '', h ? h + ' hour' + (h === 1 ? '' : 's') : ''].filter(Boolean).join(' ');
+  const bw = dur(p[4], p[5]), aw = dur(p[6], p[7]);
+  return `<span class="pts4">${cell('b', p[0], 'Before time' + (bw ? ': done with ' + bw + ' or more to spare' : ''))}${cell('o', p[1], 'On time')}${cell('a', p[2], 'Late' + (aw ? ' by up to ' + aw : ''))}${cell('at', p[3], 'Late after that')}</span>`;
+}
+
+function taskPtsHtml(t) {
+  if (!t || t.panel) return '';
+  const P = TASK_PTS[t.name] || {};
+  const g = P['*'];
+  const who = profile ? profile.name : (user ? user.name : '');
+  const mine = who && P[who] && (t.owners || []).indexOf(who) !== -1 && (t.noPoints || []).indexOf(who) === -1 ? P[who] : null;
+  const same = (a, b) => a && b && a.every((v, i) => Number(v) === Number(b[i]));
+  const parts = [];
+  if (g) parts.push('<small>General</small>' + ptsCellsHtml(g));
+  if (mine && !same(mine, g)) parts.push('<small>' + escapeHtml(who === (user && user.name) ? 'Yours' : who + "'s") + '</small>' + ptsCellsHtml(mine));
+  if (!parts.length) return '';
+  return '<span class="tb-ptsrow" title="Points: Before time / On time / Late / Late after that">&#9733; <b>Points:</b> ' + parts.join(' ') + '</span>';
+}
+
+function taskPeopleHtml(t) {
+  if (!t || t.panel) return '';
+  const ex = t.owners || [], vw = (t.viewers || []).filter(v => ex.indexOf(v) === -1);
+  if (!ex.length && !vw.length) return '';
+  return '<span class="tb-people">' + ex.map(n => `<span class="tb-who" title="Executor: can work on this task">&#9881;&#65039; ${escapeHtml(n)}</span>`).join('') + vw.map(n => `<span class="tb-who vw" title="Viewer: can see this task, cannot change it">&#128065; ${escapeHtml(n)}</span>`).join('') + '</span>';
+}
+
 function renderTaskBand(t) {
   const band = document.getElementById('task-band');
   if (!band) return;
   const lim = taskLimitTxt(t);
-  const pts = taskOnPoints(t);
   const bits = [];
   if (lim) bits.push('<span>&#9201; <b>Time limit:</b> ' + escapeHtml(lim) + '</span>');
   else if (t && !t.panel && !t.schedule) bits.push('<span>&#9201; No time limit</span>');
-  if (pts) bits.push('<span class="tb-pts">&#9733; On time: +' + pts + ' points</span>');
+  const ph = taskPtsHtml(t);
+  if (ph) bits.push(ph);
+  else { const pts = taskOnPoints(t); if (pts) bits.push('<span class="tb-pts">&#9733; On time: +' + pts + ' points</span>'); }
+  const pp = taskPeopleHtml(t);
+  if (pp) bits.push(pp);
   band.innerHTML = bits.join('');
   band.classList.toggle('hidden', !bits.length);
 }
@@ -9208,7 +9355,7 @@ function pendBubble(list) {
 function pendDots(n, nLate, cls) {
   if (!n) return '';
   const tip = n + ' pending in all' + (nLate ? ' · ' + nLate + ' of them late' : '');
-  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late">${nLate}</span>` : ''}</span>`;
+  return `<span class="pc-pair${cls ? ' ' + cls : ''}" title="${tip}"><span class="sidebar-count pc-pend">${n}</span>${nLate ? `<span class="sidebar-count pc-late" aria-label="${nLate} late">${nLate}</span>` : ''}</span>`;
 }
 
 function pendingCountForProject(pid) {
@@ -9331,6 +9478,7 @@ async function completeLogin() {
     if (user && user.level === 0) { if (!fabApprLoaded) { fabApprLoaded = true; setTimeout(fabApprCount, 1500); } }
     document.querySelectorAll('#plus-menu .lvl1').forEach(b => b.classList.toggle('hidden', user.level > 1));
     document.getElementById('btn-notifications').classList.remove('hidden');
+    setTimeout(() => newsLoad(false), 1800);
     document.getElementById('btn-search').classList.remove('hidden');
     document.getElementById('np-wrap').classList.remove('hidden');
     document.getElementById('np-btn').classList.remove('hidden');
@@ -9422,6 +9570,7 @@ async function loadTasks() {
       TASKS = TASKS.map(normaliseTask);
       AWAY = result.away || {};
       COVER = result.cover || {};
+      TASK_PTS = result.pts || {};
       tasksLoaded = true;
     }
   } catch (e) {
@@ -9486,7 +9635,8 @@ function normaliseTask(t) {
     noPoints: Array.isArray(t.noPoints) ? t.noPoints.slice() : [],
     important: !!t.important,
     clockFrom: t.clockFrom && t.clockFrom.date ? { date: String(t.clockFrom.date), time: String(t.clockFrom.time || '') } : null,
-    autoMove: t.autoMove && ((Number(t.autoMove.days) || 0) + (Number(t.autoMove.hours) || 0)) > 0 ? { days: Number(t.autoMove.days) || 0, hours: Number(t.autoMove.hours) || 0 } : null
+    autoMove: t.autoMove && ((Number(t.autoMove.days) || 0) + (Number(t.autoMove.hours) || 0)) > 0 ? { days: Number(t.autoMove.days) || 0, hours: Number(t.autoMove.hours) || 0 } : null,
+    viewers: (Array.isArray(t.viewers) ? t.viewers : []).map(String).filter(v => v && (t.owners || []).indexOf(v) === -1)
   };
 }
 
@@ -9645,7 +9795,7 @@ function renderBuilderForm() {
 
     ${renderScheduleEditor(t)}
 
-    <label>Who does this task</label>
+    <label>Executors: who does this task</label>
     <div class="owner-grid">
       ${Object.keys(STAFF).map(n => `
         <label class="owner-pick${t.owners.indexOf(n) !== -1 ? ' on' : ''}">
@@ -9654,6 +9804,16 @@ function renderBuilderForm() {
           ${escapeHtml(n)}
         </label>`).join('')}
     </div>
+    <label>Viewers: who can see this task but not change it</label>
+    <div class="owner-grid">
+      ${Object.keys(STAFF).filter(n => t.owners.indexOf(n) === -1).map(n => `
+        <label class="owner-pick vw${(t.viewers || []).indexOf(n) !== -1 ? ' on' : ''}">
+          <input type="checkbox"${(t.viewers || []).indexOf(n) !== -1 ? ' checked' : ''}
+            onchange="toggleViewer('${escapeHtml(n).replace(/'/g, "\\'")}', this.checked)">
+          &#128065; ${escapeHtml(n)}
+        </label>`).join('')}
+    </div>
+    <div class="builder-hint">A viewer sees the task and its cases but cannot save, close, add or remove anything on it. Everyone shows on the task's heading with their role.</div>
     ${t.owners.length ? `<label>Who gets points for this task</label>
     <div class="owner-grid">${t.owners.map(n => `
         <label class="owner-pick${(t.noPoints || []).indexOf(n) === -1 ? ' on' : ''}">
@@ -10467,6 +10627,16 @@ function toggleOwner(name, on) {
   const i = owners.indexOf(name);
   if (on && i === -1) owners.push(name);
   if (!on && i !== -1) owners.splice(i, 1);
+  if (on) builderTasks[builderIndex].viewers = (builderTasks[builderIndex].viewers || []).filter(v => v !== name);
+  markBuilderDirty();
+  renderBuilderForm();
+}
+
+function toggleViewer(name, on) {
+  if (builderIndex < 0) return;
+  const t = builderTasks[builderIndex];
+  t.viewers = (t.viewers || []).filter(v => v !== name);
+  if (on) { t.viewers.push(name); t.owners = t.owners.filter(o => o !== name); }
   markBuilderDirty();
   renderBuilderForm();
 }
@@ -10805,7 +10975,7 @@ function pendSelAll() {
 }
 
 async function pendBulk(kind, btn) {
-  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
+  if (viewOnly()) return toast(voMsg(), true);
   const sel = pendingForTask(currentTask).filter(p => pendSel[p.pendingId]);
   if (!sel.length) return;
   if (pendBulkArm !== kind) {
@@ -10917,8 +11087,6 @@ function caseTimeHtml(p) {
   else if (p.left) bits.push('<span class="good">' + (p.leftMs === 0 ? 'Due now' : escapeHtml(p.left) + ' left') + '</span>');
   else if (!p.allowed && !p.due) bits.push('<span>No time limit set on this task</span>');
   if (p.rdays) bits.push('<span>' + rdHtml(p.rdays) + '</span>');
-  if (p.pts) bits.push('<span>' + pts4Html(p.pts, true) + '</span>');
-  else if (p.onPoints) bits.push('<span class="tb-pts">On time: +' + p.onPoints + ' points</span>');
   return bits.length ? '<div class="ci-time">' + bits.join('') + '</div>' : '';
 }
 
@@ -12092,6 +12260,10 @@ function route() {
   if (segments[0] === 'select') {
     if (user.level === 0 || user.level === 1) renderSelectionScreen();
     else redirectToDefault();
+  } else if (segments[0] === 'news') {
+    newsWant = segments[1] || '*';
+    redirectToDefault();
+    setTimeout(() => newsLoad(false), 300);
   } else if (segments[0] === 'staff' && segments[1]) {
     const staffName = segments[1];
     if (!STAFF[staffName] || !canAccessStaffFrontend(staffName)) {
@@ -12911,10 +13083,21 @@ function setSaveButtons(disabled) {
   });
 }
 
-function viewOnly() { return !!user && user.level !== 0 && !!ACCESS.viewonly; }
+function viewOnly() { return !!user && user.level !== 0 && (!!ACCESS.viewonly || taskViewerOnly(currentTask)); }
+
+function taskViewerOnly(name) {
+  if (!user || user.level === 0 || !name) return false;
+  const t = taskByName(name);
+  if (!t || t.panel) return false;
+  const me = String(user.name || '').trim().toLowerCase();
+  const has = l => (l || []).some(o => String(o).trim().toLowerCase() === me);
+  return has(t.viewers) && !has(t.owners);
+}
+
+function voMsg() { return taskViewerOnly(currentTask) ? 'You are a viewer on this task. You can see it, but only the people who do it can change it.' : 'You can only view chain tasks. Ask Jawad if you need to close them.'; }
 
 async function saveDynamicEntry(type) {
-  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
+  if (viewOnly()) return toast(voMsg(), true);
   if (savingEntry) return;
   const task = taskByName(currentTask);
   if (!task) return;
@@ -12964,9 +13147,7 @@ async function saveDynamicEntry(type) {
       setPartialEditing(null);
       renderPendingStrip();
       renderTaskSidebar();
-      const nx = pendingForTask(currentTask).filter(x => !(pendSelMode && pendSel[x.pendingId]))[0];
-      if (nx) fillKeysFromPendingId(nx.pendingId, 0);
-      toast(series ? 'Saved. The new number is on its way.' : 'Saved ' + (values.refNo || values.caseNo || '') + (nx ? '. Next case is open.' : '.'));
+      toast(series ? 'Saved. The new number is on its way.' : 'Saved ' + (values.refNo || values.caseNo || '') + '. Pick the next case from the list.');
       finalQRun();
       return;
     }
@@ -12985,7 +13166,7 @@ let pasteMap = [];
 let pasteHasHead = true;
 
 function openPaste() {
-  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
+  if (viewOnly()) return toast(voMsg(), true);
   const t = taskByName(currentTask);
   if (!t || t.panel) return;
   document.getElementById('paste-title').innerText = 'Paste from Excel · ' + t.name;
@@ -13270,7 +13451,7 @@ function applyRawData(task, data) {
 }
 
 async function savePartial() {
-  if (viewOnly()) return toast('You can only view chain tasks. Ask Jawad if you need to close them.', true);
+  if (viewOnly()) return toast(voMsg(), true);
   const task = taskByName(currentTask);
   if (!task) return;
   const data = collectRawData(task);
@@ -13854,7 +14035,10 @@ function reportRowsFiltered() {
   const series = valOf('rf-series'), out = valOf('rf-out');
   const waitIdx = wait ? reportData.tasks.indexOf(wait) : -1;
 
+  const rwTasks = reportData.tasks || [];
+  const rwPid = reportData.project || DEFAULT_PROJECT;
   return rows.filter(r => {
+    if (!repWinPass(rwPid, rwTasks.filter((t, i) => r.cells[i] === '?' || r.cells[i] === '✓'), rwTasks.filter((t, i) => r.cells[i] === '●' || r.cells[i] === '≡' || r.cells[i] === '○'), false)) return false;
     if (q && ![r.refNo, r.caseNo, r.name, r.mobile].some(x => String(x || '').toLowerCase().includes(q))) return false;
     const d = Number(r.days);
     if (dmin !== '' && !(d >= Number(dmin))) return false;
@@ -13966,6 +14150,8 @@ function renderSimpleReport() {
   const filtered = rows.length !== (reportData.rows || []).length;
   document.getElementById('report-filter-btn').classList.toggle('btn-primary', filtered);
   table.innerHTML = head + '<tbody>' + body + '</tbody>';
+  const rwn = document.getElementById('report-win-note');
+  if (rwn) rwn.innerHTML = repWinNoteFor(reportData.project || DEFAULT_PROJECT);
 }
 
 function reportRowTip(r) {
@@ -15752,7 +15938,7 @@ function moveTaskProject(pid) {
 let projectsDraft = [];
 
 function renderProjectsAdmin() {
-  projectsDraft = PROJECTS.map(p => ({ id: p.id, name: p.name, staff: p.staff.slice(), active: p.active }));
+  projectsDraft = PROJECTS.map(p => ({ id: p.id, name: p.name, staff: p.staff.slice(), active: p.active, repFirst: (p.settings || {}).repFirst || '', repLast: (p.settings || {}).repLast || '' }));
   drawProjectsAdmin();
 }
 
@@ -15773,6 +15959,7 @@ function drawProjectsAdmin() {
       </div>
       <div class="report-meta" style="margin-bottom:6px;">Who can see it</div>
       <div class="owner-grid" style="margin-bottom:0;">${staff.map(n => `<label class="owner-pick${p.staff.indexOf(n) !== -1 ? ' on' : ''}"><input type="checkbox"${p.staff.indexOf(n) !== -1 ? ' checked' : ''} onchange="toggleProjectStaff(${i}, '${escapeHtml(n).replace(/'/g, "\\'")}', this.checked)"> ${escapeHtml(n)}</label>`).join('')}</div>
+      ${p.id && projTaskOrder(p.id).length ? `<div class="repwin-row"><b>&#128202; Reports show cases from</b><select onchange="projectsDraft[${i}].repFirst = this.value; markProjectsDirty()"><option value="">the first task</option>${projTaskOrder(p.id).map(t => `<option value="${escapeHtml(t)}"${t === p.repFirst ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select><b>to</b><select onchange="projectsDraft[${i}].repLast = this.value; markProjectsDirty()"><option value="">the last task</option>${projTaskOrder(p.id).map(t => `<option value="${escapeHtml(t)}"${t === p.repLast ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select><span class="report-meta">Used in Presentation, Shipment status, Duties, Rola Days and Late. A case that has not reached the first task, or has moved past the last one, is left out.</span></div>` : ''}
     </div>`;
   }).join('');
 }
@@ -15813,7 +16000,7 @@ async function saveProjects() {
   const btn = document.getElementById('btn-save-projects');
   btn.disabled = true;
   try {
-    const result = await apiCall('projectSave', { projects: projectsDraft.map(p => ({ id: p.id, name: String(p.name || '').trim(), staff: p.staff, active: p.active })) });
+    const result = await apiCall('projectSave', { projects: projectsDraft.map(p => ({ id: p.id, name: String(p.name || '').trim(), staff: p.staff, active: p.active, settings: { repFirst: p.repFirst || '', repLast: p.repLast || '' } })) });
     if (!result.ok) toast(result.error || "Could not save projects", true);
     else {
       if (result.projects && result.projects.length) PROJECTS = result.projects.map(p => ({ id: p.id, name: p.name, staff: (p.staff || []).slice(), active: p.active !== false, settings: p.settings || {} }));
@@ -16917,7 +17104,9 @@ function rdmRows() {
   const P = d.phases;
   const rs = rdmRunStart();
   const rsI = P.findIndex(p => p.name === rs);
+  const rwPid = valOf('rdm-proj');
   return d.rows.filter(x => {
+    if (!repWinPass(rwPid, x.tasks || [], [], !!x.finished)) return false;
     if (q && (x.key + ' ' + x.name + ' ' + x.now).toLowerCase().indexOf(q) === -1) return false;
     if (!rdmPass(x.state, x)) return false;
     if (rdmMode === 'check' && x.beforeCost === false) return false;
@@ -16984,18 +17173,19 @@ function renderRdm() {
     const r = rdmList;
     if (!r) return;
     if (!r.ok) { box.innerHTML = `<div class="report-meta">${escapeHtml(r.error || 'Could not load')}</div>`; return; }
-    const lines = (r.lines || []).filter(x => (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke, x) && x.beforeCost !== false);
+    const lines = (r.lines || []).filter(x => repWinPass(valOf('rdm-proj'), x.tasks || [], [], false) && (!q || [x.key, x.name, x.phase, x.tasks.join(' '), x.who].join(' ').toLowerCase().indexOf(q) !== -1) && rdmPass(x.broke, x) && x.beforeCost !== false);
     document.getElementById('rdm-meta').innerText = lines.length + ' over the limit now · as of ' + shortWhen(r.at || '');
-    box.innerHTML = rolaTableHtml(lines, r.noLimits);
+    box.innerHTML = repWinNoteFor(valOf('rdm-proj')) + rolaTableHtml(lines, r.noLimits);
     return;
   }
   const d = rdmData;
   if (!d) return;
   const rows = rdmRows();
   const nOver = rows.filter(x => x.worst > 0).length;
+  const rwNote = repWinNoteFor(valOf('rdm-proj'));
   document.getElementById('rdm-meta').innerText = rows.length + ' consignments · ' + nOver + ' over the limit now · as of ' + shortWhen(d.at || '');
   if (!d.phases.length) { box.innerHTML = '<div class="report-meta">This project has no phases.</div>'; return; }
-  if (!rows.length) { box.innerHTML = '<div class="report-meta">Nothing to show.</div>'; return; }
+  if (!rows.length) { box.innerHTML = rwNote + '<div class="report-meta">Nothing to show.</div>'; return; }
   if (rdmMode === 'check') {
     const body = rows.map(x => {
       const lines = rdTipLines(x.rd).filter(l => l.indexOf('Phase: ') !== 0);
@@ -17003,7 +17193,7 @@ function renderRdm() {
       const stand = `<span class="tev-ph" style="--ph:${phaseColor(x.now)}">${escapeHtml(x.now)}</span>${x.finished ? ' <small class="report-meta">finished</small>' : ''}<div class="report-meta">${x.tasks.length ? escapeHtml(x.tasks.join(', ') + (x.who ? ' · ' + x.who : '')) : (x.finished ? '' : 'No open task, still counting')}</div>`;
       return `<tr class="rdm-row${x.open ? '' : ' rdm-closed'}" onclick="lateOpenTrail('${rdmTrailJs(x.key)}')"><td class="rdm-key"><b>${escapeHtml(x.key)}</b>${x.name ? '<small>' + escapeHtml(x.name) + '</small>' : ''}</td><td class="rdm-ck">${stand}</td><td class="rdm-ck">${ck}</td><td class="${rdmLateCls(x.rd).replace(/^ /, '')}">${rdHtml(x.rd)}${rdmStrips(x.rd)}</td></tr>`;
     }).join('');
-    box.innerHTML = `<table class="rdm"><thead><tr class="rdm-h rdm-h5"><th class="rdm-lbl">Consignment</th><th>Where it stands now</th><th>Checks</th><th>Mark</th></tr></thead><tbody>${body}</tbody></table>`;
+    box.innerHTML = rwNote + `<table class="rdm"><thead><tr class="rdm-h rdm-h5"><th class="rdm-lbl">Consignment</th><th>Where it stands now</th><th>Checks</th><th>Mark</th></tr></thead><tbody>${body}</tbody></table>`;
     return;
   }
   const P = d.phases;
@@ -17026,7 +17216,7 @@ function renderRdm() {
     const dates = x.dates.map((v, j) => v ? `<td class="${v.diff > 0 ? 'rdm-dpos' : 'rdm-dneg'}${ce ? ' rdm-ed' : ''}"${ce ? ` onclick="event.stopPropagation(); rdmEditStart(this, ${ri}, ${j})"` : ''} title="${escapeHtml(v.date.replace(/, \d.*$/, '') + (v.plus ? ' + ' + v.plus + ' days' : '') + ' · ' + (v.diff > 0 ? v.diff + ' days past' : -v.diff + ' days to go') + (v.edits && v.edits.length ? '\n' + v.edits.map(e => 'Was ' + e.from + ' → now ' + e.to + ' · by ' + e.by + ', ' + shortWhen(e.at)).join('\n') : '') + (ce ? '\nClick to change' : ''))}"><b>${v.diff > 0 ? '+' : ''}${v.diff}</b>${v.edits && v.edits.length ? '<span class="rdm-edm">&#9998;</span>' : ''}</td>` : '<td title="Not filled yet"><span class="rdm-none">–</span></td>').join('');
     return `<tr class="rdm-row${x.open ? '' : ' rdm-closed'}" onclick="lateOpenTrail('${rdmTrailJs(x.key)}')"><td class="rdm-key" title="${escapeHtml(rdTip(x.rd))}"><b>${escapeHtml(x.key)}</b>${x.name ? '<small>' + escapeHtml(x.name) + '</small>' : ''}</td>${cells}${dates}</tr>`;
   }).join('');
-  box.innerHTML = `<table class="rdm"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  box.innerHTML = rwNote + `<table class="rdm"><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
 
 function rolaTableHtml(lines, noLimits) {
@@ -17788,6 +17978,459 @@ function quickClose() {
 
 if (QUICK_MODE) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quickStart); else setTimeout(quickStart, 0);
+}
+
+function projTaskOrder(pid) {
+  const out = [];
+  (allChains || []).filter(c => c.project === pid).forEach(c => (c.tasks || []).forEach(t => { if (out.indexOf(t) === -1) out.push(t); }));
+  return out;
+}
+
+function repWinOf(pid) {
+  const p = PROJECTS.filter(x => x.id === pid)[0];
+  const st = (p && p.settings) || {};
+  if (!st.repFirst && !st.repLast) return null;
+  const order = projTaskOrder(pid);
+  if (!order.length) return null;
+  let a = st.repFirst ? order.indexOf(st.repFirst) : 0, b = st.repLast ? order.indexOf(st.repLast) : order.length - 1;
+  if (a < 0) a = 0;
+  if (b < 0) b = order.length - 1;
+  if (a > b) { const c = a; a = b; b = c; }
+  return { order: order, a: a, b: b, noLast: !st.repLast || order.indexOf(st.repLast) < 0, first: order[a], last: order[b] };
+}
+
+function repWinPidOf(tasks) {
+  const t = (tasks || []).map(n => taskByName(n)).filter(Boolean)[0];
+  return t ? (t.project || DEFAULT_PROJECT) : '';
+}
+
+function repWinPass(pid, open, done, finished) {
+  const all = (open || []).concat(done || []);
+  if (!pid || (all.length && !projTaskOrder(pid).some(t => all.indexOf(t) !== -1))) pid = repWinPidOf(all) || pid;
+  const w = pid ? repWinOf(pid) : null;
+  if (!w) return true;
+  const ix = l => (l || []).map(t => w.order.indexOf(t)).filter(i => i >= 0);
+  const oi = ix(open);
+  if (oi.length) { const pos = Math.max.apply(null, oi); return pos >= w.a && pos <= w.b; }
+  if (finished) return w.noLast;
+  const di = ix(done);
+  if (!di.length) return w.a === 0;
+  const pos = Math.max.apply(null, di);
+  return pos + 1 >= w.a && (w.noLast || pos < w.b);
+}
+
+function repWinNoteFor(pid) {
+  const w = pid ? repWinOf(pid) : null;
+  if (!w) return '';
+  return `<div class="repwin-note">&#128202; Showing only cases from <b>${escapeHtml(w.first)}</b> to <b>${escapeHtml(w.noLast ? 'the end' : w.last)}</b>${jawadOnly() ? ' · change it in Admin &rarr; Projects' : ''}</div>`;
+}
+
+function repWinNotes(tasks) {
+  const pids = [];
+  (tasks || []).forEach(n => { const t = taskByName(n); const pid = t ? (t.project || DEFAULT_PROJECT) : ''; if (pid && pids.indexOf(pid) === -1) pids.push(pid); });
+  return pids.map(repWinNoteFor).join('');
+}
+
+function impWinTasks(list) {
+  const out = [];
+  (list || []).forEach(g => ((g.prog && g.prog.open) || []).concat((g.prog && g.prog.done) || []).forEach(x => { if (out.indexOf(x.task) === -1) out.push(x.task); }));
+  return out;
+}
+
+function impWinPass(g) {
+  const P = g && g.prog;
+  if (!P) return true;
+  return repWinPass('', (P.open || []).map(x => x.task), (P.done || []).map(x => x.task), !(P.open || []).length && g.state === 'Closed');
+}
+
+let fw = { step: 'project', pid: '', phase: '', task: '', fid: '', draft: null, people: null, busy: false };
+
+function fwStart() {
+  if (!jawadOnly()) { document.getElementById('fw-body').innerHTML = '<div class="report-meta">Only Jawad can change task fields.</div>'; return; }
+  if (!fw.pid) { const ps = fwProjects(); fw.pid = ps.length === 1 ? ps[0].id : ''; fw.step = fw.pid ? 'phase' : 'project'; }
+  fwRender();
+}
+
+function fwProjects() { return PROJECTS.filter(p => p.active !== false && TASKS.some(t => (t.project || DEFAULT_PROJECT) === p.id)); }
+function fwTasksIn(pid, phase) { return TASKS.filter(t => (t.project || DEFAULT_PROJECT) === pid && (!phase || t.phase === phase)); }
+function fwPhases(pid) { const out = []; const order = projTaskOrder(pid); fwTasksIn(pid).slice().sort((a, b) => ((order.indexOf(a.name) + 1) || 999) - ((order.indexOf(b.name) + 1) || 999)).forEach(t => { if (out.indexOf(t.phase) === -1) out.push(t.phase); }); return out; }
+function fwTask() { return TASKS.filter(t => t.name === fw.task)[0] || null; }
+function fwJs(v) { return escapeHtml(String(v)).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+function fwGo(step, v) {
+  if (step === 'project') { fw.pid = ''; fw.phase = ''; fw.task = ''; }
+  if (step === 'phase' && v !== undefined) { fw.pid = v; fw.phase = ''; fw.task = ''; }
+  if (step === 'task' && v !== undefined) { fw.phase = v; fw.task = ''; }
+  if (step === 'who' && v !== undefined) { fw.task = v; fw.people = null; }
+  if (step === 'field') { fw.fid = v || ''; fwDraftFor(fw.fid); }
+  fw.step = step;
+  fwRender();
+}
+
+function fwStepsHtml() {
+  const t = fwTask();
+  const S = [['project', 'Project', fw.pid ? projectName(fw.pid) : ''], ['phase', 'Phase', fw.phase], ['task', 'Task', fw.task], ['who', 'Who does it', ''], ['rules', 'Chain rules', ''], ['field', 'Field', ''], ['check', 'Check & save', '']];
+  const order = S.map(x => x[0]);
+  const at = order.indexOf(fw.step);
+  return '<div class="fw-steps">' + S.map((x, i) => {
+    const can = i <= at || (i === 3 && t) || (i === 4 && t);
+    return `<button class="fw-step${x[0] === fw.step ? ' on' : i < at ? ' done' : ''}"${can ? ` onclick="fwGo('${x[0]}')"` : ' disabled'}>${i + 1}. ${escapeHtml(x[1])}${x[2] ? ': ' + escapeHtml(x[2]) : ''}</button>`;
+  }).join('') + '</div>';
+}
+
+function fwChainHtml(name) {
+  const cs = (allChains || []).filter(c => (c.tasks || []).indexOf(name) !== -1);
+  if (!cs.length) return '<div class="report-meta">This task is not in a chain. Cases come to it only when someone adds them.</div>';
+  return cs.map(c => {
+    const steps = c.steps || (c.tasks || []).map(x => [{ task: x }]);
+    const k = steps.findIndex(st => (st || []).some(x => x.task === name));
+    const prev = k > 0 ? steps[k - 1].map(x => x.task) : [];
+    const next = k >= 0 && k < steps.length - 1 ? steps[k + 1].map(x => x.task) : [];
+    const me = (steps[k] || []).filter(x => x.task === name)[0] || {};
+    const flags = [me.optional ? 'optional step' : '', me.must ? 'must not be skipped' : '', me.hide ? 'hidden in the Presentation Report' : '', me.finish ? 'completes the case' : ''].filter(Boolean);
+    return `<div class="fw-chain"><b>${escapeHtml(c.name)}:</b>${prev.length ? `<span>${escapeHtml(prev.join(' / '))}</span>&rarr;` : '<span>start</span>&rarr;'}<span class="me">${escapeHtml(name)}</span>&rarr;${next.length ? `<span>${escapeHtml(next.join(' / '))}</span>` : '<span>end</span>'}</div>${flags.length ? `<div class="report-meta">This step is ${escapeHtml(flags.join(', '))}.</div>` : ''}`;
+  }).join('');
+}
+
+function fwFieldRules(f) {
+  const tags = [];
+  if (f.required) tags.push('<span class="fw-tag req">Must fill</span>');
+  if (f.exit) tags.push(`<span class="fw-tag">Out of chain when ${f.exit.mode === 'values' ? escapeHtml(f.exit.values.join(' / ')) : 'filled'}</span>`);
+  if (f.pointsIf) tags.push(`<span class="fw-tag">Points only when ${f.pointsIf.mode === 'values' ? escapeHtml(f.pointsIf.values.join(' / ')) : 'filled'}</span>`);
+  if (f.showNext) tags.push(`<span class="fw-tag">Shown on ${f.showNextTo && f.showNextTo.length ? escapeHtml(f.showNextTo.join(', ')) : 'all tasks ahead'}</span>`);
+  if (f.startsNext) tags.push('<span class="fw-tag">Next task\'s time starts from this</span>');
+  return tags.join('');
+}
+
+function fwDraftFor(fid) {
+  const t = fwTask();
+  const f = t && fid ? t.fields.filter(x => x.id === fid)[0] : null;
+  fw.draft = f ? JSON.parse(JSON.stringify(normaliseField(f))) : { id: '', key: null, label: '', type: 'text', required: false, options: [], col: '', builtin: false, locked: false, exit: null, pointsIf: null, showNext: false, showNextTo: [], startsNext: false, startsNextTime: '' };
+  fw.draft.optText = (fw.draft.options || []).map(o => o.label).join(', ');
+}
+
+function fwPeopleDraft() {
+  const t = fwTask();
+  if (!fw.people && t) { fw.people = {}; Object.keys(STAFF).forEach(n => { fw.people[n] = t.owners.indexOf(n) !== -1 ? 'ex' : (t.viewers || []).indexOf(n) !== -1 ? 'vw' : ''; }); }
+  return fw.people || {};
+}
+
+function fwRender() {
+  const box = document.getElementById('fw-body');
+  if (!box) return;
+  let h = fwStepsHtml();
+  const t = fwTask();
+  if (fw.step === 'project') {
+    h += '<div class="fw-card"><h4>Which project is the field for?</h4><div class="fw-grid">' + fwProjects().map(p => `<button class="fw-pick" onclick="fwGo('phase', '${fwJs(p.id)}')">${escapeHtml(p.name)}<small>${fwTasksIn(p.id).length} tasks</small></button>`).join('') + '</div></div>';
+  } else if (fw.step === 'phase') {
+    h += `<div class="fw-card"><h4>Which phase of ${escapeHtml(projectName(fw.pid))}?</h4><div class="fw-grid">` + fwPhases(fw.pid).map(p => `<button class="fw-pick" style="border-left:5px solid ${phaseColor(p)}" onclick="fwGo('task', '${fwJs(p)}')">${escapeHtml(p)}<small>${fwTasksIn(fw.pid, p).length} tasks</small></button>`).join('') + '</div></div>';
+  } else if (fw.step === 'task') {
+    const order = projTaskOrder(fw.pid);
+    const list = fwTasksIn(fw.pid, fw.phase).slice().sort((a, b) => ((order.indexOf(a.name) + 1) || 999) - ((order.indexOf(b.name) + 1) || 999));
+    h += `<div class="fw-card"><h4>Which task in ${escapeHtml(fw.phase)}?</h4><div class="fw-grid">` + list.map(x => `<button class="fw-pick" onclick="fwGo('who', '${fwJs(x.name)}')">${escapeHtml(x.name)}${x.active === false ? ' (off)' : ''}<small>${x.fields.filter(f => f.type !== 'divider').length} fields · ${escapeHtml((x.owners || []).join(', ') || 'nobody yet')}</small></button>`).join('') + '</div></div>';
+  } else if (fw.step === 'who' && t) {
+    const P = fwPeopleDraft();
+    h += `<div class="fw-card"><h4>Who does ${escapeHtml(t.name)}?</h4><div class="report-meta" style="margin-bottom:6px">Executors work on the task and get its points. Viewers can only look. Check this before you add a field, because the field shows to these people.</div>` +
+      Object.keys(STAFF).map(n => `<span class="fw-person${P[n] === 'ex' ? ' ex' : P[n] === 'vw' ? ' vw' : ''}">${escapeHtml(n)}<select onchange="fw.people['${fwJs(n)}'] = this.value; fwRender()"><option value=""${!P[n] ? ' selected' : ''}>Not on it</option><option value="ex"${P[n] === 'ex' ? ' selected' : ''}>Executor</option><option value="vw"${P[n] === 'vw' ? ' selected' : ''}>Viewer</option></select></span>`).join('') +
+      `</div><div class="fw-foot report-bar"><button class="btn btn-primary" onclick="fwGo('rules')">Next: chain rules</button></div>`;
+  } else if (fw.step === 'rules' && t) {
+    h += `<div class="fw-card"><h4>Where ${escapeHtml(t.name)} sits in the chain</h4>${fwChainHtml(t.name)}${t.sla ? `<div class="report-meta">Time allowed: ${escapeHtml(slaText(t.sla))}</div>` : ''}${t.autoMove ? '<div class="report-meta">This task moves on by itself after a set time.</div>' : ''}</div>`;
+    const fl = t.fields.filter(f => f.type !== 'divider');
+    h += `<div class="fw-card"><h4>Fields on ${escapeHtml(t.name)} now</h4>${fl.length ? fl.map(f => `<div class="fw-field"><div class="fw-fl"><b>${escapeHtml(f.label)}</b> <small>${escapeHtml((FIELD_TYPES.filter(x => x.id === f.type)[0] || {}).label || f.type)}${f.options && f.options.length ? ': ' + escapeHtml(f.options.map(o => o.label).join(', ')) : ''}</small><div>${fwFieldRules(f)}</div></div>${f.key === 'ref' || f.key === 'case' ? '' : `<button class="btn btn-small" onclick="fwGo('field', '${fwJs(f.id)}')">Edit</button>`}</div>`).join('') : '<div class="report-meta">No fields yet.</div>'}</div>
+      <div class="fw-foot report-bar"><button class="btn btn-primary" onclick="fwGo('field', '')">&#43; Add a new field</button><span class="report-meta">Or press Edit on a field above.</span></div>`;
+  } else if (fw.step === 'field' && t && fw.draft) {
+    const d = fw.draft;
+    const ahead = tasksAheadOf(t.name);
+    const hasOpts = d.type === 'select' || d.type === 'checkbox';
+    const vals = hasOpts ? String(d.optText || '').split(',').map(x => x.trim()).filter(Boolean) : d.type === 'yesno' ? ['Yes', 'No'] : [];
+    const ruleBox = (key, title, hint) => {
+      const r = d[key];
+      return `<div class="fw-rule"><label><input type="checkbox"${r ? ' checked' : ''} onchange="fwRule('${key}', this.checked)"> ${title}</label><div class="report-meta">${hint}</div>${r ? `<div style="margin-top:6px"><label class="field-req-pick"><input type="radio" name="fw-${key}"${r.mode !== 'values' ? ' checked' : ''} onchange="fw.draft.${key}.mode = 'filled'; fwRender()"> When it is filled in</label>${vals.length ? `<label class="field-req-pick"><input type="radio" name="fw-${key}"${r.mode === 'values' ? ' checked' : ''} onchange="fw.draft.${key}.mode = 'values'; fwRender()"> Only when the answer is</label>${r.mode === 'values' ? `<div class="owner-grid" style="margin:6px 0 0">${vals.map(v => `<label class="owner-pick${r.values.indexOf(v) !== -1 ? ' on' : ''}"><input type="checkbox"${r.values.indexOf(v) !== -1 ? ' checked' : ''} onchange="fwRuleVal('${key}', '${fwJs(v)}', this.checked)"> ${escapeHtml(v)}</label>`).join('')}</div>` : ''}` : ''}</div>` : ''}</div>`;
+    };
+    h += `<div class="fw-card"><h4>${d.id ? 'Change the field ' + escapeHtml(d.label) : 'New field on ' + escapeHtml(t.name)}</h4>
+      <label>Field name</label><input type="text" value="${escapeHtml(d.label)}" placeholder="e.g. Container No" oninput="fw.draft.label = this.value">
+      <label>Kind of answer</label><select onchange="fw.draft.type = this.value; fwRender()"${d.builtin ? ' disabled' : ''}>${FIELD_TYPES.filter(x => x.id !== 'divider').map(x => `<option value="${x.id}"${x.id === d.type ? ' selected' : ''}>${escapeHtml(x.label)}</option>`).join('')}</select>
+      ${hasOpts ? `<label>Answers to pick from (comma between them)</label><input type="text" value="${escapeHtml(d.optText || '')}" placeholder="e.g. FR, BB, HO" oninput="fw.draft.optText = this.value" onchange="fwRender()">` : ''}
+      <label class="owner-pick${d.required ? ' on' : ''}" style="margin-top:10px"><input type="checkbox"${d.required ? ' checked' : ''} onchange="fw.draft.required = this.checked; fwRender()"> Must be filled before the task is closed</label></div>
+      <div class="fw-card"><h4>Chain rules for this field</h4>
+      <div class="fw-rule"><label><input type="checkbox"${d.showNext ? ' checked' : ''} onchange="fw.draft.showNext = this.checked; if (!this.checked) fw.draft.showNextTo = []; fwRender()"> Show this answer on the next tasks</label>${d.showNext && ahead.length ? `<div class="owner-grid" style="margin:6px 0 0">${ahead.map(n => `<label class="owner-pick${(d.showNextTo || []).indexOf(n) !== -1 ? ' on' : ''}"><input type="checkbox"${(d.showNextTo || []).indexOf(n) !== -1 ? ' checked' : ''} onchange="fwShowTo('${fwJs(n)}', this.checked)"> ${escapeHtml(n)}</label>`).join('')}</div><div class="report-meta">Tick none to show it on all tasks ahead.</div>` : ''}</div>
+      ${ruleBox('exit', 'Take the case out of the chain', 'The case leaves the chain and waits for Jawad to decide.')}
+      ${ruleBox('pointsIf', 'Give points only', 'Points for this task count only when this is true.')}
+      ${d.type === 'date' ? `<div class="fw-rule"><label><input type="checkbox"${d.startsNext ? ' checked' : ''} onchange="fw.draft.startsNext = this.checked; fwRender()"> The next task's time starts from this date</label></div>` : ''}
+      </div>
+      <div class="fw-foot report-bar"><button class="btn btn-primary" onclick="fwCheck()">Next: check &amp; save</button>${d.id && !d.builtin ? `<button class="btn btn-small" id="fw-rm" onclick="fwRemove(this)">Remove this field</button>` : ''}<button class="btn btn-small" onclick="fwGo('rules')">Back</button></div>`;
+  } else if (fw.step === 'check' && t && fw.draft) {
+    const d = fw.draft;
+    const P = fwPeopleDraft();
+    const ex = Object.keys(P).filter(n => P[n] === 'ex'), vw = Object.keys(P).filter(n => P[n] === 'vw');
+    const typeL = (FIELD_TYPES.filter(x => x.id === d.type)[0] || {}).label || d.type;
+    const opts = String(d.optText || '').split(',').map(x => x.trim()).filter(Boolean);
+    h += `<div class="fw-sum">You are ${d.id ? 'changing' : 'adding'} <b>${escapeHtml(d.label || '(no name)')}</b> (${escapeHtml(typeL)}${(d.type === 'select' || d.type === 'checkbox') && opts.length ? ': ' + escapeHtml(opts.join(', ')) : ''})<br>
+      on <b>${escapeHtml(t.name)}</b> in <b>${escapeHtml(t.phase)}</b>, project <b>${escapeHtml(projectName(fw.pid))}</b>.<br>
+      Executors: <b>${escapeHtml(ex.join(', ') || 'nobody')}</b>${vw.length ? ' · Viewers: <b>' + escapeHtml(vw.join(', ')) + '</b>' : ''}<br>
+      ${d.required ? 'It must be filled before closing.' : 'It can be left empty.'} ${fwFieldRules(Object.assign({}, d, { required: false })) || 'No chain rule.'}</div>
+      <div class="fw-foot report-bar"><button class="btn btn-primary" id="fw-save" onclick="fwSave(this)">Save the field</button><button class="btn btn-small" onclick="fwGo('field', fw.draft.id)">Back</button></div>`;
+  }
+  box.innerHTML = h;
+}
+
+function fwRule(key, on) {
+  fw.draft[key] = on ? { on: true, mode: 'filled', values: [] } : null;
+  fwRender();
+}
+
+function fwRuleVal(key, v, on) {
+  const r = fw.draft[key];
+  if (!r) return;
+  r.values = r.values.filter(x => x !== v);
+  if (on) r.values.push(v);
+  fwRender();
+}
+
+function fwShowTo(n, on) {
+  const L = (fw.draft.showNextTo || []).filter(x => x !== n);
+  if (on) L.push(n);
+  fw.draft.showNextTo = L;
+  fwRender();
+}
+
+function fwCheck() {
+  const d = fw.draft, t = fwTask();
+  if (!t || !d) return;
+  d.label = String(d.label || '').replace(/\s+/g, ' ').trim();
+  if (!d.label) return toast('Give the field a name.', true);
+  if ((d.type === 'select' || d.type === 'checkbox') && !String(d.optText || '').split(',').map(x => x.trim()).filter(Boolean).length) return toast('Add the answers to pick from.', true);
+  if (!d.id && t.fields.some(f => f.col === sanitizeColName(d.label))) return toast('This task already has a field with that name.', true);
+  ['exit', 'pointsIf'].forEach(k => { if (d[k] && d[k].mode === 'values' && !d[k].values.length) d[k].mode = 'filled'; });
+  fw.step = 'check';
+  fwRender();
+}
+
+let fwRmArm = false;
+
+function fwRemove(btn) {
+  if (!fwRmArm) { fwRmArm = true; btn.textContent = 'Press again to remove it'; setTimeout(() => { fwRmArm = false; if (btn.isConnected) btn.textContent = 'Remove this field'; }, 4000); return; }
+  fwRmArm = false;
+  fwSave(btn, true);
+}
+
+async function fwSave(btn, remove) {
+  const t0 = fwTask(), d = fw.draft;
+  if (!t0 || !d || fw.busy) return;
+  if (typeof builderDirty !== 'undefined' && builderDirty) return toast('Save or undo your changes in Admin → Tasks first.', true);
+  const all = TASKS.map(normaliseTask);
+  const t = all.filter(x => x.name === t0.name)[0];
+  const P = fwPeopleDraft();
+  t.owners = Object.keys(STAFF).filter(n => P[n] === 'ex').concat(t.owners.filter(n => !(n in P)));
+  t.viewers = Object.keys(STAFF).filter(n => P[n] === 'vw');
+  const opts = String(d.optText || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (remove) t.fields = t.fields.filter(f => f.id !== d.id);
+  else {
+    const old = d.id ? t.fields.filter(f => f.id === d.id)[0] : null;
+    const keepOpt = l => { const o = old && (old.options || []).filter(x => x.label === l)[0]; return o ? o : { id: 'o_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), label: l }; };
+    const f = normaliseField(Object.assign({}, old || {}, {
+      id: d.id || 'f_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      label: d.label, type: d.builtin ? (old ? old.type : d.type) : d.type, required: !!d.required,
+      options: d.type === 'select' || d.type === 'checkbox' ? opts.map(keepOpt) : [],
+      col: old ? old.col : sanitizeColName(d.label),
+      exit: d.exit, pointsIf: d.pointsIf, showNext: !!d.showNext, showNextTo: d.showNext ? (d.showNextTo || []) : [], startsNext: d.type === 'date' && !!d.startsNext
+    }));
+    if (old) t.fields = t.fields.map(x => x.id === old.id ? f : x); else t.fields.push(f);
+  }
+  fw.busy = true;
+  if (btn) btn.disabled = true;
+  try {
+    const r = await apiCall('taskSave', { tasks: all });
+    if (!r.ok) { toast(r.error || 'Could not save', true); return; }
+    TASKS = all;
+    if (typeof builderTasks !== 'undefined') builderTasks = TASKS.map(normaliseTask);
+    toast(remove ? 'Field removed from ' + t.name + '.' : 'Saved ' + d.label + ' on ' + t.name + '.');
+    fw.people = null;
+    fw.draft = null;
+    fw.step = 'rules';
+    fwRender();
+    try { if (currentTask) renderEntryScreen(); } catch (e) {}
+  } catch (e) { toast('Network error. Nothing changed.', true); }
+  finally { fw.busy = false; if (btn && btn.isConnected) btn.disabled = false; }
+}
+
+let newsData = null, newsAt = 0, newsWant = '', newsPopShown = {}, newsComp = null, newsArm = '';
+const NEWS_STYLES = ['teal', 'gold', 'red', 'purple', 'blue'];
+
+async function newsLoad(force) {
+  if (!user || QUICK_MODE) return;
+  if (!force && newsData && Date.now() - newsAt < 120000 && !newsWant) { newsPaint(); return; }
+  try {
+    const r = await apiCallRaw('annList', {});
+    if (!r || !r.ok) { if (force) { const b = document.getElementById('news-list'); if (b) b.innerHTML = `<div class="report-meta">${escapeHtml((r && r.error) || 'Could not load')}</div>`; } return; }
+    newsData = r;
+    newsAt = Date.now();
+    newsPaint();
+    if (newsWant) { const w = newsWant; newsWant = ''; newsOpen(w === '*' ? '' : w); return; }
+    newsMaybePop();
+  } catch (e) {}
+}
+
+function newsUnseen() { return ((newsData && newsData.items) || []).filter(x => x.forMe && !x.seen && !(x.kind === 'poll' && x.choice)); }
+
+function newsPaint() {
+  const btn = document.getElementById('btn-news');
+  const items = (newsData && newsData.items) || [];
+  if (btn) btn.classList.toggle('hidden', !(items.length || jawadOnly()));
+  const n = newsUnseen().length;
+  const dot = document.getElementById('news-count');
+  if (dot) { dot.textContent = n; dot.classList.toggle('hidden', !n); }
+  if (fabWinKind === 'news') newsRender();
+}
+
+function newsOpen(id) {
+  if (fabWinKind !== 'news') fabWin('news');
+  else newsRender();
+  if (id) setTimeout(() => { const el = document.getElementById('news-' + id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+}
+
+function newsMaybePop() {
+  if (document.getElementById('news-pop') || fabWinKind === 'news') return;
+  const x = newsUnseen().filter(a => !newsPopShown[a.id])[0];
+  if (!x) return;
+  newsPopShown[x.id] = true;
+  const bg = document.createElement('div');
+  bg.className = 'news-pop-bg';
+  bg.id = 'news-pop';
+  bg.innerHTML = `<div class="news-card news-st-${escapeHtml(x.style)}" onclick="event.stopPropagation()">${newsCardInner(x, true)}</div>`;
+  bg.addEventListener('click', () => newsPopClose(false));
+  document.body.appendChild(bg);
+}
+
+function newsPopClose(seen) {
+  const el = document.getElementById('news-pop');
+  const id = el ? (el.querySelector('[data-ann]') || {}).getAttribute && el.querySelector('[data-ann]').getAttribute('data-ann') : '';
+  if (el) el.remove();
+  if (seen && id) newsMarkSeen([id]);
+  setTimeout(newsMaybePop, 400);
+}
+
+function newsCardInner(x, pop) {
+  const kick = x.kind === 'poll' ? '&#128202; Poll' : '&#128227; Announcement';
+  const unseen = x.forMe && !x.seen && !(x.kind === 'poll' && x.choice);
+  const opts = x.kind === 'poll' ? `<div class="news-opts">${(x.options || []).map(o => `<button class="news-opt${x.choice === o ? ' on' : ''}"${x.open && x.forMe ? ` onclick="newsVote('${fwJs(x.id)}', '${fwJs(o)}', this)"` : ' disabled'}>${escapeHtml(o)}</button>`).join('')}</div>${x.open && x.forMe ? `<input type="text" class="news-note" id="nn-${escapeHtml(x.id)}${pop ? '-p' : ''}" placeholder="Add a note (optional)" value="${escapeHtml(x.note || '')}">` : ''}` : '';
+  const state = x.kind === 'poll' ? (x.choice ? 'You answered: ' + x.choice : x.open ? (x.forMe ? 'Tap an answer' : '') : 'This poll is closed') : '';
+  const foot = pop
+    ? `<div class="news-foot"><span class="report-meta">${escapeHtml(state)}</span>${x.kind === 'poll' && !x.choice ? `<button class="btn btn-small" onclick="newsPopClose(false)">Later</button>` : `<button class="btn btn-primary" onclick="newsPopClose(true)">Got it</button>`}</div>`
+    : `<div class="news-foot"><span class="report-meta">${escapeHtml(state)}</span>${unseen && x.kind !== 'poll' ? `<button class="btn btn-small btn-primary" onclick="newsMarkSeen(['${fwJs(x.id)}'])">Got it</button>` : ''}${x.stats ? newsAdminBtns(x) : ''}</div>`;
+  return `<div class="news-hero" data-ann="${escapeHtml(x.id)}"><span class="news-kicker">${kick}</span>${unseen && !pop ? '<span class="news-new">New</span>' : ''}<div class="news-title">${escapeHtml(x.title)}</div><div class="news-from">From ${escapeHtml(x.by || 'Jawad')} &middot; ${escapeHtml(shortWhen(x.at))}${x.closes ? ' &middot; closes ' + escapeHtml(shortWhen(x.closes)) : ''}</div></div>${x.body ? `<div class="news-body">${escapeHtml(x.body)}</div>` : ''}${opts}${!pop && x.stats ? newsStatsHtml(x) : ''}${foot}`;
+}
+
+function newsStatsHtml(x) {
+  const S = x.stats;
+  let h = `<div class="news-stats"><div class="report-meta">Seen by <b>${S.seenBy.length}</b> of ${S.audience}${S.everyone ? ' (everyone)' : ''}${x.kind === 'poll' ? ' &middot; answered by <b>' + S.votes.length + '</b>' : ''}</div>`;
+  if (x.kind === 'poll') {
+    const tot = Math.max(1, S.votes.length);
+    h += Object.keys(S.counts).map(o => `<div class="news-bar"><span class="nb-l" title="${escapeHtml(o)}">${escapeHtml(o)}</span><span class="nb-t"><i style="width:${Math.round(100 * S.counts[o] / tot)}%"></i></span><span class="nb-n">${S.counts[o]} &middot; ${Math.round(100 * S.counts[o] / tot)}%</span></div>`).join('');
+    if (S.votes.length) h += `<details><summary>Who answered what</summary>${S.votes.map(v => `<div class="news-vote"><b>${escapeHtml(v.person)}</b>: ${escapeHtml(v.choice)}${v.note ? ' &middot; <i>' + escapeHtml(v.note) + '</i>' : ''} <small class="report-meta">${escapeHtml(shortWhen(v.at))}</small></div>`).join('')}</details>`;
+    if (S.noVote.length) h += `<details><summary>Not answered yet (${S.noVote.length})</summary><div>${escapeHtml(S.noVote.join(', '))}</div></details>`;
+  } else if (S.notSeen.length) h += `<details><summary>Not seen yet (${S.notSeen.length})</summary><div>${escapeHtml(S.notSeen.join(', '))}</div></details>`;
+  return h + '</div>';
+}
+
+function newsAdminBtns(x) {
+  if (!jawadOnly()) return '';
+  const id = fwJs(x.id);
+  return (x.kind === 'poll' ? (x.open ? `<button class="btn btn-small" onclick="newsAdmin('${id}', 'close', this)">Close poll</button>` : `<button class="btn btn-small" onclick="newsAdmin('${id}', 'reopen', this)">Open again</button>`) : '') + `<button class="btn btn-small" onclick="newsAdmin('${id}', 'delete', this)">${newsArm === x.id ? 'Press again to delete' : 'Delete'}</button>`;
+}
+
+async function newsAdmin(id, op, btn) {
+  if (op === 'delete' && newsArm !== id) { newsArm = id; btn.textContent = 'Press again to delete'; setTimeout(() => { if (newsArm === id) { newsArm = ''; if (btn.isConnected) btn.textContent = 'Delete'; } }, 4000); return; }
+  newsArm = '';
+  btn.disabled = true;
+  try {
+    const r = await apiCall('annSave', { op: op, id: id });
+    if (!r.ok) { btn.disabled = false; return toast(r.error || 'Could not change it', true); }
+    toast(op === 'delete' ? 'Deleted.' : op === 'close' ? 'Poll closed. Nobody can answer now.' : 'Poll is open again.');
+    newsLoad(true);
+  } catch (e) { btn.disabled = false; toast('Network error', true); }
+}
+
+function newsRender() {
+  const box = document.getElementById('news-list');
+  const slot = document.getElementById('news-comp-slot');
+  if (!box) return;
+  if (slot) slot.innerHTML = jawadOnly() ? newsCompHtml() : '';
+  const items = (newsData && newsData.items) || [];
+  box.innerHTML = items.length ? items.map(x => `<div class="news-item news-st-${escapeHtml(x.style)}${x.forMe && !x.seen && !(x.kind === 'poll' && x.choice) ? ' unseen' : ''}" id="news-${escapeHtml(x.id)}">${newsCardInner(x, false)}</div>`).join('') : `<div class="report-meta">${newsData ? 'No announcements or polls yet.' : 'Loading...'}</div>`;
+  const seen = items.filter(x => x.forMe && !x.seen && x.kind !== 'poll').map(x => x.id);
+  if (seen.length) setTimeout(() => { if (fabWinKind === 'news') newsMarkSeen(seen); }, 2500);
+}
+
+async function newsMarkSeen(ids) {
+  if (!ids || !ids.length) return;
+  ((newsData && newsData.items) || []).forEach(x => { if (ids.indexOf(x.id) !== -1) x.seen = true; });
+  newsPaint();
+  try { await apiCallRaw('annSeen', { ids: ids }); } catch (e) {}
+}
+
+async function newsVote(id, choice, btn) {
+  const x = ((newsData && newsData.items) || []).filter(a => a.id === id)[0];
+  if (!x) return;
+  const card = btn.closest('.news-card, .news-item');
+  const noteEl = card ? card.querySelector('.news-note') : null;
+  const note = noteEl ? noteEl.value : '';
+  const old = { choice: x.choice, note: x.note, seen: x.seen };
+  x.choice = choice; x.note = note; x.seen = true;
+  if (card) card.querySelectorAll('.news-opt').forEach(b => b.classList.toggle('on', b === btn));
+  try {
+    const r = await apiCall('annVote', { id: id, choice: choice, note: note });
+    if (!r.ok) { Object.assign(x, old); newsPaint(); if (card) card.querySelectorAll('.news-opt').forEach(b => b.classList.toggle('on', b.textContent === old.choice)); return toast(r.error || 'Could not save your answer', true); }
+    toast((r.changed ? 'Changed to ' : 'Answered: ') + choice + '. ' + (x.by || 'Jawad') + ' will see it.');
+    newsPaint();
+    if (document.getElementById('news-pop') && card && card.closest('#news-pop')) setTimeout(() => newsPopClose(false), 900);
+  } catch (e) { Object.assign(x, old); newsPaint(); toast('Network error. Your answer was not saved.', true); }
+}
+
+function newsCompHtml() {
+  const c = newsComp;
+  if (!c) return `<div class="report-bar" style="margin-bottom:12px"><button class="btn btn-primary" onclick="newsCompOpen('news')">&#128227; New announcement</button><button class="btn" onclick="newsCompOpen('poll')">&#128202; New poll</button></div>`;
+  const staff = Object.keys(STAFF).filter(n => n !== user.name);
+  return `<div class="news-comp"><b>${c.kind === 'poll' ? '&#128202; New poll' : '&#128227; New announcement'}</b>
+    <label>${c.kind === 'poll' ? 'Question' : 'Title'}</label><input type="text" maxlength="140" value="${escapeHtml(c.title)}" placeholder="${c.kind === 'poll' ? 'e.g. Which day suits the team dinner?' : 'e.g. Office closed on Friday'}" oninput="newsComp.title = this.value">
+    <label>Message${c.kind === 'poll' ? ' (optional)' : ''}</label><textarea rows="3" oninput="newsComp.body = this.value" placeholder="Write the details">${escapeHtml(c.body)}</textarea>
+    ${c.kind === 'poll' ? `<label>Answers</label>${c.options.map((o, i) => `<div class="news-optrow"><input type="text" value="${escapeHtml(o)}" placeholder="Answer ${i + 1}" oninput="newsComp.options[${i}] = this.value">${c.options.length > 2 ? `<button class="btn btn-small" onclick="newsComp.options.splice(${i}, 1); newsRender()">&times;</button>` : ''}</div>`).join('')}${c.options.length < 8 ? `<button class="btn btn-small" onclick="newsComp.options.push(''); newsRender()">&#43; Add an answer</button>` : ''}
+    <label>Close the poll on (optional)</label><input type="datetime-local" value="${escapeHtml(c.closes)}" onchange="newsComp.closes = this.value">` : ''}
+    <label>Colour</label><div class="news-swatches">${NEWS_STYLES.map(st => `<span class="news-sw ${st}${c.style === st ? ' on' : ''}" title="${st}" onclick="newsComp.style = '${st}'; newsRender()"></span>`).join('')}</div>
+    <label>Who gets it</label><div class="fbox"><button class="phase-btn${c.all ? ' active' : ''}" onclick="newsComp.all = true; newsRender()">Everyone</button><button class="phase-btn${c.all ? '' : ' active'}" onclick="newsComp.all = false; newsRender()">People I pick</button></div>
+    ${c.all ? '' : `<div class="owner-grid" style="margin-top:6px">${staff.map(n => `<label class="owner-pick${c.people.indexOf(n) !== -1 ? ' on' : ''}"><input type="checkbox"${c.people.indexOf(n) !== -1 ? ' checked' : ''} onchange="newsCompPerson('${fwJs(n)}', this.checked)"> ${escapeHtml(n)}</label>`).join('')}</div>`}
+    <div class="report-bar" style="margin-top:12px"><button class="btn btn-primary" id="news-send" onclick="newsSend(this)">Send ${c.kind === 'poll' ? 'poll' : 'announcement'}</button><button class="btn btn-small" onclick="newsComp = null; newsRender()">Cancel</button><span class="report-meta">Everyone picked gets a notification on their phone.</span></div></div>`;
+}
+
+function newsCompOpen(kind) {
+  newsComp = { kind: kind, title: '', body: '', options: kind === 'poll' ? ['', ''] : [], style: kind === 'poll' ? 'purple' : 'teal', all: true, people: [], closes: '' };
+  newsRender();
+}
+
+function newsCompPerson(n, on) {
+  newsComp.people = newsComp.people.filter(x => x !== n);
+  if (on) newsComp.people.push(n);
+  newsRender();
+}
+
+async function newsSend(btn) {
+  const c = newsComp;
+  if (!c) return;
+  const title = String(c.title || '').trim();
+  if (!title) return toast(c.kind === 'poll' ? 'Type the question.' : 'Give it a title.', true);
+  const opts = c.options.map(o => String(o || '').trim()).filter(Boolean);
+  if (c.kind === 'poll' && opts.length < 2) return toast('A poll needs at least two answers.', true);
+  if (!c.all && !c.people.length) return toast('Pick who gets it.', true);
+  const closesMs = c.closes ? new Date(c.closes).getTime() : 0;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  try {
+    const r = await apiCall('annSave', { op: 'create', kind: c.kind, title: title, body: String(c.body || '').trim(), options: opts, audience: c.all ? 'all' : c.people, style: c.style, closesMs: closesMs || 0 });
+    if (!r.ok) { btn.disabled = false; btn.textContent = 'Send'; return toast(r.error || 'Could not send', true); }
+    newsComp = null;
+    toast('Sent to ' + r.people + ' ' + (r.people === 1 ? 'person' : 'people') + '.');
+    newsLoad(true);
+  } catch (e) { btn.disabled = false; btn.textContent = 'Send'; toast('Network error. Nothing was sent.', true); }
 }
 
 function nativeSignInSetup() {
